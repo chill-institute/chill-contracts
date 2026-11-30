@@ -4,7 +4,7 @@ buf = "1.75.0"
 go = "1.27.4"
 node = "26.13.1"
 pnpm = "12.21.0"
-zizmor = "1.32.0"
+zizmor = "1.33.1"
 
 [env]
 GOWORK = "off"
