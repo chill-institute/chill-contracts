@@ -40,7 +40,7 @@ jobs:
 
       - name: Scan pushed range
         if: ${{ !cancelled() }}
-        uses: chill-institute/.github/.github/actions/scan@6c359a8798843c034900dd656eb3f75295239587 # v1.1.0
+        uses: chill-institute/.github/.github/actions/scan@f12a948de7e7f1e810df0f21dabe6d016c1edc8b # v1.1.2
 
   release:
     needs: [verify]
@@ -69,7 +69,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "26.13.1"
+          node-version: "26.14.0"
           package-manager-cache: false
 
       - name: Install locked semantic-release
