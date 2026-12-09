@@ -3,7 +3,7 @@
   "version": "3.8.0",
   "description": "Protobuf schemas and generated clients for chill.institute",
   "license": "MIT",
-  "packageManager": "pnpm@12.26.0",
+  "packageManager": "pnpm@12.28.0",
   "type": "module",
   "sideEffects": false,
   "files": [
