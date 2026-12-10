@@ -23,7 +23,7 @@ mise run verify
 | Protobuf, `buf*.yaml` | `mise run verify`, then `CONTRACTS_BASE_REF=<git-ref> mise run compatibility:check` |
 | Package metadata, generated surface | `mise run verify-consumers` (in `verify`) |
 | Workflows | `mise run actions`, `go test ./internal/workflowpolicy` (in `verify`) |
-| Release rules | `mise run release:smoke` |
+| Release config | Verify's `Check release config` step (CI only) |
 
 CI also runs `mise run generated:check`, which fails when `gen/` differs from the
 commit. Gaps: the TypeScript consumer fixture is not type-checked; docs have no
