@@ -65,13 +65,6 @@ depends = ["verify-consumers-go", "verify-consumers-ts"]
 description = "Validate and audit GitHub Actions"
 run = ["actionlint", "zizmor .github/workflows"]
 
-[tasks."release:smoke"]
-description = "Check the shared release rules with a dry semantic-release run"
-run = [
-  "npm ci --prefix .github/release --ignore-scripts --no-audit --no-fund",
-  "node .github/release/smoke.mjs"
-]
-
 [tasks.verify]
 description = "Verify protobuf contracts and generated artifacts"
 depends = ["fmt:check", "lint", "test", "verify-consumers", "actions"]

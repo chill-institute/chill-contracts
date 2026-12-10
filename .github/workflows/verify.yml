@@ -35,5 +35,9 @@ jobs:
           CONTRACTS_BASE_REF: ${{ github.event.pull_request.base.sha }}
         run: mise run compatibility:check
 
-      - name: Smoke-test semantic-release
-        run: mise run release:smoke
+      - name: Check release config
+        uses: chill-institute/.github/.github/actions/release@fcaa17ef5c3578a6a1af514db0f2ea26b8ac0ba5 # v1.2.1
+        with:
+          mode: check
+          permission-issues: write
+          permission-pull-requests: write
