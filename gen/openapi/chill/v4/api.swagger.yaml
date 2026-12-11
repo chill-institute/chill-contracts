@@ -864,7 +864,7 @@ definitions:
     properties:
       '@type':
         type: string
-    additionalProperties: {}
+    additionalProperties: true
   rpcStatus:
     type: object
     properties:
@@ -923,7 +923,8 @@ definitions:
         description: Absent when unknown. Send it back as UpdateBingeRequest.expected_updated_at.
       curatorName:
         type: string
-        description: The curator's chosen public name; empty when the curator never set one.
+        description: The curator's chosen public name; empty when the curator never
+          set one.
   v4BingeItem:
     type: object
     properties:
@@ -1000,7 +1001,8 @@ definitions:
         description: Absent when unknown.
       curatorName:
         type: string
-        description: The curator's chosen public name; empty when the curator never set one.
+        description: The curator's chosen public name; empty when the curator never
+          set one.
       posterUrls:
         type: array
         items:
@@ -1063,7 +1065,8 @@ definitions:
       - CATALOG_SORT_RATING_ASC
       - CATALOG_SORT_RELEASE_DATE_DESC
       - CATALOG_SORT_RELEASE_DATE_ASC
-    description: ' - CATALOG_SORT_POPULARITY: Default ordering supplied by the selected provider.'
+    description: ' - CATALOG_SORT_POPULARITY: Default ordering supplied by the selected
+      provider.'
   v4CodecFilter:
     type: string
     enum:
@@ -1126,7 +1129,8 @@ definitions:
     properties:
       title:
         type: string
-        description: Expected title. An empty title after normalization returns no videos.
+        description: Expected title. An empty title after normalization returns no
+          videos.
       year:
         type: integer
         format: int32
@@ -1398,13 +1402,15 @@ definitions:
         description: Newest first.
       canCurate:
         type: boolean
-        description: True when the authenticated user may create, update, and delete binges.
+        description: True when the authenticated user may create, update, and delete
+          binges.
       latest:
         $ref: '#/definitions/v4Binge'
         description: The newest binge with resolved items; absent when there are none.
       curatorName:
         type: string
-        description: The caller's own curator name; empty for non-curators or until set.
+        description: The caller's own curator name; empty for non-curators or until
+          set.
   v4Movie:
     type: object
     properties:
@@ -1650,7 +1656,8 @@ definitions:
         items:
           type: object
           $ref: '#/definitions/v4BingeTitleMatch'
-        description: Best matches first, at most 10. Titles without an IMDb ID are omitted.
+        description: Best matches first, at most 10. Titles without an IMDb ID are
+          omitted.
   v4SearchResponse:
     type: object
     properties:
@@ -1794,7 +1801,8 @@ definitions:
       fileId:
         type: string
         format: int64
-        description: Positive provider file ID. Check current access for the authenticated user.
+        description: Positive provider file ID. Check current access for the authenticated
+          user.
   v4StartPlaybackConversionResponse:
     type: object
     properties:
@@ -2180,6 +2188,7 @@ securityDefinitions:
     in: header
   BearerAuth:
     type: apiKey
-    description: 'User auth token. Format: Bearer <token>. Do not send API keys as Bearer tokens.'
+    description: 'User auth token. Format: Bearer <token>. Do not send API keys as
+      Bearer tokens.'
     name: Authorization
     in: header
