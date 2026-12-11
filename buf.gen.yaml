@@ -8,21 +8,21 @@ managed:
     - file_option: go_package_prefix
       value: github.com/chill-institute/chill-contracts/v3/gen/go
 plugins:
-  - remote: buf.build/protocolbuffers/go:v1.36.10
+  - remote: buf.build/protocolbuffers/go:v1.36.12
     out: gen/go
     opt:
       - paths=source_relative
-  - remote: buf.build/connectrpc/go:v2.0.0
+  - remote: buf.build/connectrpc/go:v2.1.0
     out: gen/go
     opt:
       - paths=source_relative
-  - remote: buf.build/grpc-ecosystem/openapiv2:v2.27.3
+  - remote: buf.build/grpc-ecosystem/openapiv2:v2.34.0
     out: gen/openapi
     opt:
       - output_format=yaml
       - generate_unbound_methods=true
       - omit_enum_default_value=true
-  - remote: buf.build/bufbuild/es:v2.12.0
+  - remote: buf.build/bufbuild/es:v2.17.0
     out: gen/ts
     include_imports: true
     opt:
