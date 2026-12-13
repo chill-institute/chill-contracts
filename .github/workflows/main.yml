@@ -68,6 +68,8 @@ jobs:
 
       - name: Release
         id: release
+        env:
+          NPM_CONFIG_IGNORE_SCRIPTS: "false"
         uses: chill-institute/.github/.github/actions/release@974c4ccbb0c9bb35a93f1e147fd2862db6ad2adb # v1.2.2
         with:
           client-id: ${{ vars.CHILL_CI_APP_CLIENT_ID }}
@@ -85,6 +87,7 @@ jobs:
       - name: Verify published Go module
         if: steps.release.outputs.new_release_published == 'true'
         env:
-          GO_MODULE: github.com/chill-institute/chill-contracts/v3
           RELEASE_TAG: ${{ steps.release.outputs.new_release_git_tag }}
-        run: GOPROXY=direct go mod download "$GO_MODULE@$RELEASE_TAG"
+        run: |
+          module="$(go list -m)"
+          GOPROXY=direct go mod download "$module@$RELEASE_TAG"
