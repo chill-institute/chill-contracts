@@ -48,14 +48,23 @@ dir = "testdata/consumers/go"
 run = "go test ./..."
 
 [tasks.verify-consumers-ts]
-description = "Import the published TypeScript surface from a downstream package"
+description = "Run JavaScript and type-check a consumer against the npm tarball"
 depends = ["generate"]
 dir = "testdata/consumers/ts"
-run = [
-  "node ./package-manager.mjs \"$(mise current pnpm)\"",
-  "pnpm install --ignore-workspace --force --lockfile=false --lockfile-dir .",
-  "node ./smoke.mjs"
-]
+run = '''
+set -eu
+node ./package-manager.mjs "$(mise current pnpm)"
+mkdir -p node_modules
+fixture="$(mktemp -d "$PWD/node_modules/consumer.XXXXXXXX")"
+trap 'rm -rf "$fixture"' EXIT
+cp package.json smoke.mjs consumer.ts "$fixture/"
+npm pack ../../.. --ignore-scripts --silent --pack-destination "$fixture"
+cd "$fixture"
+mv ./*.tgz contracts.tgz
+pnpm install --ignore-workspace --lockfile=false --ignore-scripts
+node ./smoke.mjs
+./node_modules/.bin/tsc --noEmit --strict --target es2022 --module nodenext consumer.ts
+'''
 
 [tasks.verify-consumers]
 description = "Run downstream Go and TypeScript consumer checks"

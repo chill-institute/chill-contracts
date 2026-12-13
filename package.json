@@ -6,6 +6,9 @@
   "packageManager": "pnpm@12.29.0",
   "type": "module",
   "sideEffects": false,
+  "scripts": {
+    "preversion": "go run ./tools/check-release"
+  },
   "files": [
     "gen/ts",
     "proto",

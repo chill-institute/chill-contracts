@@ -19,7 +19,9 @@ deps:
   - buf.build/grpc-ecosystem/grpc-gateway
 breaking:
   use:
-    - WIRE
+    - WIRE_JSON
+  except:
+    - FIELD_SAME_NAME
 `
 
 // CheckCompatibility checks the working schema against an explicit Git ref, or
@@ -60,7 +62,7 @@ func CheckCompatibility(ctx context.Context, dir, against string, output io.Writ
 	if !breakingMarker.MatchString(messages) {
 		return fmt.Errorf("source breaking changes require a Conventional Commit breaking marker in %s..HEAD: %w", against, sourceErr)
 	}
-	if _, err := fmt.Fprintln(output, "Marked major change; checking wire compatibility"); err != nil {
+	if _, err := fmt.Fprintln(output, "Marked major change; checking wire compatibility and JSON names"); err != nil {
 		return err
 	}
 	return runBuf(ctx, dir, output, append(args, "--config", wireConfig)...)
