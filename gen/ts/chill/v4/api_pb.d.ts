@@ -357,6 +357,13 @@ export declare type Indexer = Message<"chill.v4.Indexer"> & {
    * @generated from field: optional chill.v4.IndexerStatus status = 6;
    */
   status?: IndexerStatus | undefined;
+
+  /**
+   * Absolute URL for the indexer logo, or empty when none is available.
+   *
+   * @generated from field: string logo_url = 7;
+   */
+  logoUrl: string;
 };
 
 /**
@@ -437,6 +444,13 @@ export declare type UserIndexer = Message<"chill.v4.UserIndexer"> & {
    * @generated from field: optional chill.v4.IndexerStatus status = 7;
    */
   status?: IndexerStatus | undefined;
+
+  /**
+   * Absolute URL for the indexer logo, or empty when none is available.
+   *
+   * @generated from field: string logo_url = 8;
+   */
+  logoUrl: string;
 };
 
 /**

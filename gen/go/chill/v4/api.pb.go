@@ -1850,11 +1850,13 @@ func (*CoreGetIndexersRequest) Descriptor() ([]byte, []int) {
 }
 
 type Indexer struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Tags          []string               `protobuf:"bytes,3,rep,name=tags,proto3" json:"tags,omitempty"`
-	Status        *IndexerStatus         `protobuf:"varint,6,opt,name=status,proto3,enum=chill.v4.IndexerStatus,oneof" json:"status,omitempty"`
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Id     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name   string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Tags   []string               `protobuf:"bytes,3,rep,name=tags,proto3" json:"tags,omitempty"`
+	Status *IndexerStatus         `protobuf:"varint,6,opt,name=status,proto3,enum=chill.v4.IndexerStatus,oneof" json:"status,omitempty"`
+	// Absolute URL for the indexer logo, or empty when none is available.
+	LogoUrl       string `protobuf:"bytes,7,opt,name=logo_url,json=logoUrl,proto3" json:"logo_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1915,6 +1917,13 @@ func (x *Indexer) GetStatus() IndexerStatus {
 		return *x.Status
 	}
 	return IndexerStatus_INDEXER_STATUS_UNSPECIFIED
+}
+
+func (x *Indexer) GetLogoUrl() string {
+	if x != nil {
+		return x.LogoUrl
+	}
+	return ""
 }
 
 type CoreGetIndexersResponse struct {
@@ -2042,12 +2051,14 @@ func (x *UserGetIndexersResponse) GetIndexers() []*UserIndexer {
 }
 
 type UserIndexer struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Enabled       bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Tags          []string               `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
-	Status        *IndexerStatus         `protobuf:"varint,7,opt,name=status,proto3,enum=chill.v4.IndexerStatus,oneof" json:"status,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Id      string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name    string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Enabled bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Tags    []string               `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
+	Status  *IndexerStatus         `protobuf:"varint,7,opt,name=status,proto3,enum=chill.v4.IndexerStatus,oneof" json:"status,omitempty"`
+	// Absolute URL for the indexer logo, or empty when none is available.
+	LogoUrl       string `protobuf:"bytes,8,opt,name=logo_url,json=logoUrl,proto3" json:"logo_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2115,6 +2126,13 @@ func (x *UserIndexer) GetStatus() IndexerStatus {
 		return *x.Status
 	}
 	return IndexerStatus_INDEXER_STATUS_UNSPECIFIED
+}
+
+func (x *UserIndexer) GetLogoUrl() string {
+	if x != nil {
+		return x.LogoUrl
+	}
+	return ""
 }
 
 type CoreSearchRequest struct {
@@ -7066,24 +7084,26 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x12HealthCheckRequest\"(\n" +
 	"\x0eHealthResponse\x12\x16\n" +
 	"\x06status\x18\x01 \x01(\tR\x06status\"\x18\n" +
-	"\x16CoreGetIndexersRequest\"\x97\x01\n" +
+	"\x16CoreGetIndexersRequest\"\xb2\x01\n" +
 	"\aIndexer\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
 	"\x04tags\x18\x03 \x03(\tR\x04tags\x124\n" +
-	"\x06status\x18\x06 \x01(\x0e2\x17.chill.v4.IndexerStatusH\x00R\x06status\x88\x01\x01B\t\n" +
+	"\x06status\x18\x06 \x01(\x0e2\x17.chill.v4.IndexerStatusH\x00R\x06status\x88\x01\x01\x12\x19\n" +
+	"\blogo_url\x18\a \x01(\tR\alogoUrlB\t\n" +
 	"\a_statusJ\x04\b\x04\x10\x05J\x04\b\x05\x10\x06R\ahealthy\"H\n" +
 	"\x17CoreGetIndexersResponse\x12-\n" +
 	"\bindexers\x18\x01 \x03(\v2\x11.chill.v4.IndexerR\bindexers\"\x18\n" +
 	"\x16UserGetIndexersRequest\"L\n" +
 	"\x17UserGetIndexersResponse\x121\n" +
-	"\bindexers\x18\x01 \x03(\v2\x15.chill.v4.UserIndexerR\bindexers\"\xb5\x01\n" +
+	"\bindexers\x18\x01 \x03(\v2\x15.chill.v4.UserIndexerR\bindexers\"\xd0\x01\n" +
 	"\vUserIndexer\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
 	"\aenabled\x18\x03 \x01(\bR\aenabled\x12\x12\n" +
 	"\x04tags\x18\x04 \x03(\tR\x04tags\x124\n" +
-	"\x06status\x18\a \x01(\x0e2\x17.chill.v4.IndexerStatusH\x00R\x06status\x88\x01\x01B\t\n" +
+	"\x06status\x18\a \x01(\x0e2\x17.chill.v4.IndexerStatusH\x00R\x06status\x88\x01\x01\x12\x19\n" +
+	"\blogo_url\x18\b \x01(\tR\alogoUrlB\t\n" +
 	"\a_statusJ\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\ahealthy\")\n" +
 	"\x11CoreSearchRequest\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\"\xd8\x06\n" +

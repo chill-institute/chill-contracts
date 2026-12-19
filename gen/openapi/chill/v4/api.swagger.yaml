@@ -1368,6 +1368,9 @@ definitions:
           type: string
       status:
         $ref: '#/definitions/v4IndexerStatus'
+      logoUrl:
+        type: string
+        description: Absolute URL for the indexer logo, or empty when none is available.
   v4IndexerStat:
     type: object
     properties:
@@ -2145,6 +2148,9 @@ definitions:
           type: string
       status:
         $ref: '#/definitions/v4IndexerStatus'
+      logoUrl:
+        type: string
+        description: Absolute URL for the indexer logo, or empty when none is available.
   v4UserProfile:
     type: object
     properties:
