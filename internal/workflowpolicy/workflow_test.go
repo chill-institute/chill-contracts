@@ -32,7 +32,6 @@ func workflows(t *testing.T) map[string]string {
 	return out
 }
 
-// The workflow scanner owns action pinning and dangerous triggers.
 func TestOrgWorkflowInvariants(t *testing.T) {
 	for name, w := range workflows(t) {
 		t.Run(name, func(t *testing.T) {
@@ -69,7 +68,6 @@ func TestBothWorkflowsRequireCompatibility(t *testing.T) {
 	}
 }
 
-// stepContains reports whether one workflow step holds every line.
 func stepContains(workflow string, lines ...string) bool {
 	for _, step := range strings.Split(workflow, "\n      - ") {
 		have := map[string]bool{}

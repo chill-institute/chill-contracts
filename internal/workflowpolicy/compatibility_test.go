@@ -11,8 +11,6 @@ import (
 )
 
 func TestMain(m *testing.M) {
-	// Git hooks export repository paths that would redirect fixture commands
-	// from their temporary directories into the caller's repository.
 	variables, err := exec.Command("git", "rev-parse", "--local-env-vars").Output()
 	if err != nil {
 		panic(err)
@@ -119,7 +117,6 @@ func compatibilityRepo(t *testing.T) (string, string) {
 		}
 	}
 	writeSchema(t, dir, "string value = 1;")
-	// A marker already in the baseline must not authorize a later source break.
 	commitFixture(t, dir, "feat!: baseline schema")
 	gitFixture(t, dir, "tag", "v1.0.0")
 	return dir, gitFixture(t, dir, "rev-parse", "HEAD")

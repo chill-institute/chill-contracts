@@ -1,5 +1,3 @@
-// The consumer fixture installs without a lockfile, so mise, the root package,
-// and the fixture must name the same pnpm before `pnpm install` runs.
 import { readFileSync } from "node:fs";
 
 const packageManager = (path) => JSON.parse(readFileSync(path, "utf8")).packageManager;

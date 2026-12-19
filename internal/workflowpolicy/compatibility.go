@@ -24,8 +24,6 @@ breaking:
     - FIELD_SAME_NAME
 `
 
-// CheckCompatibility checks the working schema against an explicit Git ref, or
-// the preceding stable release when against is "release".
 func CheckCompatibility(ctx context.Context, dir, against string, output io.Writer) error {
 	head, err := gitOutput(ctx, dir, "rev-parse", "--verify", "HEAD^{commit}")
 	if err != nil {
