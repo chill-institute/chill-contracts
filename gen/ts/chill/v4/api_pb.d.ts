@@ -359,7 +359,7 @@ export declare type Indexer = Message<"chill.v4.Indexer"> & {
   status?: IndexerStatus | undefined;
 
   /**
-   * Absolute URL for the indexer logo, or empty when none is available.
+   * Absolute URL for the indexer logo. Uses a generic fallback when no specific logo exists.
    *
    * @generated from field: string logo_url = 7;
    */
@@ -446,7 +446,7 @@ export declare type UserIndexer = Message<"chill.v4.UserIndexer"> & {
   status?: IndexerStatus | undefined;
 
   /**
-   * Absolute URL for the indexer logo, or empty when none is available.
+   * Absolute URL for the indexer logo. Uses a generic fallback when no specific logo exists.
    *
    * @generated from field: string logo_url = 8;
    */

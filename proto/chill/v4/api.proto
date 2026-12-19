@@ -763,7 +763,7 @@ message Indexer {
   reserved 4, 5;
   reserved "healthy";
   optional IndexerStatus status = 6;
-  // Absolute URL for the indexer logo, or empty when none is available.
+  // Absolute URL for the indexer logo. Uses a generic fallback when no specific logo exists.
   string logo_url = 7;
 }
 
@@ -785,7 +785,7 @@ message UserIndexer {
   reserved 5, 6;
   reserved "healthy";
   optional IndexerStatus status = 7;
-  // Absolute URL for the indexer logo, or empty when none is available.
+  // Absolute URL for the indexer logo. Uses a generic fallback when no specific logo exists.
   string logo_url = 8;
 }
 

@@ -1855,7 +1855,7 @@ type Indexer struct {
 	Name   string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Tags   []string               `protobuf:"bytes,3,rep,name=tags,proto3" json:"tags,omitempty"`
 	Status *IndexerStatus         `protobuf:"varint,6,opt,name=status,proto3,enum=chill.v4.IndexerStatus,oneof" json:"status,omitempty"`
-	// Absolute URL for the indexer logo, or empty when none is available.
+	// Absolute URL for the indexer logo. Uses a generic fallback when no specific logo exists.
 	LogoUrl       string `protobuf:"bytes,7,opt,name=logo_url,json=logoUrl,proto3" json:"logo_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2057,7 +2057,7 @@ type UserIndexer struct {
 	Enabled bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
 	Tags    []string               `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
 	Status  *IndexerStatus         `protobuf:"varint,7,opt,name=status,proto3,enum=chill.v4.IndexerStatus,oneof" json:"status,omitempty"`
-	// Absolute URL for the indexer logo, or empty when none is available.
+	// Absolute URL for the indexer logo. Uses a generic fallback when no specific logo exists.
 	LogoUrl       string `protobuf:"bytes,8,opt,name=logo_url,json=logoUrl,proto3" json:"logo_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
