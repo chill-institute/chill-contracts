@@ -26,5 +26,4 @@ mise run verify
 | Release config | Verify's `Check release config` step (CI only) |
 
 CI also runs `mise run generated:check`, which fails when `gen/` differs from the
-commit. Gaps: the TypeScript consumer fixture is not type-checked; docs have no
-link check.
+commit. Gap: docs have no link check.
