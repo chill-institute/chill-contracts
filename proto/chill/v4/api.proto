@@ -789,8 +789,35 @@ message UserIndexer {
   string logo_url = 8;
 }
 
+enum SearchWait {
+  // Treated as SEARCH_WAIT_ALL. Clients that omit wait send this value.
+  SEARCH_WAIT_UNSPECIFIED = 0;
+  // Return after all selected trackers finish or time out.
+  SEARCH_WAIT_ALL = 1;
+  // Return when min(ceil(selected / 2), 3) selected trackers return nonempty
+  // results, or when all selected trackers finish or time out. A response
+  // returned at that quorum sets SearchResponse.completion to
+  // SEARCH_COMPLETION_PARTIAL.
+  SEARCH_WAIT_FASTEST = 2;
+}
+
+enum SearchCompletion {
+  // Completion was not reported. Servers that do not set completion send this
+  // value, so clients can distinguish an older response from FINAL or PARTIAL.
+  SEARCH_COMPLETION_UNSPECIFIED = 0;
+  // Every selected tracker finished or timed out.
+  SEARCH_COMPLETION_FINAL = 1;
+  // The server returned before every selected tracker finished, so results may
+  // be missing trackers.
+  SEARCH_COMPLETION_PARTIAL = 2;
+}
+
 message CoreSearchRequest {
   string query = 1;
+  // Controls how long the unary response waits for selected trackers.
+  // Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+  // behavior for old clients.
+  SearchWait wait = 2;
 }
 
 // Facts parsed once from a release name with chill-institute/torrentname.
@@ -859,6 +886,13 @@ message SearchResponse {
   string query = 1;
   repeated SearchResult results = 2;
   repeated IndexerStat indexer_stats = 3;
+  // Whether the response is complete. Omitted or
+  // SEARCH_COMPLETION_UNSPECIFIED means completion was not reported, as with
+  // older servers; clients must not treat it as PARTIAL. SEARCH_COMPLETION_FINAL
+  // means every selected tracker finished or timed out.
+  // SEARCH_COMPLETION_PARTIAL means the server returned before every selected
+  // tracker finished, for example at the SEARCH_WAIT_FASTEST quorum.
+  SearchCompletion completion = 4;
 }
 
 message IndexerStat {
@@ -872,6 +906,10 @@ message IndexerStat {
 message UserSearchRequest {
   string query = 1;
   optional string indexer_id = 2;
+  // Controls how long the unary response waits for selected trackers.
+  // Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+  // behavior for old clients.
+  SearchWait wait = 3;
 }
 
 enum MoviesSource {

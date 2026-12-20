@@ -7,11 +7,16 @@ import {
   CatalogOriginSchema,
   CatalogSettingsSchema,
   CatalogSort,
+  CoreSearchRequestSchema,
   DownloadSettingsSchema,
   ReleaseInfoSchema,
+  SearchCompletion,
+  SearchResponseSchema,
   SearchSettingsSchema,
   SearchResultSchema,
   SearchResultDisplayBehavior,
+  SearchWait,
+  UserSearchRequestSchema,
   UserSettingsSchema,
   UserService,
 } from "@chill-institute/contracts/chill/v4/api_pb";
@@ -27,9 +32,53 @@ for (const [schema, typeName] of [
   [DownloadSettingsSchema, "chill.v4.DownloadSettings"],
   [CatalogOriginSchema, "chill.v4.CatalogOrigin"],
   [AddTransferRequestSchema, "chill.v4.AddTransferRequest"],
+  [CoreSearchRequestSchema, "chill.v4.CoreSearchRequest"],
+  [UserSearchRequestSchema, "chill.v4.UserSearchRequest"],
+  [SearchResponseSchema, "chill.v4.SearchResponse"],
 ]) {
   assert.equal(schema.typeName, typeName);
 }
+
+assert.equal(SearchWait.UNSPECIFIED, 0);
+assert.equal(SearchWait.ALL, 1);
+assert.equal(SearchWait.FASTEST, 2);
+assert.equal(SearchCompletion.UNSPECIFIED, 0);
+assert.equal(SearchCompletion.FINAL, 1);
+assert.equal(SearchCompletion.PARTIAL, 2);
+
+for (const schema of [CoreSearchRequestSchema, UserSearchRequestSchema]) {
+  const absent = create(schema, { query: "dune" });
+  assert.equal(absent.wait, SearchWait.UNSPECIFIED);
+  assert.equal(fromBinary(schema, toBinary(schema, absent)).wait, SearchWait.UNSPECIFIED);
+  assert.equal(fromJson(schema, toJson(schema, absent)).wait, SearchWait.UNSPECIFIED);
+  assert.equal(Object.hasOwn(toJson(schema, absent), "wait"), false);
+  assert.equal(fromJson(schema, { query: "dune" }).wait, SearchWait.UNSPECIFIED);
+  for (const wait of [SearchWait.UNSPECIFIED, SearchWait.ALL, SearchWait.FASTEST]) {
+    const request = create(schema, { query: "dune", wait });
+    assert.equal(request.wait, wait);
+    assert.equal(fromBinary(schema, toBinary(schema, request)).wait, wait);
+    assert.equal(fromJson(schema, toJson(schema, request)).wait, wait);
+  }
+  assert.equal(fromJson(schema, { query: "dune", wait: "SEARCH_WAIT_ALL" }).wait, SearchWait.ALL);
+  assert.equal(fromJson(schema, { query: "dune", wait: "SEARCH_WAIT_FASTEST" }).wait, SearchWait.FASTEST);
+  assert.equal(toJson(schema, create(schema, { query: "dune", wait: SearchWait.FASTEST })).wait, "SEARCH_WAIT_FASTEST");
+}
+
+for (const completion of [undefined, SearchCompletion.UNSPECIFIED, SearchCompletion.FINAL, SearchCompletion.PARTIAL]) {
+  const response = create(SearchResponseSchema, {
+    query: "dune",
+    ...(completion === undefined ? {} : { completion }),
+  });
+  const expected = completion ?? SearchCompletion.UNSPECIFIED;
+  assert.equal(response.completion, expected);
+  assert.equal(fromBinary(SearchResponseSchema, toBinary(SearchResponseSchema, response)).completion, expected);
+  assert.equal(fromJson(SearchResponseSchema, toJson(SearchResponseSchema, response)).completion, expected);
+  assert.equal(Object.hasOwn(toJson(SearchResponseSchema, response), "completion"), completion === SearchCompletion.FINAL || completion === SearchCompletion.PARTIAL);
+}
+assert.equal(fromJson(SearchResponseSchema, { query: "dune" }).completion, SearchCompletion.UNSPECIFIED);
+assert.equal(fromJson(SearchResponseSchema, { query: "dune", completion: "SEARCH_COMPLETION_FINAL" }).completion, SearchCompletion.FINAL);
+assert.equal(fromJson(SearchResponseSchema, { query: "dune", completion: "SEARCH_COMPLETION_PARTIAL" }).completion, SearchCompletion.PARTIAL);
+assert.equal(toJson(SearchResponseSchema, create(SearchResponseSchema, { query: "dune", completion: SearchCompletion.PARTIAL })).completion, "SEARCH_COMPLETION_PARTIAL");
 
 for (const sort of [
   undefined,
