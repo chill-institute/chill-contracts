@@ -763,6 +763,51 @@ paths:
         - UserService
       security:
         - BearerAuth: []
+  /chill.v4.UserService/SearchStream:
+    post:
+      summary: |-
+        Stream sequenced search events for one search. The first event is
+        started with sequence 1; every later event increments sequence by one.
+        Tracker events carry result deltas and retry attempts. preview_ready is
+        sent at most once when min(ceil(selected / 2), 3) selected trackers return
+        nonempty results. The stream ends with one terminal event: done on a clean
+        finish, or error when the search fails. Results and tracker stats
+        delivered before a terminal error stay valid; the server never restarts
+        the search on the stream. Rewritten provider queries are never sent.
+      operationId: UserService_SearchStream
+      responses:
+        "200":
+          description: A successful response.(streaming responses)
+          schema:
+            type: object
+            properties:
+              result:
+                $ref: '#/definitions/v4SearchStreamEvent'
+              error:
+                $ref: '#/definitions/rpcStatus'
+            title: Stream result of v4SearchStreamEvent
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          description: |-
+            Request for SearchStream. Mirrors UserSearchRequest without wait: the stream
+            always runs to its terminal event and reports progress as events arrive.
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v4UserSearchStreamRequest'
+        - name: Authorization
+          description: 'User auth token. Format: Bearer <token>.'
+          in: header
+          required: true
+          type: string
+      tags:
+        - UserService
+      security:
+        - BearerAuth: []
   /chill.v4.UserService/SetBingeCuratorName:
     post:
       summary: |-
@@ -1677,6 +1722,18 @@ definitions:
        - SEARCH_COMPLETION_FINAL: Every selected tracker finished or timed out.
        - SEARCH_COMPLETION_PARTIAL: The server returned before every selected tracker finished, so results may
       be missing trackers.
+  v4SearchQueryProfile:
+    type: string
+    enum:
+      - SEARCH_QUERY_PROFILE_RAW
+      - SEARCH_QUERY_PROFILE_SMART
+    description: |-
+      How the server builds provider queries for a stream. The rewritten query
+      strings are never sent; only the profile is reported.
+
+       - SEARCH_QUERY_PROFILE_RAW: Provider queries use the caller's query without rewriting.
+       - SEARCH_QUERY_PROFILE_SMART: Free-text queries are rewritten into release-name forms before reaching
+      trackers, as with the smart_search user setting.
   v4SearchResponse:
     type: object
     properties:
@@ -1803,6 +1860,219 @@ definitions:
           Beta. When true, the client offers the redesigned search experience.
           Omission on save preserves the stored preference; missing stored values
           default to false (disabled).
+  v4SearchStreamDone:
+    type: object
+    properties:
+      completion:
+        $ref: '#/definitions/v4SearchCompletion'
+        description: |-
+          Completion state of the search on a clean finish.
+          SEARCH_COMPLETION_FINAL means every selected tracker finished, timed out,
+          or was canceled cleanly.
+      totalResults:
+        type: string
+        format: uint64
+        description: |-
+          Count of results delivered on this stream, with each id + link identity
+          counted once.
+      indexerStats:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/v4IndexerStat'
+        description: |-
+          Per-tracker aggregate statistics for every selected tracker that ran, in
+          tracker_ids order.
+    description: |-
+      Terminal event for a clean finish after the last producer event. Every
+      selected tracker finished, timed out, or was canceled cleanly. Stream-level
+      failures use SearchStreamError instead.
+  v4SearchStreamError:
+    type: object
+    properties:
+      failure:
+        $ref: '#/definitions/v4SearchStreamFailure'
+      completion:
+        $ref: '#/definitions/v4SearchCompletion'
+        description: |-
+          Completion state when the error occurred. PARTIAL means some results may
+          have been delivered but the search did not finish.
+      totalResults:
+        type: string
+        format: uint64
+        description: |-
+          Count of results delivered before this error, with each id + link identity
+          counted once.
+      indexerStats:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/v4IndexerStat'
+        description: |-
+          Per-tracker aggregate statistics emitted before this error, in
+          tracker_ids order. Partial stats remain valid alongside partial results.
+    description: |-
+      Terminal stream failure. The stream ends immediately after this event;
+      results and indexer_stats delivered by earlier events remain valid. The
+      server does not silently restart the search or reset sequence. Clients show
+      an error state; when failure.retryable is true they may start a new stream.
+  v4SearchStreamEvent:
+    type: object
+    properties:
+      sequence:
+        type: string
+        format: uint64
+        description: Monotonically increasing per stream, starting at 1.
+      started:
+        $ref: '#/definitions/v4SearchStreamStarted'
+      tracker:
+        $ref: '#/definitions/v4SearchStreamTracker'
+      previewReady:
+        $ref: '#/definitions/v4SearchStreamPreviewReady'
+      done:
+        $ref: '#/definitions/v4SearchStreamDone'
+      error:
+        $ref: '#/definitions/v4SearchStreamError'
+    description: |-
+      One sequenced event on a SearchStream. sequence starts at 1 on started and
+      increases by one for every event on the stream.
+  v4SearchStreamFailure:
+    type: object
+    properties:
+      code:
+        type: string
+        description: |-
+          Stable machine-readable reason code such as "unavailable" or
+          "internal". Non-empty.
+      message:
+        type: string
+        description: Human-readable message safe to show or log.
+      retryable:
+        type: boolean
+        description: |-
+          True when the caller may start a new stream to retry. The current stream
+          is never retried or restarted by the server.
+    description: |-
+      Stream-level failure detail. Never contains rewritten provider queries or
+      provider credentials.
+  v4SearchStreamPreviewReady:
+    type: object
+    properties:
+      selectedTrackers:
+        type: integer
+        format: int64
+        description: Selected tracker count for this stream.
+      nonemptyTrackers:
+        type: integer
+        format: int64
+        description: Nonempty trackers completed when the quorum was reached.
+      quorum:
+        type: integer
+        format: int64
+        description: |-
+          Quorum required for preview_ready: min(ceil(selected_trackers / 2), 3),
+          at least 1.
+    description: |-
+      Sent at most once per stream, when min(ceil(selected / 2), 3) selected
+      trackers have completed with nonempty results, matching the unary
+      SEARCH_WAIT_FASTEST quorum. The stream keeps running after this event until
+      its terminal event; results delivered here remain valid if later trackers
+      fail.
+  v4SearchStreamStarted:
+    type: object
+    properties:
+      query:
+        type: string
+        description: Query as submitted by the caller.
+      trackerIds:
+        type: array
+        items:
+          type: string
+        description: Selected tracker IDs in selection order. Same IDs as Indexer.id.
+      queryProfile:
+        $ref: '#/definitions/v4SearchQueryProfile'
+        description: |-
+          Query rewriting profile applied to provider queries. The rewritten
+          provider queries themselves are never sent.
+    description: Initial plan event, always sequence 1 on a stream.
+  v4SearchStreamTracker:
+    type: object
+    properties:
+      attempt:
+        type: integer
+        format: int64
+        description: Tracker request attempt. Initial requests use 0; typed retries
+          use 1.
+      providerQueryIndex:
+        type: integer
+        format: int64
+        description: |-
+          Zero-based index of the provider query sent to this tracker for this
+          attempt. The provider query string is never exposed on the stream.
+      trackerId:
+        type: string
+        description: Selected tracker ID, matching SearchStreamStarted.tracker_ids.
+      status:
+        $ref: '#/definitions/v4SearchTrackerEventStatus'
+      results:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/v4SearchResult'
+        description: |-
+          Result deltas newly delivered by this event. Result identity is id + link:
+          the same release served by different indexer links stays distinct, and
+          clients merge rows on id plus link. Results delivered in earlier events
+          are never repeated in later deltas.
+      stat:
+        $ref: '#/definitions/v4IndexerStat'
+        description: |-
+          Aggregate tracker statistics for this attempt when the tracker reported
+          them; absent for PENDING and STARTED events.
+      errorMessage:
+        type: string
+        description: |-
+          Failure reason when status is FAILED. Never contains the rewritten
+          provider query or provider credentials.
+      elapsedMs:
+        type: integer
+        format: int32
+        description: |-
+          Elapsed time for this tracker attempt in milliseconds; absent when not
+          yet measured. 0 is not used to mean unknown.
+    description: |-
+      Tracker progress and result delta event. The server never sends rewritten
+      provider query strings; provider_query_index identifies the provider query
+      slot for diagnostics without exposing its text.
+  v4SearchTrackerEventStatus:
+    type: string
+    enum:
+      - SEARCH_TRACKER_EVENT_STATUS_PENDING
+      - SEARCH_TRACKER_EVENT_STATUS_STARTED
+      - SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED
+      - SEARCH_TRACKER_EVENT_STATUS_EMPTY
+      - SEARCH_TRACKER_EVENT_STATUS_LATE
+      - SEARCH_TRACKER_EVENT_STATUS_FAILED
+      - SEARCH_TRACKER_EVENT_STATUS_CANCELED
+      - SEARCH_TRACKER_EVENT_STATUS_SKIPPED
+    description: |-
+      Lifecycle state reported by a tracker event for one tracker attempt.
+
+       - SEARCH_TRACKER_EVENT_STATUS_PENDING: The tracker is selected and queued, not yet started.
+       - SEARCH_TRACKER_EVENT_STATUS_STARTED: The tracker request started.
+       - SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED: The tracker returned at least one result for this attempt.
+       - SEARCH_TRACKER_EVENT_STATUS_EMPTY: The tracker completed without error and returned no results.
+       - SEARCH_TRACKER_EVENT_STATUS_LATE: The tracker attempt exhausted its per-attempt budget (for example 5 s),
+      without recording a health failure or cooldown. Carries empty results and
+      never counts toward total_results or the preview_ready quorum. Trackers
+      that finish normally after preview_ready within their attempt budget emit
+      SUCCEEDED, not LATE.
+       - SEARCH_TRACKER_EVENT_STATUS_FAILED: The tracker failed for this attempt. A later typed retry, when allowed,
+      uses attempt 1.
+       - SEARCH_TRACKER_EVENT_STATUS_CANCELED: The server canceled this tracker before it finished, for example because
+      the stream ended.
+       - SEARCH_TRACKER_EVENT_STATUS_SKIPPED: The tracker was not attempted, for example because its selected provider
+      query is empty or the search ended first.
   v4SearchWait:
     type: string
     enum:
@@ -2218,6 +2488,20 @@ definitions:
           Controls how long the unary response waits for selected trackers.
           Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
           behavior for old clients.
+  v4UserSearchStreamRequest:
+    type: object
+    properties:
+      query:
+        type: string
+        description: Free-text search query. Same validation as UserSearchRequest.query.
+      indexerId:
+        type: string
+        description: |-
+          Optional tracker ID filter. When set, only that tracker is selected, like
+          UserSearchRequest.indexer_id. Absent selects every enabled tracker.
+    description: |-
+      Request for SearchStream. Mirrors UserSearchRequest without wait: the stream
+      always runs to its terminal event and reports progress as events arrive.
   v4UserSettings:
     type: object
     properties:

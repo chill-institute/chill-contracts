@@ -42,6 +42,8 @@ const (
 	UserServiceGetIndexersProcedure = "/chill.v4.UserService/GetIndexers"
 	// UserServiceSearchProcedure is the procedure name of the UserService's Search RPC.
 	UserServiceSearchProcedure = "/chill.v4.UserService/Search"
+	// UserServiceSearchStreamProcedure is the procedure name of the UserService's SearchStream RPC.
+	UserServiceSearchStreamProcedure = "/chill.v4.UserService/SearchStream"
 	// UserServiceGetMoviesProcedure is the procedure name of the UserService's GetMovies RPC.
 	UserServiceGetMoviesProcedure = "/chill.v4.UserService/GetMovies"
 	// UserServiceGetTVShowsProcedure is the procedure name of the UserService's GetTVShows RPC.
@@ -320,6 +322,13 @@ var (
 			Procedure:  UserServiceSearchProcedure,
 		}
 	})
+	userServiceSearchStreamSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeServer,
+			Schema:     v4.File_chill_v4_api_proto.Services().ByName("UserService").Methods().ByName("SearchStream"),
+			Procedure:  UserServiceSearchStreamProcedure,
+		}
+	})
 	userServiceGetMoviesSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
@@ -495,6 +504,15 @@ var (
 type UserServiceClient interface {
 	GetIndexers(context.Context, *v4.UserGetIndexersRequest) (*v4.UserGetIndexersResponse, error)
 	Search(context.Context, *v4.UserSearchRequest) (*v4.SearchResponse, error)
+	// Stream sequenced search events for one search. The first event is
+	// started with sequence 1; every later event increments sequence by one.
+	// Tracker events carry result deltas and retry attempts. preview_ready is
+	// sent at most once when min(ceil(selected / 2), 3) selected trackers return
+	// nonempty results. The stream ends with one terminal event: done on a clean
+	// finish, or error when the search fails. Results and tracker stats
+	// delivered before a terminal error stay valid; the server never restarts
+	// the search on the stream. Rewritten provider queries are never sent.
+	SearchStream(context.Context, *v4.UserSearchStreamRequest) (UserServiceSearchStreamClientStream, error)
 	GetMovies(context.Context, *v4.GetMoviesRequest) (*v4.GetMoviesResponse, error)
 	GetTVShows(context.Context, *v4.GetTVShowsRequest) (*v4.GetTVShowsResponse, error)
 	GetTVShowDetail(context.Context, *v4.GetTVShowDetailRequest) (*v4.GetTVShowDetailResponse, error)
@@ -554,10 +572,39 @@ func NewUserServiceClient(client *connect.Client) UserServiceClient {
 	return &userServiceClient{client: client}
 }
 
+// UserServiceSearchStreamClientStream is the client stream for the UserService's SearchStream RPC.
+type UserServiceSearchStreamClientStream struct {
+	stream connect.ClientStream
+}
+
+// Receive returns the next response message from the server.
+func (s UserServiceSearchStreamClientStream) Receive() (*v4.SearchStreamEvent, error) {
+	var res v4.SearchStreamEvent
+	if err := s.stream.Receive(&res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+// Close releases the stream's resources. It is idempotent and is typically deferred to clean up a
+// stream abandoned before io.EOF.
+func (s UserServiceSearchStreamClientStream) Close() error {
+	return s.stream.Close()
+}
+
 // UserServiceHandler is an implementation of the chill.v4.UserService service.
 type UserServiceHandler interface {
 	GetIndexers(context.Context, *v4.UserGetIndexersRequest) (*v4.UserGetIndexersResponse, error)
 	Search(context.Context, *v4.UserSearchRequest) (*v4.SearchResponse, error)
+	// Stream sequenced search events for one search. The first event is
+	// started with sequence 1; every later event increments sequence by one.
+	// Tracker events carry result deltas and retry attempts. preview_ready is
+	// sent at most once when min(ceil(selected / 2), 3) selected trackers return
+	// nonempty results. The stream ends with one terminal event: done on a clean
+	// finish, or error when the search fails. Results and tracker stats
+	// delivered before a terminal error stay valid; the server never restarts
+	// the search on the stream. Rewritten provider queries are never sent.
+	SearchStream(context.Context, *v4.UserSearchStreamRequest, UserServiceSearchStreamServerStream) error
 	GetMovies(context.Context, *v4.GetMoviesRequest) (*v4.GetMoviesResponse, error)
 	GetTVShows(context.Context, *v4.GetTVShowsRequest) (*v4.GetTVShowsResponse, error)
 	GetTVShowDetail(context.Context, *v4.GetTVShowDetailRequest) (*v4.GetTVShowDetailResponse, error)
@@ -617,6 +664,7 @@ func RegisterUserServiceHandler(server *connect.Server, svc UserServiceHandler) 
 	server.Register(
 		connect.Method{Spec: userServiceGetIndexersSpec(), Handler: adapter.getIndexers},
 		connect.Method{Spec: userServiceSearchSpec(), Handler: adapter.search},
+		connect.Method{Spec: userServiceSearchStreamSpec(), Handler: adapter.searchStream},
 		connect.Method{Spec: userServiceGetMoviesSpec(), Handler: adapter.getMovies},
 		connect.Method{Spec: userServiceGetTVShowsSpec(), Handler: adapter.getTVShows},
 		connect.Method{Spec: userServiceGetTVShowDetailSpec(), Handler: adapter.getTVShowDetail},
@@ -643,6 +691,21 @@ func RegisterUserServiceHandler(server *connect.Server, svc UserServiceHandler) 
 	)
 }
 
+// UserServiceSearchStreamServerStream is the server stream for the UserService's SearchStream RPC.
+type UserServiceSearchStreamServerStream struct {
+	stream connect.ServerStream
+}
+
+// SendHeaders flushes the response headers without a message. The first Send does this implicitly.
+func (s UserServiceSearchStreamServerStream) SendHeaders() error {
+	return s.stream.SendHeaders()
+}
+
+// Send sends a response message to the client.
+func (s UserServiceSearchStreamServerStream) Send(res *v4.SearchStreamEvent) error {
+	return s.stream.Send(res)
+}
+
 // UnimplementedUserServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedUserServiceHandler struct{}
 
@@ -652,6 +715,10 @@ func (UnimplementedUserServiceHandler) GetIndexers(context.Context, *v4.UserGetI
 
 func (UnimplementedUserServiceHandler) Search(context.Context, *v4.UserSearchRequest) (*v4.SearchResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "chill.v4.UserService.Search is not implemented")
+}
+
+func (UnimplementedUserServiceHandler) SearchStream(context.Context, *v4.UserSearchStreamRequest, UserServiceSearchStreamServerStream) error {
+	return connect.NewError(connect.CodeUnimplemented, "chill.v4.UserService.SearchStream is not implemented")
 }
 
 func (UnimplementedUserServiceHandler) GetMovies(context.Context, *v4.GetMoviesRequest) (*v4.GetMoviesResponse, error) {
@@ -764,6 +831,14 @@ func (c *userServiceClient) Search(ctx context.Context, req *v4.UserSearchReques
 		return nil, err
 	}
 	return &res, nil
+}
+
+func (c *userServiceClient) SearchStream(ctx context.Context, req *v4.UserSearchStreamRequest) (UserServiceSearchStreamClientStream, error) {
+	stream, err := c.client.CallServerStream(ctx, userServiceSearchStreamSpec(), req)
+	if err != nil {
+		return UserServiceSearchStreamClientStream{}, err
+	}
+	return UserServiceSearchStreamClientStream{stream: stream}, nil
 }
 
 func (c *userServiceClient) GetMovies(ctx context.Context, req *v4.GetMoviesRequest) (*v4.GetMoviesResponse, error) {
@@ -974,6 +1049,14 @@ func (h userServiceHandler) search(ctx context.Context, _ connect.Spec, stream c
 		return err
 	}
 	return stream.Send(res)
+}
+
+func (h userServiceHandler) searchStream(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v4.UserSearchStreamRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	return h.svc.SearchStream(ctx, &req, UserServiceSearchStreamServerStream{stream: stream})
 }
 
 func (h userServiceHandler) getMovies(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
