@@ -415,6 +415,115 @@ func (IndexerStatus) EnumDescriptor() ([]byte, []int) {
 	return file_chill_v4_api_proto_rawDescGZIP(), []int{7}
 }
 
+type SearchWait int32
+
+const (
+	// Treated as SEARCH_WAIT_ALL. Clients that omit wait send this value.
+	SearchWait_SEARCH_WAIT_UNSPECIFIED SearchWait = 0
+	// Return after all selected trackers finish or time out.
+	SearchWait_SEARCH_WAIT_ALL SearchWait = 1
+	// Return when min(ceil(selected / 2), 3) selected trackers return nonempty
+	// results, or when all selected trackers finish or time out. A response
+	// returned at that quorum sets SearchResponse.completion to
+	// SEARCH_COMPLETION_PARTIAL.
+	SearchWait_SEARCH_WAIT_FASTEST SearchWait = 2
+)
+
+// Enum value maps for SearchWait.
+var (
+	SearchWait_name = map[int32]string{
+		0: "SEARCH_WAIT_UNSPECIFIED",
+		1: "SEARCH_WAIT_ALL",
+		2: "SEARCH_WAIT_FASTEST",
+	}
+	SearchWait_value = map[string]int32{
+		"SEARCH_WAIT_UNSPECIFIED": 0,
+		"SEARCH_WAIT_ALL":         1,
+		"SEARCH_WAIT_FASTEST":     2,
+	}
+)
+
+func (x SearchWait) Enum() *SearchWait {
+	p := new(SearchWait)
+	*p = x
+	return p
+}
+
+func (x SearchWait) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SearchWait) Descriptor() protoreflect.EnumDescriptor {
+	return file_chill_v4_api_proto_enumTypes[8].Descriptor()
+}
+
+func (SearchWait) Type() protoreflect.EnumType {
+	return &file_chill_v4_api_proto_enumTypes[8]
+}
+
+func (x SearchWait) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SearchWait.Descriptor instead.
+func (SearchWait) EnumDescriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{8}
+}
+
+type SearchCompletion int32
+
+const (
+	// Completion was not reported. Servers that do not set completion send this
+	// value, so clients can distinguish an older response from FINAL or PARTIAL.
+	SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED SearchCompletion = 0
+	// Every selected tracker finished or timed out.
+	SearchCompletion_SEARCH_COMPLETION_FINAL SearchCompletion = 1
+	// The server returned before every selected tracker finished, so results may
+	// be missing trackers.
+	SearchCompletion_SEARCH_COMPLETION_PARTIAL SearchCompletion = 2
+)
+
+// Enum value maps for SearchCompletion.
+var (
+	SearchCompletion_name = map[int32]string{
+		0: "SEARCH_COMPLETION_UNSPECIFIED",
+		1: "SEARCH_COMPLETION_FINAL",
+		2: "SEARCH_COMPLETION_PARTIAL",
+	}
+	SearchCompletion_value = map[string]int32{
+		"SEARCH_COMPLETION_UNSPECIFIED": 0,
+		"SEARCH_COMPLETION_FINAL":       1,
+		"SEARCH_COMPLETION_PARTIAL":     2,
+	}
+)
+
+func (x SearchCompletion) Enum() *SearchCompletion {
+	p := new(SearchCompletion)
+	*p = x
+	return p
+}
+
+func (x SearchCompletion) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SearchCompletion) Descriptor() protoreflect.EnumDescriptor {
+	return file_chill_v4_api_proto_enumTypes[9].Descriptor()
+}
+
+func (SearchCompletion) Type() protoreflect.EnumType {
+	return &file_chill_v4_api_proto_enumTypes[9]
+}
+
+func (x SearchCompletion) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SearchCompletion.Descriptor instead.
+func (SearchCompletion) EnumDescriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{9}
+}
+
 type MoviesSource int32
 
 const (
@@ -457,11 +566,11 @@ func (x MoviesSource) String() string {
 }
 
 func (MoviesSource) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[8].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[10].Descriptor()
 }
 
 func (MoviesSource) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[8]
+	return &file_chill_v4_api_proto_enumTypes[10]
 }
 
 func (x MoviesSource) Number() protoreflect.EnumNumber {
@@ -470,7 +579,7 @@ func (x MoviesSource) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MoviesSource.Descriptor instead.
 func (MoviesSource) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{8}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{10}
 }
 
 type TVShowsSource int32
@@ -530,11 +639,11 @@ func (x TVShowsSource) String() string {
 }
 
 func (TVShowsSource) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[9].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[11].Descriptor()
 }
 
 func (TVShowsSource) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[9]
+	return &file_chill_v4_api_proto_enumTypes[11]
 }
 
 func (x TVShowsSource) Number() protoreflect.EnumNumber {
@@ -543,7 +652,7 @@ func (x TVShowsSource) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TVShowsSource.Descriptor instead.
 func (TVShowsSource) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{9}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{11}
 }
 
 type TVShowStatus int32
@@ -588,11 +697,11 @@ func (x TVShowStatus) String() string {
 }
 
 func (TVShowStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[10].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[12].Descriptor()
 }
 
 func (TVShowStatus) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[10]
+	return &file_chill_v4_api_proto_enumTypes[12]
 }
 
 func (x TVShowStatus) Number() protoreflect.EnumNumber {
@@ -601,7 +710,7 @@ func (x TVShowStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TVShowStatus.Descriptor instead.
 func (TVShowStatus) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{10}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{12}
 }
 
 type ResolutionFilter int32
@@ -640,11 +749,11 @@ func (x ResolutionFilter) String() string {
 }
 
 func (ResolutionFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[11].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[13].Descriptor()
 }
 
 func (ResolutionFilter) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[11]
+	return &file_chill_v4_api_proto_enumTypes[13]
 }
 
 func (x ResolutionFilter) Number() protoreflect.EnumNumber {
@@ -653,7 +762,7 @@ func (x ResolutionFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResolutionFilter.Descriptor instead.
 func (ResolutionFilter) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{11}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{13}
 }
 
 type CodecFilter int32
@@ -689,11 +798,11 @@ func (x CodecFilter) String() string {
 }
 
 func (CodecFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[12].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[14].Descriptor()
 }
 
 func (CodecFilter) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[12]
+	return &file_chill_v4_api_proto_enumTypes[14]
 }
 
 func (x CodecFilter) Number() protoreflect.EnumNumber {
@@ -702,7 +811,7 @@ func (x CodecFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CodecFilter.Descriptor instead.
 func (CodecFilter) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{12}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{14}
 }
 
 type OtherFilter int32
@@ -735,11 +844,11 @@ func (x OtherFilter) String() string {
 }
 
 func (OtherFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[13].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[15].Descriptor()
 }
 
 func (OtherFilter) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[13]
+	return &file_chill_v4_api_proto_enumTypes[15]
 }
 
 func (x OtherFilter) Number() protoreflect.EnumNumber {
@@ -748,7 +857,7 @@ func (x OtherFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OtherFilter.Descriptor instead.
 func (OtherFilter) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{13}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{15}
 }
 
 type SearchResultDisplayBehavior int32
@@ -784,11 +893,11 @@ func (x SearchResultDisplayBehavior) String() string {
 }
 
 func (SearchResultDisplayBehavior) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[14].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[16].Descriptor()
 }
 
 func (SearchResultDisplayBehavior) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[14]
+	return &file_chill_v4_api_proto_enumTypes[16]
 }
 
 func (x SearchResultDisplayBehavior) Number() protoreflect.EnumNumber {
@@ -797,7 +906,7 @@ func (x SearchResultDisplayBehavior) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SearchResultDisplayBehavior.Descriptor instead.
 func (SearchResultDisplayBehavior) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{14}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{16}
 }
 
 type SearchResultTitleBehavior int32
@@ -833,11 +942,11 @@ func (x SearchResultTitleBehavior) String() string {
 }
 
 func (SearchResultTitleBehavior) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[15].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[17].Descriptor()
 }
 
 func (SearchResultTitleBehavior) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[15]
+	return &file_chill_v4_api_proto_enumTypes[17]
 }
 
 func (x SearchResultTitleBehavior) Number() protoreflect.EnumNumber {
@@ -846,7 +955,7 @@ func (x SearchResultTitleBehavior) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SearchResultTitleBehavior.Descriptor instead.
 func (SearchResultTitleBehavior) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{15}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{17}
 }
 
 type SortBy int32
@@ -891,11 +1000,11 @@ func (x SortBy) String() string {
 }
 
 func (SortBy) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[16].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[18].Descriptor()
 }
 
 func (SortBy) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[16]
+	return &file_chill_v4_api_proto_enumTypes[18]
 }
 
 func (x SortBy) Number() protoreflect.EnumNumber {
@@ -904,7 +1013,7 @@ func (x SortBy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SortBy.Descriptor instead.
 func (SortBy) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{16}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{18}
 }
 
 type SortDirection int32
@@ -940,11 +1049,11 @@ func (x SortDirection) String() string {
 }
 
 func (SortDirection) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[17].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[19].Descriptor()
 }
 
 func (SortDirection) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[17]
+	return &file_chill_v4_api_proto_enumTypes[19]
 }
 
 func (x SortDirection) Number() protoreflect.EnumNumber {
@@ -953,7 +1062,7 @@ func (x SortDirection) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SortDirection.Descriptor instead.
 func (SortDirection) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{17}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{19}
 }
 
 type CatalogSort int32
@@ -999,11 +1108,11 @@ func (x CatalogSort) String() string {
 }
 
 func (CatalogSort) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[18].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[20].Descriptor()
 }
 
 func (CatalogSort) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[18]
+	return &file_chill_v4_api_proto_enumTypes[20]
 }
 
 func (x CatalogSort) Number() protoreflect.EnumNumber {
@@ -1012,7 +1121,7 @@ func (x CatalogSort) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CatalogSort.Descriptor instead.
 func (CatalogSort) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{18}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{20}
 }
 
 type BingeMediaType int32
@@ -1048,11 +1157,11 @@ func (x BingeMediaType) String() string {
 }
 
 func (BingeMediaType) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[19].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[21].Descriptor()
 }
 
 func (BingeMediaType) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[19]
+	return &file_chill_v4_api_proto_enumTypes[21]
 }
 
 func (x BingeMediaType) Number() protoreflect.EnumNumber {
@@ -1061,7 +1170,7 @@ func (x BingeMediaType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BingeMediaType.Descriptor instead.
 func (BingeMediaType) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{19}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{21}
 }
 
 type ResolvePlaybackRequest struct {
@@ -2136,8 +2245,12 @@ func (x *UserIndexer) GetLogoUrl() string {
 }
 
 type CoreSearchRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Query string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	// Controls how long the unary response waits for selected trackers.
+	// Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+	// behavior for old clients.
+	Wait          SearchWait `protobuf:"varint,2,opt,name=wait,proto3,enum=chill.v4.SearchWait" json:"wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2177,6 +2290,13 @@ func (x *CoreSearchRequest) GetQuery() string {
 		return x.Query
 	}
 	return ""
+}
+
+func (x *CoreSearchRequest) GetWait() SearchWait {
+	if x != nil {
+		return x.Wait
+	}
+	return SearchWait_SEARCH_WAIT_UNSPECIFIED
 }
 
 // Facts parsed once from a release name with chill-institute/torrentname.
@@ -2592,10 +2712,17 @@ func (x *SearchResult) GetReleaseInfo() *ReleaseInfo {
 }
 
 type SearchResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
-	Results       []*SearchResult        `protobuf:"bytes,2,rep,name=results,proto3" json:"results,omitempty"`
-	IndexerStats  []*IndexerStat         `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Query        string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	Results      []*SearchResult        `protobuf:"bytes,2,rep,name=results,proto3" json:"results,omitempty"`
+	IndexerStats []*IndexerStat         `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
+	// Whether the response is complete. Omitted or
+	// SEARCH_COMPLETION_UNSPECIFIED means completion was not reported, as with
+	// older servers; clients must not treat it as PARTIAL. SEARCH_COMPLETION_FINAL
+	// means every selected tracker finished or timed out.
+	// SEARCH_COMPLETION_PARTIAL means the server returned before every selected
+	// tracker finished, for example at the SEARCH_WAIT_FASTEST quorum.
+	Completion    SearchCompletion `protobuf:"varint,4,opt,name=completion,proto3,enum=chill.v4.SearchCompletion" json:"completion,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2649,6 +2776,13 @@ func (x *SearchResponse) GetIndexerStats() []*IndexerStat {
 		return x.IndexerStats
 	}
 	return nil
+}
+
+func (x *SearchResponse) GetCompletion() SearchCompletion {
+	if x != nil {
+		return x.Completion
+	}
+	return SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED
 }
 
 type IndexerStat struct {
@@ -2728,9 +2862,13 @@ func (x *IndexerStat) GetError() string {
 }
 
 type UserSearchRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
-	IndexerId     *string                `protobuf:"bytes,2,opt,name=indexer_id,json=indexerId,proto3,oneof" json:"indexer_id,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Query     string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	IndexerId *string                `protobuf:"bytes,2,opt,name=indexer_id,json=indexerId,proto3,oneof" json:"indexer_id,omitempty"`
+	// Controls how long the unary response waits for selected trackers.
+	// Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+	// behavior for old clients.
+	Wait          SearchWait `protobuf:"varint,3,opt,name=wait,proto3,enum=chill.v4.SearchWait" json:"wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2777,6 +2915,13 @@ func (x *UserSearchRequest) GetIndexerId() string {
 		return *x.IndexerId
 	}
 	return ""
+}
+
+func (x *UserSearchRequest) GetWait() SearchWait {
+	if x != nil {
+		return x.Wait
+	}
+	return SearchWait_SEARCH_WAIT_UNSPECIFIED
 }
 
 type GetMoviesBySourceRequest struct {
@@ -7115,9 +7260,10 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x04tags\x18\x04 \x03(\tR\x04tags\x124\n" +
 	"\x06status\x18\a \x01(\x0e2\x17.chill.v4.IndexerStatusH\x00R\x06status\x88\x01\x01\x12\x19\n" +
 	"\blogo_url\x18\b \x01(\tR\alogoUrlB\t\n" +
-	"\a_statusJ\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\ahealthy\")\n" +
+	"\a_statusJ\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\ahealthy\"S\n" +
 	"\x11CoreSearchRequest\x12\x14\n" +
-	"\x05query\x18\x01 \x01(\tR\x05query\"\xd8\x06\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\x12(\n" +
+	"\x04wait\x18\x02 \x01(\x0e2\x14.chill.v4.SearchWaitR\x04wait\"\xd8\x06\n" +
 	"\vReleaseInfo\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12\x17\n" +
 	"\x04year\x18\x02 \x01(\x05H\x00R\x04year\x88\x01\x01\x12\x1b\n" +
@@ -7179,22 +7325,26 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\frelease_info\x18\v \x01(\v2\x15.chill.v4.ReleaseInfoH\x01R\vreleaseInfo\x88\x01\x01B\n" +
 	"\n" +
 	"\b_imdb_idB\x0f\n" +
-	"\r_release_info\"\x94\x01\n" +
+	"\r_release_info\"\xd0\x01\n" +
 	"\x0eSearchResponse\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x120\n" +
 	"\aresults\x18\x02 \x03(\v2\x16.chill.v4.SearchResultR\aresults\x12:\n" +
-	"\rindexer_stats\x18\x03 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\"\x89\x01\n" +
+	"\rindexer_stats\x18\x03 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\x12:\n" +
+	"\n" +
+	"completion\x18\x04 \x01(\x0e2\x1a.chill.v4.SearchCompletionR\n" +
+	"completion\"\x89\x01\n" +
 	"\vIndexerStat\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"elapsed_ms\x18\x03 \x01(\x05R\telapsedMs\x12!\n" +
 	"\fresult_count\x18\x04 \x01(\x05R\vresultCount\x12\x14\n" +
-	"\x05error\x18\x05 \x01(\tR\x05error\"\\\n" +
+	"\x05error\x18\x05 \x01(\tR\x05error\"\x86\x01\n" +
 	"\x11UserSearchRequest\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x12\"\n" +
 	"\n" +
-	"indexer_id\x18\x02 \x01(\tH\x00R\tindexerId\x88\x01\x01B\r\n" +
+	"indexer_id\x18\x02 \x01(\tH\x00R\tindexerId\x88\x01\x01\x12(\n" +
+	"\x04wait\x18\x03 \x01(\x0e2\x14.chill.v4.SearchWaitR\x04waitB\r\n" +
 	"\v_indexer_id\"J\n" +
 	"\x18GetMoviesBySourceRequest\x12.\n" +
 	"\x06source\x18\x01 \x01(\x0e2\x16.chill.v4.MoviesSourceR\x06source\"\xf5\x03\n" +
@@ -7585,7 +7735,16 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x1aINDEXER_STATUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16INDEXER_STATUS_HEALTHY\x10\x01\x12\x1b\n" +
 	"\x17INDEXER_STATUS_DEGRADED\x10\x02\x12\x17\n" +
-	"\x13INDEXER_STATUS_DOWN\x10\x03*\xc3\x01\n" +
+	"\x13INDEXER_STATUS_DOWN\x10\x03*W\n" +
+	"\n" +
+	"SearchWait\x12\x1b\n" +
+	"\x17SEARCH_WAIT_UNSPECIFIED\x10\x00\x12\x13\n" +
+	"\x0fSEARCH_WAIT_ALL\x10\x01\x12\x17\n" +
+	"\x13SEARCH_WAIT_FASTEST\x10\x02*q\n" +
+	"\x10SearchCompletion\x12!\n" +
+	"\x1dSEARCH_COMPLETION_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17SEARCH_COMPLETION_FINAL\x10\x01\x12\x1d\n" +
+	"\x19SEARCH_COMPLETION_PARTIAL\x10\x02*\xc3\x01\n" +
 	"\fMoviesSource\x12\x1d\n" +
 	"\x19MOVIES_SOURCE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dMOVIES_SOURCE_IMDB_MOVIEMETER\x10\x01\x12\x1e\n" +
@@ -7860,7 +8019,7 @@ func file_chill_v4_api_proto_rawDescGZIP() []byte {
 	return file_chill_v4_api_proto_rawDescData
 }
 
-var file_chill_v4_api_proto_enumTypes = make([]protoimpl.EnumInfo, 20)
+var file_chill_v4_api_proto_enumTypes = make([]protoimpl.EnumInfo, 22)
 var file_chill_v4_api_proto_msgTypes = make([]protoimpl.MessageInfo, 88)
 var file_chill_v4_api_proto_goTypes = []any{
 	(PlaybackDelivery)(0),                    // 0: chill.v4.PlaybackDelivery
@@ -7871,264 +8030,269 @@ var file_chill_v4_api_proto_goTypes = []any{
 	(AudioCodec)(0),                          // 5: chill.v4.AudioCodec
 	(SubtitleFormat)(0),                      // 6: chill.v4.SubtitleFormat
 	(IndexerStatus)(0),                       // 7: chill.v4.IndexerStatus
-	(MoviesSource)(0),                        // 8: chill.v4.MoviesSource
-	(TVShowsSource)(0),                       // 9: chill.v4.TVShowsSource
-	(TVShowStatus)(0),                        // 10: chill.v4.TVShowStatus
-	(ResolutionFilter)(0),                    // 11: chill.v4.ResolutionFilter
-	(CodecFilter)(0),                         // 12: chill.v4.CodecFilter
-	(OtherFilter)(0),                         // 13: chill.v4.OtherFilter
-	(SearchResultDisplayBehavior)(0),         // 14: chill.v4.SearchResultDisplayBehavior
-	(SearchResultTitleBehavior)(0),           // 15: chill.v4.SearchResultTitleBehavior
-	(SortBy)(0),                              // 16: chill.v4.SortBy
-	(SortDirection)(0),                       // 17: chill.v4.SortDirection
-	(CatalogSort)(0),                         // 18: chill.v4.CatalogSort
-	(BingeMediaType)(0),                      // 19: chill.v4.BingeMediaType
-	(*ResolvePlaybackRequest)(nil),           // 20: chill.v4.ResolvePlaybackRequest
-	(*ResolvePlaybackResponse)(nil),          // 21: chill.v4.ResolvePlaybackResponse
-	(*PlaybackReady)(nil),                    // 22: chill.v4.PlaybackReady
-	(*PlaybackPending)(nil),                  // 23: chill.v4.PlaybackPending
-	(*StartPlaybackConversionRequest)(nil),   // 24: chill.v4.StartPlaybackConversionRequest
-	(*StartPlaybackConversionResponse)(nil),  // 25: chill.v4.StartPlaybackConversionResponse
-	(*PlaybackUnavailable)(nil),              // 26: chill.v4.PlaybackUnavailable
-	(*PlaybackUrl)(nil),                      // 27: chill.v4.PlaybackUrl
-	(*PlaybackFormat)(nil),                   // 28: chill.v4.PlaybackFormat
-	(*Subtitle)(nil),                         // 29: chill.v4.Subtitle
-	(*HealthCheckRequest)(nil),               // 30: chill.v4.HealthCheckRequest
-	(*HealthResponse)(nil),                   // 31: chill.v4.HealthResponse
-	(*CoreGetIndexersRequest)(nil),           // 32: chill.v4.CoreGetIndexersRequest
-	(*Indexer)(nil),                          // 33: chill.v4.Indexer
-	(*CoreGetIndexersResponse)(nil),          // 34: chill.v4.CoreGetIndexersResponse
-	(*UserGetIndexersRequest)(nil),           // 35: chill.v4.UserGetIndexersRequest
-	(*UserGetIndexersResponse)(nil),          // 36: chill.v4.UserGetIndexersResponse
-	(*UserIndexer)(nil),                      // 37: chill.v4.UserIndexer
-	(*CoreSearchRequest)(nil),                // 38: chill.v4.CoreSearchRequest
-	(*ReleaseInfo)(nil),                      // 39: chill.v4.ReleaseInfo
-	(*SearchResult)(nil),                     // 40: chill.v4.SearchResult
-	(*SearchResponse)(nil),                   // 41: chill.v4.SearchResponse
-	(*IndexerStat)(nil),                      // 42: chill.v4.IndexerStat
-	(*UserSearchRequest)(nil),                // 43: chill.v4.UserSearchRequest
-	(*GetMoviesBySourceRequest)(nil),         // 44: chill.v4.GetMoviesBySourceRequest
-	(*Movie)(nil),                            // 45: chill.v4.Movie
-	(*GetMoviesBySourceResponse)(nil),        // 46: chill.v4.GetMoviesBySourceResponse
-	(*GetMoviesRequest)(nil),                 // 47: chill.v4.GetMoviesRequest
-	(*GetMoviesResponse)(nil),                // 48: chill.v4.GetMoviesResponse
-	(*TVShow)(nil),                           // 49: chill.v4.TVShow
-	(*GetTVShowsBySourceRequest)(nil),        // 50: chill.v4.GetTVShowsBySourceRequest
-	(*GetTVShowsBySourceResponse)(nil),       // 51: chill.v4.GetTVShowsBySourceResponse
-	(*GetTVShowsRequest)(nil),                // 52: chill.v4.GetTVShowsRequest
-	(*GetTVShowsResponse)(nil),               // 53: chill.v4.GetTVShowsResponse
-	(*TVShowDetail)(nil),                     // 54: chill.v4.TVShowDetail
-	(*TVShowSeason)(nil),                     // 55: chill.v4.TVShowSeason
-	(*TVShowEpisode)(nil),                    // 56: chill.v4.TVShowEpisode
-	(*GetTVShowDetailRequest)(nil),           // 57: chill.v4.GetTVShowDetailRequest
-	(*GetTVShowDetailResponse)(nil),          // 58: chill.v4.GetTVShowDetailResponse
-	(*GetTVShowSeasonRequest)(nil),           // 59: chill.v4.GetTVShowSeasonRequest
-	(*GetTVShowSeasonResponse)(nil),          // 60: chill.v4.GetTVShowSeasonResponse
-	(*TVShowDownload)(nil),                   // 61: chill.v4.TVShowDownload
-	(*GetTVShowEpisodeDownloadRequest)(nil),  // 62: chill.v4.GetTVShowEpisodeDownloadRequest
-	(*GetTVShowEpisodeDownloadResponse)(nil), // 63: chill.v4.GetTVShowEpisodeDownloadResponse
-	(*GetTVShowSeasonDownloadsRequest)(nil),  // 64: chill.v4.GetTVShowSeasonDownloadsRequest
-	(*GetTVShowSeasonDownloadsResponse)(nil), // 65: chill.v4.GetTVShowSeasonDownloadsResponse
-	(*TVShowEpisodeDownloadResult)(nil),      // 66: chill.v4.TVShowEpisodeDownloadResult
-	(*GetUserSettingsRequest)(nil),           // 67: chill.v4.GetUserSettingsRequest
-	(*UserSettings)(nil),                     // 68: chill.v4.UserSettings
-	(*SearchSettings)(nil),                   // 69: chill.v4.SearchSettings
-	(*CatalogSettings)(nil),                  // 70: chill.v4.CatalogSettings
-	(*DownloadSettings)(nil),                 // 71: chill.v4.DownloadSettings
-	(*SaveUserSettingsRequest)(nil),          // 72: chill.v4.SaveUserSettingsRequest
-	(*CatalogOrigin)(nil),                    // 73: chill.v4.CatalogOrigin
-	(*AddTransferRequest)(nil),               // 74: chill.v4.AddTransferRequest
-	(*AddTransferResponse)(nil),              // 75: chill.v4.AddTransferResponse
-	(*GetTransferRequest)(nil),               // 76: chill.v4.GetTransferRequest
-	(*GetTransferResponse)(nil),              // 77: chill.v4.GetTransferResponse
-	(*Transfer)(nil),                         // 78: chill.v4.Transfer
-	(*GetDownloadFolderRequest)(nil),         // 79: chill.v4.GetDownloadFolderRequest
-	(*GetDownloadFolderResponse)(nil),        // 80: chill.v4.GetDownloadFolderResponse
-	(*GetFolderRequest)(nil),                 // 81: chill.v4.GetFolderRequest
-	(*UserFile)(nil),                         // 82: chill.v4.UserFile
-	(*GetFolderResponse)(nil),                // 83: chill.v4.GetFolderResponse
-	(*FindOwnedVideosRequest)(nil),           // 84: chill.v4.FindOwnedVideosRequest
-	(*FindOwnedVideosResponse)(nil),          // 85: chill.v4.FindOwnedVideosResponse
-	(*GetUserProfileRequest)(nil),            // 86: chill.v4.GetUserProfileRequest
-	(*UserProfile)(nil),                      // 87: chill.v4.UserProfile
-	(*BingeItemInput)(nil),                   // 88: chill.v4.BingeItemInput
-	(*BingeItem)(nil),                        // 89: chill.v4.BingeItem
-	(*BingeSummary)(nil),                     // 90: chill.v4.BingeSummary
-	(*Binge)(nil),                            // 91: chill.v4.Binge
-	(*ListBingesRequest)(nil),                // 92: chill.v4.ListBingesRequest
-	(*ListBingesResponse)(nil),               // 93: chill.v4.ListBingesResponse
-	(*GetBingeRequest)(nil),                  // 94: chill.v4.GetBingeRequest
-	(*GetBingeResponse)(nil),                 // 95: chill.v4.GetBingeResponse
-	(*CreateBingeRequest)(nil),               // 96: chill.v4.CreateBingeRequest
-	(*CreateBingeResponse)(nil),              // 97: chill.v4.CreateBingeResponse
-	(*UpdateBingeRequest)(nil),               // 98: chill.v4.UpdateBingeRequest
-	(*UpdateBingeResponse)(nil),              // 99: chill.v4.UpdateBingeResponse
-	(*DeleteBingeRequest)(nil),               // 100: chill.v4.DeleteBingeRequest
-	(*DeleteBingeResponse)(nil),              // 101: chill.v4.DeleteBingeResponse
-	(*BingeItemsUnresolved)(nil),             // 102: chill.v4.BingeItemsUnresolved
-	(*SetBingeCuratorNameRequest)(nil),       // 103: chill.v4.SetBingeCuratorNameRequest
-	(*SetBingeCuratorNameResponse)(nil),      // 104: chill.v4.SetBingeCuratorNameResponse
-	(*SearchBingeTitlesRequest)(nil),         // 105: chill.v4.SearchBingeTitlesRequest
-	(*BingeTitleMatch)(nil),                  // 106: chill.v4.BingeTitleMatch
-	(*SearchBingeTitlesResponse)(nil),        // 107: chill.v4.SearchBingeTitlesResponse
-	(*timestamppb.Timestamp)(nil),            // 108: google.protobuf.Timestamp
+	(SearchWait)(0),                          // 8: chill.v4.SearchWait
+	(SearchCompletion)(0),                    // 9: chill.v4.SearchCompletion
+	(MoviesSource)(0),                        // 10: chill.v4.MoviesSource
+	(TVShowsSource)(0),                       // 11: chill.v4.TVShowsSource
+	(TVShowStatus)(0),                        // 12: chill.v4.TVShowStatus
+	(ResolutionFilter)(0),                    // 13: chill.v4.ResolutionFilter
+	(CodecFilter)(0),                         // 14: chill.v4.CodecFilter
+	(OtherFilter)(0),                         // 15: chill.v4.OtherFilter
+	(SearchResultDisplayBehavior)(0),         // 16: chill.v4.SearchResultDisplayBehavior
+	(SearchResultTitleBehavior)(0),           // 17: chill.v4.SearchResultTitleBehavior
+	(SortBy)(0),                              // 18: chill.v4.SortBy
+	(SortDirection)(0),                       // 19: chill.v4.SortDirection
+	(CatalogSort)(0),                         // 20: chill.v4.CatalogSort
+	(BingeMediaType)(0),                      // 21: chill.v4.BingeMediaType
+	(*ResolvePlaybackRequest)(nil),           // 22: chill.v4.ResolvePlaybackRequest
+	(*ResolvePlaybackResponse)(nil),          // 23: chill.v4.ResolvePlaybackResponse
+	(*PlaybackReady)(nil),                    // 24: chill.v4.PlaybackReady
+	(*PlaybackPending)(nil),                  // 25: chill.v4.PlaybackPending
+	(*StartPlaybackConversionRequest)(nil),   // 26: chill.v4.StartPlaybackConversionRequest
+	(*StartPlaybackConversionResponse)(nil),  // 27: chill.v4.StartPlaybackConversionResponse
+	(*PlaybackUnavailable)(nil),              // 28: chill.v4.PlaybackUnavailable
+	(*PlaybackUrl)(nil),                      // 29: chill.v4.PlaybackUrl
+	(*PlaybackFormat)(nil),                   // 30: chill.v4.PlaybackFormat
+	(*Subtitle)(nil),                         // 31: chill.v4.Subtitle
+	(*HealthCheckRequest)(nil),               // 32: chill.v4.HealthCheckRequest
+	(*HealthResponse)(nil),                   // 33: chill.v4.HealthResponse
+	(*CoreGetIndexersRequest)(nil),           // 34: chill.v4.CoreGetIndexersRequest
+	(*Indexer)(nil),                          // 35: chill.v4.Indexer
+	(*CoreGetIndexersResponse)(nil),          // 36: chill.v4.CoreGetIndexersResponse
+	(*UserGetIndexersRequest)(nil),           // 37: chill.v4.UserGetIndexersRequest
+	(*UserGetIndexersResponse)(nil),          // 38: chill.v4.UserGetIndexersResponse
+	(*UserIndexer)(nil),                      // 39: chill.v4.UserIndexer
+	(*CoreSearchRequest)(nil),                // 40: chill.v4.CoreSearchRequest
+	(*ReleaseInfo)(nil),                      // 41: chill.v4.ReleaseInfo
+	(*SearchResult)(nil),                     // 42: chill.v4.SearchResult
+	(*SearchResponse)(nil),                   // 43: chill.v4.SearchResponse
+	(*IndexerStat)(nil),                      // 44: chill.v4.IndexerStat
+	(*UserSearchRequest)(nil),                // 45: chill.v4.UserSearchRequest
+	(*GetMoviesBySourceRequest)(nil),         // 46: chill.v4.GetMoviesBySourceRequest
+	(*Movie)(nil),                            // 47: chill.v4.Movie
+	(*GetMoviesBySourceResponse)(nil),        // 48: chill.v4.GetMoviesBySourceResponse
+	(*GetMoviesRequest)(nil),                 // 49: chill.v4.GetMoviesRequest
+	(*GetMoviesResponse)(nil),                // 50: chill.v4.GetMoviesResponse
+	(*TVShow)(nil),                           // 51: chill.v4.TVShow
+	(*GetTVShowsBySourceRequest)(nil),        // 52: chill.v4.GetTVShowsBySourceRequest
+	(*GetTVShowsBySourceResponse)(nil),       // 53: chill.v4.GetTVShowsBySourceResponse
+	(*GetTVShowsRequest)(nil),                // 54: chill.v4.GetTVShowsRequest
+	(*GetTVShowsResponse)(nil),               // 55: chill.v4.GetTVShowsResponse
+	(*TVShowDetail)(nil),                     // 56: chill.v4.TVShowDetail
+	(*TVShowSeason)(nil),                     // 57: chill.v4.TVShowSeason
+	(*TVShowEpisode)(nil),                    // 58: chill.v4.TVShowEpisode
+	(*GetTVShowDetailRequest)(nil),           // 59: chill.v4.GetTVShowDetailRequest
+	(*GetTVShowDetailResponse)(nil),          // 60: chill.v4.GetTVShowDetailResponse
+	(*GetTVShowSeasonRequest)(nil),           // 61: chill.v4.GetTVShowSeasonRequest
+	(*GetTVShowSeasonResponse)(nil),          // 62: chill.v4.GetTVShowSeasonResponse
+	(*TVShowDownload)(nil),                   // 63: chill.v4.TVShowDownload
+	(*GetTVShowEpisodeDownloadRequest)(nil),  // 64: chill.v4.GetTVShowEpisodeDownloadRequest
+	(*GetTVShowEpisodeDownloadResponse)(nil), // 65: chill.v4.GetTVShowEpisodeDownloadResponse
+	(*GetTVShowSeasonDownloadsRequest)(nil),  // 66: chill.v4.GetTVShowSeasonDownloadsRequest
+	(*GetTVShowSeasonDownloadsResponse)(nil), // 67: chill.v4.GetTVShowSeasonDownloadsResponse
+	(*TVShowEpisodeDownloadResult)(nil),      // 68: chill.v4.TVShowEpisodeDownloadResult
+	(*GetUserSettingsRequest)(nil),           // 69: chill.v4.GetUserSettingsRequest
+	(*UserSettings)(nil),                     // 70: chill.v4.UserSettings
+	(*SearchSettings)(nil),                   // 71: chill.v4.SearchSettings
+	(*CatalogSettings)(nil),                  // 72: chill.v4.CatalogSettings
+	(*DownloadSettings)(nil),                 // 73: chill.v4.DownloadSettings
+	(*SaveUserSettingsRequest)(nil),          // 74: chill.v4.SaveUserSettingsRequest
+	(*CatalogOrigin)(nil),                    // 75: chill.v4.CatalogOrigin
+	(*AddTransferRequest)(nil),               // 76: chill.v4.AddTransferRequest
+	(*AddTransferResponse)(nil),              // 77: chill.v4.AddTransferResponse
+	(*GetTransferRequest)(nil),               // 78: chill.v4.GetTransferRequest
+	(*GetTransferResponse)(nil),              // 79: chill.v4.GetTransferResponse
+	(*Transfer)(nil),                         // 80: chill.v4.Transfer
+	(*GetDownloadFolderRequest)(nil),         // 81: chill.v4.GetDownloadFolderRequest
+	(*GetDownloadFolderResponse)(nil),        // 82: chill.v4.GetDownloadFolderResponse
+	(*GetFolderRequest)(nil),                 // 83: chill.v4.GetFolderRequest
+	(*UserFile)(nil),                         // 84: chill.v4.UserFile
+	(*GetFolderResponse)(nil),                // 85: chill.v4.GetFolderResponse
+	(*FindOwnedVideosRequest)(nil),           // 86: chill.v4.FindOwnedVideosRequest
+	(*FindOwnedVideosResponse)(nil),          // 87: chill.v4.FindOwnedVideosResponse
+	(*GetUserProfileRequest)(nil),            // 88: chill.v4.GetUserProfileRequest
+	(*UserProfile)(nil),                      // 89: chill.v4.UserProfile
+	(*BingeItemInput)(nil),                   // 90: chill.v4.BingeItemInput
+	(*BingeItem)(nil),                        // 91: chill.v4.BingeItem
+	(*BingeSummary)(nil),                     // 92: chill.v4.BingeSummary
+	(*Binge)(nil),                            // 93: chill.v4.Binge
+	(*ListBingesRequest)(nil),                // 94: chill.v4.ListBingesRequest
+	(*ListBingesResponse)(nil),               // 95: chill.v4.ListBingesResponse
+	(*GetBingeRequest)(nil),                  // 96: chill.v4.GetBingeRequest
+	(*GetBingeResponse)(nil),                 // 97: chill.v4.GetBingeResponse
+	(*CreateBingeRequest)(nil),               // 98: chill.v4.CreateBingeRequest
+	(*CreateBingeResponse)(nil),              // 99: chill.v4.CreateBingeResponse
+	(*UpdateBingeRequest)(nil),               // 100: chill.v4.UpdateBingeRequest
+	(*UpdateBingeResponse)(nil),              // 101: chill.v4.UpdateBingeResponse
+	(*DeleteBingeRequest)(nil),               // 102: chill.v4.DeleteBingeRequest
+	(*DeleteBingeResponse)(nil),              // 103: chill.v4.DeleteBingeResponse
+	(*BingeItemsUnresolved)(nil),             // 104: chill.v4.BingeItemsUnresolved
+	(*SetBingeCuratorNameRequest)(nil),       // 105: chill.v4.SetBingeCuratorNameRequest
+	(*SetBingeCuratorNameResponse)(nil),      // 106: chill.v4.SetBingeCuratorNameResponse
+	(*SearchBingeTitlesRequest)(nil),         // 107: chill.v4.SearchBingeTitlesRequest
+	(*BingeTitleMatch)(nil),                  // 108: chill.v4.BingeTitleMatch
+	(*SearchBingeTitlesResponse)(nil),        // 109: chill.v4.SearchBingeTitlesResponse
+	(*timestamppb.Timestamp)(nil),            // 110: google.protobuf.Timestamp
 }
 var file_chill_v4_api_proto_depIdxs = []int32{
 	0,   // 0: chill.v4.ResolvePlaybackRequest.delivery:type_name -> chill.v4.PlaybackDelivery
-	22,  // 1: chill.v4.ResolvePlaybackResponse.ready:type_name -> chill.v4.PlaybackReady
-	23,  // 2: chill.v4.ResolvePlaybackResponse.pending:type_name -> chill.v4.PlaybackPending
-	26,  // 3: chill.v4.ResolvePlaybackResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
-	27,  // 4: chill.v4.PlaybackReady.media:type_name -> chill.v4.PlaybackUrl
-	28,  // 5: chill.v4.PlaybackReady.format:type_name -> chill.v4.PlaybackFormat
-	29,  // 6: chill.v4.PlaybackReady.subtitles:type_name -> chill.v4.Subtitle
+	24,  // 1: chill.v4.ResolvePlaybackResponse.ready:type_name -> chill.v4.PlaybackReady
+	25,  // 2: chill.v4.ResolvePlaybackResponse.pending:type_name -> chill.v4.PlaybackPending
+	28,  // 3: chill.v4.ResolvePlaybackResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
+	29,  // 4: chill.v4.PlaybackReady.media:type_name -> chill.v4.PlaybackUrl
+	30,  // 5: chill.v4.PlaybackReady.format:type_name -> chill.v4.PlaybackFormat
+	31,  // 6: chill.v4.PlaybackReady.subtitles:type_name -> chill.v4.Subtitle
 	1,   // 7: chill.v4.PlaybackPending.reason:type_name -> chill.v4.PendingReason
-	23,  // 8: chill.v4.StartPlaybackConversionResponse.pending:type_name -> chill.v4.PlaybackPending
-	26,  // 9: chill.v4.StartPlaybackConversionResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
+	25,  // 8: chill.v4.StartPlaybackConversionResponse.pending:type_name -> chill.v4.PlaybackPending
+	28,  // 9: chill.v4.StartPlaybackConversionResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
 	2,   // 10: chill.v4.PlaybackUnavailable.reason:type_name -> chill.v4.UnavailableReason
-	108, // 11: chill.v4.PlaybackUrl.expires_at:type_name -> google.protobuf.Timestamp
+	110, // 11: chill.v4.PlaybackUrl.expires_at:type_name -> google.protobuf.Timestamp
 	3,   // 12: chill.v4.PlaybackFormat.container:type_name -> chill.v4.Container
 	4,   // 13: chill.v4.PlaybackFormat.video_codec:type_name -> chill.v4.VideoCodec
 	5,   // 14: chill.v4.PlaybackFormat.audio_codec:type_name -> chill.v4.AudioCodec
 	6,   // 15: chill.v4.Subtitle.format:type_name -> chill.v4.SubtitleFormat
-	27,  // 16: chill.v4.Subtitle.source:type_name -> chill.v4.PlaybackUrl
+	29,  // 16: chill.v4.Subtitle.source:type_name -> chill.v4.PlaybackUrl
 	7,   // 17: chill.v4.Indexer.status:type_name -> chill.v4.IndexerStatus
-	33,  // 18: chill.v4.CoreGetIndexersResponse.indexers:type_name -> chill.v4.Indexer
-	37,  // 19: chill.v4.UserGetIndexersResponse.indexers:type_name -> chill.v4.UserIndexer
+	35,  // 18: chill.v4.CoreGetIndexersResponse.indexers:type_name -> chill.v4.Indexer
+	39,  // 19: chill.v4.UserGetIndexersResponse.indexers:type_name -> chill.v4.UserIndexer
 	7,   // 20: chill.v4.UserIndexer.status:type_name -> chill.v4.IndexerStatus
-	39,  // 21: chill.v4.SearchResult.release_info:type_name -> chill.v4.ReleaseInfo
-	40,  // 22: chill.v4.SearchResponse.results:type_name -> chill.v4.SearchResult
-	42,  // 23: chill.v4.SearchResponse.indexer_stats:type_name -> chill.v4.IndexerStat
-	8,   // 24: chill.v4.GetMoviesBySourceRequest.source:type_name -> chill.v4.MoviesSource
-	8,   // 25: chill.v4.Movie.source:type_name -> chill.v4.MoviesSource
-	8,   // 26: chill.v4.GetMoviesBySourceResponse.source:type_name -> chill.v4.MoviesSource
-	45,  // 27: chill.v4.GetMoviesBySourceResponse.movies:type_name -> chill.v4.Movie
-	8,   // 28: chill.v4.GetMoviesResponse.source:type_name -> chill.v4.MoviesSource
-	45,  // 29: chill.v4.GetMoviesResponse.movies:type_name -> chill.v4.Movie
-	9,   // 30: chill.v4.TVShow.source:type_name -> chill.v4.TVShowsSource
-	10,  // 31: chill.v4.TVShow.status:type_name -> chill.v4.TVShowStatus
-	9,   // 32: chill.v4.GetTVShowsBySourceRequest.source:type_name -> chill.v4.TVShowsSource
-	9,   // 33: chill.v4.GetTVShowsBySourceResponse.source:type_name -> chill.v4.TVShowsSource
-	49,  // 34: chill.v4.GetTVShowsBySourceResponse.shows:type_name -> chill.v4.TVShow
-	9,   // 35: chill.v4.GetTVShowsRequest.source:type_name -> chill.v4.TVShowsSource
-	9,   // 36: chill.v4.GetTVShowsResponse.source:type_name -> chill.v4.TVShowsSource
-	49,  // 37: chill.v4.GetTVShowsResponse.shows:type_name -> chill.v4.TVShow
-	10,  // 38: chill.v4.TVShowDetail.status:type_name -> chill.v4.TVShowStatus
-	54,  // 39: chill.v4.GetTVShowDetailResponse.show:type_name -> chill.v4.TVShowDetail
-	55,  // 40: chill.v4.GetTVShowDetailResponse.seasons:type_name -> chill.v4.TVShowSeason
-	55,  // 41: chill.v4.GetTVShowSeasonResponse.season:type_name -> chill.v4.TVShowSeason
-	56,  // 42: chill.v4.GetTVShowSeasonResponse.episodes:type_name -> chill.v4.TVShowEpisode
-	61,  // 43: chill.v4.GetTVShowEpisodeDownloadResponse.download:type_name -> chill.v4.TVShowDownload
-	61,  // 44: chill.v4.GetTVShowSeasonDownloadsResponse.season_pack:type_name -> chill.v4.TVShowDownload
-	66,  // 45: chill.v4.GetTVShowSeasonDownloadsResponse.episodes:type_name -> chill.v4.TVShowEpisodeDownloadResult
-	61,  // 46: chill.v4.TVShowEpisodeDownloadResult.download:type_name -> chill.v4.TVShowDownload
-	69,  // 47: chill.v4.UserSettings.search:type_name -> chill.v4.SearchSettings
-	70,  // 48: chill.v4.UserSettings.catalog:type_name -> chill.v4.CatalogSettings
-	71,  // 49: chill.v4.UserSettings.download:type_name -> chill.v4.DownloadSettings
-	12,  // 50: chill.v4.SearchSettings.codec_filters:type_name -> chill.v4.CodecFilter
-	13,  // 51: chill.v4.SearchSettings.other_filters:type_name -> chill.v4.OtherFilter
-	11,  // 52: chill.v4.SearchSettings.resolution_filters:type_name -> chill.v4.ResolutionFilter
-	14,  // 53: chill.v4.SearchSettings.search_result_display_behavior:type_name -> chill.v4.SearchResultDisplayBehavior
-	15,  // 54: chill.v4.SearchSettings.search_result_title_behavior:type_name -> chill.v4.SearchResultTitleBehavior
-	16,  // 55: chill.v4.SearchSettings.sort_by:type_name -> chill.v4.SortBy
-	17,  // 56: chill.v4.SearchSettings.sort_direction:type_name -> chill.v4.SortDirection
-	8,   // 57: chill.v4.CatalogSettings.movies_source:type_name -> chill.v4.MoviesSource
-	9,   // 58: chill.v4.CatalogSettings.tv_shows_source:type_name -> chill.v4.TVShowsSource
-	18,  // 59: chill.v4.CatalogSettings.movies_sort:type_name -> chill.v4.CatalogSort
-	18,  // 60: chill.v4.CatalogSettings.tv_shows_sort:type_name -> chill.v4.CatalogSort
-	18,  // 61: chill.v4.CatalogSettings.sort:type_name -> chill.v4.CatalogSort
-	68,  // 62: chill.v4.SaveUserSettingsRequest.settings:type_name -> chill.v4.UserSettings
-	8,   // 63: chill.v4.CatalogOrigin.movies_source:type_name -> chill.v4.MoviesSource
-	9,   // 64: chill.v4.CatalogOrigin.tv_shows_source:type_name -> chill.v4.TVShowsSource
-	19,  // 65: chill.v4.CatalogOrigin.binge_media_type:type_name -> chill.v4.BingeMediaType
-	73,  // 66: chill.v4.AddTransferRequest.catalog_origin:type_name -> chill.v4.CatalogOrigin
-	78,  // 67: chill.v4.AddTransferResponse.transfer:type_name -> chill.v4.Transfer
-	78,  // 68: chill.v4.GetTransferResponse.transfer:type_name -> chill.v4.Transfer
-	82,  // 69: chill.v4.GetDownloadFolderResponse.folder:type_name -> chill.v4.UserFile
-	39,  // 70: chill.v4.UserFile.release_info:type_name -> chill.v4.ReleaseInfo
-	82,  // 71: chill.v4.GetFolderResponse.parent:type_name -> chill.v4.UserFile
-	82,  // 72: chill.v4.GetFolderResponse.files:type_name -> chill.v4.UserFile
-	82,  // 73: chill.v4.FindOwnedVideosResponse.videos:type_name -> chill.v4.UserFile
-	19,  // 74: chill.v4.BingeItem.media_type:type_name -> chill.v4.BingeMediaType
-	108, // 75: chill.v4.BingeSummary.created_at:type_name -> google.protobuf.Timestamp
-	108, // 76: chill.v4.BingeSummary.updated_at:type_name -> google.protobuf.Timestamp
-	89,  // 77: chill.v4.Binge.items:type_name -> chill.v4.BingeItem
-	108, // 78: chill.v4.Binge.created_at:type_name -> google.protobuf.Timestamp
-	108, // 79: chill.v4.Binge.updated_at:type_name -> google.protobuf.Timestamp
-	90,  // 80: chill.v4.ListBingesResponse.binges:type_name -> chill.v4.BingeSummary
-	91,  // 81: chill.v4.ListBingesResponse.latest:type_name -> chill.v4.Binge
-	91,  // 82: chill.v4.GetBingeResponse.binge:type_name -> chill.v4.Binge
-	88,  // 83: chill.v4.CreateBingeRequest.items:type_name -> chill.v4.BingeItemInput
-	91,  // 84: chill.v4.CreateBingeResponse.binge:type_name -> chill.v4.Binge
-	88,  // 85: chill.v4.UpdateBingeRequest.items:type_name -> chill.v4.BingeItemInput
-	108, // 86: chill.v4.UpdateBingeRequest.expected_updated_at:type_name -> google.protobuf.Timestamp
-	91,  // 87: chill.v4.UpdateBingeResponse.binge:type_name -> chill.v4.Binge
-	19,  // 88: chill.v4.BingeTitleMatch.media_type:type_name -> chill.v4.BingeMediaType
-	106, // 89: chill.v4.SearchBingeTitlesResponse.matches:type_name -> chill.v4.BingeTitleMatch
-	30,  // 90: chill.v4.CoreService.HealthCheck:input_type -> chill.v4.HealthCheckRequest
-	32,  // 91: chill.v4.CoreService.GetIndexers:input_type -> chill.v4.CoreGetIndexersRequest
-	38,  // 92: chill.v4.CoreService.Search:input_type -> chill.v4.CoreSearchRequest
-	44,  // 93: chill.v4.CoreService.GetMoviesBySource:input_type -> chill.v4.GetMoviesBySourceRequest
-	50,  // 94: chill.v4.CoreService.GetTVShowsBySource:input_type -> chill.v4.GetTVShowsBySourceRequest
-	35,  // 95: chill.v4.UserService.GetIndexers:input_type -> chill.v4.UserGetIndexersRequest
-	43,  // 96: chill.v4.UserService.Search:input_type -> chill.v4.UserSearchRequest
-	47,  // 97: chill.v4.UserService.GetMovies:input_type -> chill.v4.GetMoviesRequest
-	52,  // 98: chill.v4.UserService.GetTVShows:input_type -> chill.v4.GetTVShowsRequest
-	57,  // 99: chill.v4.UserService.GetTVShowDetail:input_type -> chill.v4.GetTVShowDetailRequest
-	59,  // 100: chill.v4.UserService.GetTVShowSeason:input_type -> chill.v4.GetTVShowSeasonRequest
-	62,  // 101: chill.v4.UserService.GetTVShowEpisodeDownload:input_type -> chill.v4.GetTVShowEpisodeDownloadRequest
-	64,  // 102: chill.v4.UserService.GetTVShowSeasonDownloads:input_type -> chill.v4.GetTVShowSeasonDownloadsRequest
-	67,  // 103: chill.v4.UserService.GetUserSettings:input_type -> chill.v4.GetUserSettingsRequest
-	72,  // 104: chill.v4.UserService.SaveUserSettings:input_type -> chill.v4.SaveUserSettingsRequest
-	74,  // 105: chill.v4.UserService.AddTransfer:input_type -> chill.v4.AddTransferRequest
-	76,  // 106: chill.v4.UserService.GetTransfer:input_type -> chill.v4.GetTransferRequest
-	79,  // 107: chill.v4.UserService.GetDownloadFolder:input_type -> chill.v4.GetDownloadFolderRequest
-	81,  // 108: chill.v4.UserService.GetFolder:input_type -> chill.v4.GetFolderRequest
-	84,  // 109: chill.v4.UserService.FindOwnedVideos:input_type -> chill.v4.FindOwnedVideosRequest
-	20,  // 110: chill.v4.UserService.ResolvePlayback:input_type -> chill.v4.ResolvePlaybackRequest
-	24,  // 111: chill.v4.UserService.StartPlaybackConversion:input_type -> chill.v4.StartPlaybackConversionRequest
-	86,  // 112: chill.v4.UserService.GetUserProfile:input_type -> chill.v4.GetUserProfileRequest
-	92,  // 113: chill.v4.UserService.ListBinges:input_type -> chill.v4.ListBingesRequest
-	94,  // 114: chill.v4.UserService.GetBinge:input_type -> chill.v4.GetBingeRequest
-	96,  // 115: chill.v4.UserService.CreateBinge:input_type -> chill.v4.CreateBingeRequest
-	98,  // 116: chill.v4.UserService.UpdateBinge:input_type -> chill.v4.UpdateBingeRequest
-	100, // 117: chill.v4.UserService.DeleteBinge:input_type -> chill.v4.DeleteBingeRequest
-	103, // 118: chill.v4.UserService.SetBingeCuratorName:input_type -> chill.v4.SetBingeCuratorNameRequest
-	105, // 119: chill.v4.UserService.SearchBingeTitles:input_type -> chill.v4.SearchBingeTitlesRequest
-	31,  // 120: chill.v4.CoreService.HealthCheck:output_type -> chill.v4.HealthResponse
-	34,  // 121: chill.v4.CoreService.GetIndexers:output_type -> chill.v4.CoreGetIndexersResponse
-	41,  // 122: chill.v4.CoreService.Search:output_type -> chill.v4.SearchResponse
-	46,  // 123: chill.v4.CoreService.GetMoviesBySource:output_type -> chill.v4.GetMoviesBySourceResponse
-	51,  // 124: chill.v4.CoreService.GetTVShowsBySource:output_type -> chill.v4.GetTVShowsBySourceResponse
-	36,  // 125: chill.v4.UserService.GetIndexers:output_type -> chill.v4.UserGetIndexersResponse
-	41,  // 126: chill.v4.UserService.Search:output_type -> chill.v4.SearchResponse
-	48,  // 127: chill.v4.UserService.GetMovies:output_type -> chill.v4.GetMoviesResponse
-	53,  // 128: chill.v4.UserService.GetTVShows:output_type -> chill.v4.GetTVShowsResponse
-	58,  // 129: chill.v4.UserService.GetTVShowDetail:output_type -> chill.v4.GetTVShowDetailResponse
-	60,  // 130: chill.v4.UserService.GetTVShowSeason:output_type -> chill.v4.GetTVShowSeasonResponse
-	63,  // 131: chill.v4.UserService.GetTVShowEpisodeDownload:output_type -> chill.v4.GetTVShowEpisodeDownloadResponse
-	65,  // 132: chill.v4.UserService.GetTVShowSeasonDownloads:output_type -> chill.v4.GetTVShowSeasonDownloadsResponse
-	68,  // 133: chill.v4.UserService.GetUserSettings:output_type -> chill.v4.UserSettings
-	68,  // 134: chill.v4.UserService.SaveUserSettings:output_type -> chill.v4.UserSettings
-	75,  // 135: chill.v4.UserService.AddTransfer:output_type -> chill.v4.AddTransferResponse
-	77,  // 136: chill.v4.UserService.GetTransfer:output_type -> chill.v4.GetTransferResponse
-	80,  // 137: chill.v4.UserService.GetDownloadFolder:output_type -> chill.v4.GetDownloadFolderResponse
-	83,  // 138: chill.v4.UserService.GetFolder:output_type -> chill.v4.GetFolderResponse
-	85,  // 139: chill.v4.UserService.FindOwnedVideos:output_type -> chill.v4.FindOwnedVideosResponse
-	21,  // 140: chill.v4.UserService.ResolvePlayback:output_type -> chill.v4.ResolvePlaybackResponse
-	25,  // 141: chill.v4.UserService.StartPlaybackConversion:output_type -> chill.v4.StartPlaybackConversionResponse
-	87,  // 142: chill.v4.UserService.GetUserProfile:output_type -> chill.v4.UserProfile
-	93,  // 143: chill.v4.UserService.ListBinges:output_type -> chill.v4.ListBingesResponse
-	95,  // 144: chill.v4.UserService.GetBinge:output_type -> chill.v4.GetBingeResponse
-	97,  // 145: chill.v4.UserService.CreateBinge:output_type -> chill.v4.CreateBingeResponse
-	99,  // 146: chill.v4.UserService.UpdateBinge:output_type -> chill.v4.UpdateBingeResponse
-	101, // 147: chill.v4.UserService.DeleteBinge:output_type -> chill.v4.DeleteBingeResponse
-	104, // 148: chill.v4.UserService.SetBingeCuratorName:output_type -> chill.v4.SetBingeCuratorNameResponse
-	107, // 149: chill.v4.UserService.SearchBingeTitles:output_type -> chill.v4.SearchBingeTitlesResponse
-	120, // [120:150] is the sub-list for method output_type
-	90,  // [90:120] is the sub-list for method input_type
-	90,  // [90:90] is the sub-list for extension type_name
-	90,  // [90:90] is the sub-list for extension extendee
-	0,   // [0:90] is the sub-list for field type_name
+	8,   // 21: chill.v4.CoreSearchRequest.wait:type_name -> chill.v4.SearchWait
+	41,  // 22: chill.v4.SearchResult.release_info:type_name -> chill.v4.ReleaseInfo
+	42,  // 23: chill.v4.SearchResponse.results:type_name -> chill.v4.SearchResult
+	44,  // 24: chill.v4.SearchResponse.indexer_stats:type_name -> chill.v4.IndexerStat
+	9,   // 25: chill.v4.SearchResponse.completion:type_name -> chill.v4.SearchCompletion
+	8,   // 26: chill.v4.UserSearchRequest.wait:type_name -> chill.v4.SearchWait
+	10,  // 27: chill.v4.GetMoviesBySourceRequest.source:type_name -> chill.v4.MoviesSource
+	10,  // 28: chill.v4.Movie.source:type_name -> chill.v4.MoviesSource
+	10,  // 29: chill.v4.GetMoviesBySourceResponse.source:type_name -> chill.v4.MoviesSource
+	47,  // 30: chill.v4.GetMoviesBySourceResponse.movies:type_name -> chill.v4.Movie
+	10,  // 31: chill.v4.GetMoviesResponse.source:type_name -> chill.v4.MoviesSource
+	47,  // 32: chill.v4.GetMoviesResponse.movies:type_name -> chill.v4.Movie
+	11,  // 33: chill.v4.TVShow.source:type_name -> chill.v4.TVShowsSource
+	12,  // 34: chill.v4.TVShow.status:type_name -> chill.v4.TVShowStatus
+	11,  // 35: chill.v4.GetTVShowsBySourceRequest.source:type_name -> chill.v4.TVShowsSource
+	11,  // 36: chill.v4.GetTVShowsBySourceResponse.source:type_name -> chill.v4.TVShowsSource
+	51,  // 37: chill.v4.GetTVShowsBySourceResponse.shows:type_name -> chill.v4.TVShow
+	11,  // 38: chill.v4.GetTVShowsRequest.source:type_name -> chill.v4.TVShowsSource
+	11,  // 39: chill.v4.GetTVShowsResponse.source:type_name -> chill.v4.TVShowsSource
+	51,  // 40: chill.v4.GetTVShowsResponse.shows:type_name -> chill.v4.TVShow
+	12,  // 41: chill.v4.TVShowDetail.status:type_name -> chill.v4.TVShowStatus
+	56,  // 42: chill.v4.GetTVShowDetailResponse.show:type_name -> chill.v4.TVShowDetail
+	57,  // 43: chill.v4.GetTVShowDetailResponse.seasons:type_name -> chill.v4.TVShowSeason
+	57,  // 44: chill.v4.GetTVShowSeasonResponse.season:type_name -> chill.v4.TVShowSeason
+	58,  // 45: chill.v4.GetTVShowSeasonResponse.episodes:type_name -> chill.v4.TVShowEpisode
+	63,  // 46: chill.v4.GetTVShowEpisodeDownloadResponse.download:type_name -> chill.v4.TVShowDownload
+	63,  // 47: chill.v4.GetTVShowSeasonDownloadsResponse.season_pack:type_name -> chill.v4.TVShowDownload
+	68,  // 48: chill.v4.GetTVShowSeasonDownloadsResponse.episodes:type_name -> chill.v4.TVShowEpisodeDownloadResult
+	63,  // 49: chill.v4.TVShowEpisodeDownloadResult.download:type_name -> chill.v4.TVShowDownload
+	71,  // 50: chill.v4.UserSettings.search:type_name -> chill.v4.SearchSettings
+	72,  // 51: chill.v4.UserSettings.catalog:type_name -> chill.v4.CatalogSettings
+	73,  // 52: chill.v4.UserSettings.download:type_name -> chill.v4.DownloadSettings
+	14,  // 53: chill.v4.SearchSettings.codec_filters:type_name -> chill.v4.CodecFilter
+	15,  // 54: chill.v4.SearchSettings.other_filters:type_name -> chill.v4.OtherFilter
+	13,  // 55: chill.v4.SearchSettings.resolution_filters:type_name -> chill.v4.ResolutionFilter
+	16,  // 56: chill.v4.SearchSettings.search_result_display_behavior:type_name -> chill.v4.SearchResultDisplayBehavior
+	17,  // 57: chill.v4.SearchSettings.search_result_title_behavior:type_name -> chill.v4.SearchResultTitleBehavior
+	18,  // 58: chill.v4.SearchSettings.sort_by:type_name -> chill.v4.SortBy
+	19,  // 59: chill.v4.SearchSettings.sort_direction:type_name -> chill.v4.SortDirection
+	10,  // 60: chill.v4.CatalogSettings.movies_source:type_name -> chill.v4.MoviesSource
+	11,  // 61: chill.v4.CatalogSettings.tv_shows_source:type_name -> chill.v4.TVShowsSource
+	20,  // 62: chill.v4.CatalogSettings.movies_sort:type_name -> chill.v4.CatalogSort
+	20,  // 63: chill.v4.CatalogSettings.tv_shows_sort:type_name -> chill.v4.CatalogSort
+	20,  // 64: chill.v4.CatalogSettings.sort:type_name -> chill.v4.CatalogSort
+	70,  // 65: chill.v4.SaveUserSettingsRequest.settings:type_name -> chill.v4.UserSettings
+	10,  // 66: chill.v4.CatalogOrigin.movies_source:type_name -> chill.v4.MoviesSource
+	11,  // 67: chill.v4.CatalogOrigin.tv_shows_source:type_name -> chill.v4.TVShowsSource
+	21,  // 68: chill.v4.CatalogOrigin.binge_media_type:type_name -> chill.v4.BingeMediaType
+	75,  // 69: chill.v4.AddTransferRequest.catalog_origin:type_name -> chill.v4.CatalogOrigin
+	80,  // 70: chill.v4.AddTransferResponse.transfer:type_name -> chill.v4.Transfer
+	80,  // 71: chill.v4.GetTransferResponse.transfer:type_name -> chill.v4.Transfer
+	84,  // 72: chill.v4.GetDownloadFolderResponse.folder:type_name -> chill.v4.UserFile
+	41,  // 73: chill.v4.UserFile.release_info:type_name -> chill.v4.ReleaseInfo
+	84,  // 74: chill.v4.GetFolderResponse.parent:type_name -> chill.v4.UserFile
+	84,  // 75: chill.v4.GetFolderResponse.files:type_name -> chill.v4.UserFile
+	84,  // 76: chill.v4.FindOwnedVideosResponse.videos:type_name -> chill.v4.UserFile
+	21,  // 77: chill.v4.BingeItem.media_type:type_name -> chill.v4.BingeMediaType
+	110, // 78: chill.v4.BingeSummary.created_at:type_name -> google.protobuf.Timestamp
+	110, // 79: chill.v4.BingeSummary.updated_at:type_name -> google.protobuf.Timestamp
+	91,  // 80: chill.v4.Binge.items:type_name -> chill.v4.BingeItem
+	110, // 81: chill.v4.Binge.created_at:type_name -> google.protobuf.Timestamp
+	110, // 82: chill.v4.Binge.updated_at:type_name -> google.protobuf.Timestamp
+	92,  // 83: chill.v4.ListBingesResponse.binges:type_name -> chill.v4.BingeSummary
+	93,  // 84: chill.v4.ListBingesResponse.latest:type_name -> chill.v4.Binge
+	93,  // 85: chill.v4.GetBingeResponse.binge:type_name -> chill.v4.Binge
+	90,  // 86: chill.v4.CreateBingeRequest.items:type_name -> chill.v4.BingeItemInput
+	93,  // 87: chill.v4.CreateBingeResponse.binge:type_name -> chill.v4.Binge
+	90,  // 88: chill.v4.UpdateBingeRequest.items:type_name -> chill.v4.BingeItemInput
+	110, // 89: chill.v4.UpdateBingeRequest.expected_updated_at:type_name -> google.protobuf.Timestamp
+	93,  // 90: chill.v4.UpdateBingeResponse.binge:type_name -> chill.v4.Binge
+	21,  // 91: chill.v4.BingeTitleMatch.media_type:type_name -> chill.v4.BingeMediaType
+	108, // 92: chill.v4.SearchBingeTitlesResponse.matches:type_name -> chill.v4.BingeTitleMatch
+	32,  // 93: chill.v4.CoreService.HealthCheck:input_type -> chill.v4.HealthCheckRequest
+	34,  // 94: chill.v4.CoreService.GetIndexers:input_type -> chill.v4.CoreGetIndexersRequest
+	40,  // 95: chill.v4.CoreService.Search:input_type -> chill.v4.CoreSearchRequest
+	46,  // 96: chill.v4.CoreService.GetMoviesBySource:input_type -> chill.v4.GetMoviesBySourceRequest
+	52,  // 97: chill.v4.CoreService.GetTVShowsBySource:input_type -> chill.v4.GetTVShowsBySourceRequest
+	37,  // 98: chill.v4.UserService.GetIndexers:input_type -> chill.v4.UserGetIndexersRequest
+	45,  // 99: chill.v4.UserService.Search:input_type -> chill.v4.UserSearchRequest
+	49,  // 100: chill.v4.UserService.GetMovies:input_type -> chill.v4.GetMoviesRequest
+	54,  // 101: chill.v4.UserService.GetTVShows:input_type -> chill.v4.GetTVShowsRequest
+	59,  // 102: chill.v4.UserService.GetTVShowDetail:input_type -> chill.v4.GetTVShowDetailRequest
+	61,  // 103: chill.v4.UserService.GetTVShowSeason:input_type -> chill.v4.GetTVShowSeasonRequest
+	64,  // 104: chill.v4.UserService.GetTVShowEpisodeDownload:input_type -> chill.v4.GetTVShowEpisodeDownloadRequest
+	66,  // 105: chill.v4.UserService.GetTVShowSeasonDownloads:input_type -> chill.v4.GetTVShowSeasonDownloadsRequest
+	69,  // 106: chill.v4.UserService.GetUserSettings:input_type -> chill.v4.GetUserSettingsRequest
+	74,  // 107: chill.v4.UserService.SaveUserSettings:input_type -> chill.v4.SaveUserSettingsRequest
+	76,  // 108: chill.v4.UserService.AddTransfer:input_type -> chill.v4.AddTransferRequest
+	78,  // 109: chill.v4.UserService.GetTransfer:input_type -> chill.v4.GetTransferRequest
+	81,  // 110: chill.v4.UserService.GetDownloadFolder:input_type -> chill.v4.GetDownloadFolderRequest
+	83,  // 111: chill.v4.UserService.GetFolder:input_type -> chill.v4.GetFolderRequest
+	86,  // 112: chill.v4.UserService.FindOwnedVideos:input_type -> chill.v4.FindOwnedVideosRequest
+	22,  // 113: chill.v4.UserService.ResolvePlayback:input_type -> chill.v4.ResolvePlaybackRequest
+	26,  // 114: chill.v4.UserService.StartPlaybackConversion:input_type -> chill.v4.StartPlaybackConversionRequest
+	88,  // 115: chill.v4.UserService.GetUserProfile:input_type -> chill.v4.GetUserProfileRequest
+	94,  // 116: chill.v4.UserService.ListBinges:input_type -> chill.v4.ListBingesRequest
+	96,  // 117: chill.v4.UserService.GetBinge:input_type -> chill.v4.GetBingeRequest
+	98,  // 118: chill.v4.UserService.CreateBinge:input_type -> chill.v4.CreateBingeRequest
+	100, // 119: chill.v4.UserService.UpdateBinge:input_type -> chill.v4.UpdateBingeRequest
+	102, // 120: chill.v4.UserService.DeleteBinge:input_type -> chill.v4.DeleteBingeRequest
+	105, // 121: chill.v4.UserService.SetBingeCuratorName:input_type -> chill.v4.SetBingeCuratorNameRequest
+	107, // 122: chill.v4.UserService.SearchBingeTitles:input_type -> chill.v4.SearchBingeTitlesRequest
+	33,  // 123: chill.v4.CoreService.HealthCheck:output_type -> chill.v4.HealthResponse
+	36,  // 124: chill.v4.CoreService.GetIndexers:output_type -> chill.v4.CoreGetIndexersResponse
+	43,  // 125: chill.v4.CoreService.Search:output_type -> chill.v4.SearchResponse
+	48,  // 126: chill.v4.CoreService.GetMoviesBySource:output_type -> chill.v4.GetMoviesBySourceResponse
+	53,  // 127: chill.v4.CoreService.GetTVShowsBySource:output_type -> chill.v4.GetTVShowsBySourceResponse
+	38,  // 128: chill.v4.UserService.GetIndexers:output_type -> chill.v4.UserGetIndexersResponse
+	43,  // 129: chill.v4.UserService.Search:output_type -> chill.v4.SearchResponse
+	50,  // 130: chill.v4.UserService.GetMovies:output_type -> chill.v4.GetMoviesResponse
+	55,  // 131: chill.v4.UserService.GetTVShows:output_type -> chill.v4.GetTVShowsResponse
+	60,  // 132: chill.v4.UserService.GetTVShowDetail:output_type -> chill.v4.GetTVShowDetailResponse
+	62,  // 133: chill.v4.UserService.GetTVShowSeason:output_type -> chill.v4.GetTVShowSeasonResponse
+	65,  // 134: chill.v4.UserService.GetTVShowEpisodeDownload:output_type -> chill.v4.GetTVShowEpisodeDownloadResponse
+	67,  // 135: chill.v4.UserService.GetTVShowSeasonDownloads:output_type -> chill.v4.GetTVShowSeasonDownloadsResponse
+	70,  // 136: chill.v4.UserService.GetUserSettings:output_type -> chill.v4.UserSettings
+	70,  // 137: chill.v4.UserService.SaveUserSettings:output_type -> chill.v4.UserSettings
+	77,  // 138: chill.v4.UserService.AddTransfer:output_type -> chill.v4.AddTransferResponse
+	79,  // 139: chill.v4.UserService.GetTransfer:output_type -> chill.v4.GetTransferResponse
+	82,  // 140: chill.v4.UserService.GetDownloadFolder:output_type -> chill.v4.GetDownloadFolderResponse
+	85,  // 141: chill.v4.UserService.GetFolder:output_type -> chill.v4.GetFolderResponse
+	87,  // 142: chill.v4.UserService.FindOwnedVideos:output_type -> chill.v4.FindOwnedVideosResponse
+	23,  // 143: chill.v4.UserService.ResolvePlayback:output_type -> chill.v4.ResolvePlaybackResponse
+	27,  // 144: chill.v4.UserService.StartPlaybackConversion:output_type -> chill.v4.StartPlaybackConversionResponse
+	89,  // 145: chill.v4.UserService.GetUserProfile:output_type -> chill.v4.UserProfile
+	95,  // 146: chill.v4.UserService.ListBinges:output_type -> chill.v4.ListBingesResponse
+	97,  // 147: chill.v4.UserService.GetBinge:output_type -> chill.v4.GetBingeResponse
+	99,  // 148: chill.v4.UserService.CreateBinge:output_type -> chill.v4.CreateBingeResponse
+	101, // 149: chill.v4.UserService.UpdateBinge:output_type -> chill.v4.UpdateBingeResponse
+	103, // 150: chill.v4.UserService.DeleteBinge:output_type -> chill.v4.DeleteBingeResponse
+	106, // 151: chill.v4.UserService.SetBingeCuratorName:output_type -> chill.v4.SetBingeCuratorNameResponse
+	109, // 152: chill.v4.UserService.SearchBingeTitles:output_type -> chill.v4.SearchBingeTitlesResponse
+	123, // [123:153] is the sub-list for method output_type
+	93,  // [93:123] is the sub-list for method input_type
+	93,  // [93:93] is the sub-list for extension type_name
+	93,  // [93:93] is the sub-list for extension extendee
+	0,   // [0:93] is the sub-list for field type_name
 }
 
 func init() { file_chill_v4_api_proto_init() }
@@ -8174,7 +8338,7 @@ func file_chill_v4_api_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chill_v4_api_proto_rawDesc), len(file_chill_v4_api_proto_rawDesc)),
-			NumEnums:      20,
+			NumEnums:      22,
 			NumMessages:   88,
 			NumExtensions: 0,
 			NumServices:   2,

@@ -467,6 +467,15 @@ export declare type CoreSearchRequest = Message<"chill.v4.CoreSearchRequest"> & 
    * @generated from field: string query = 1;
    */
   query: string;
+
+  /**
+   * Controls how long the unary response waits for selected trackers.
+   * Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+   * behavior for old clients.
+   *
+   * @generated from field: chill.v4.SearchWait wait = 2;
+   */
+  wait: SearchWait;
 };
 
 /**
@@ -737,6 +746,18 @@ export declare type SearchResponse = Message<"chill.v4.SearchResponse"> & {
    * @generated from field: repeated chill.v4.IndexerStat indexer_stats = 3;
    */
   indexerStats: IndexerStat[];
+
+  /**
+   * Whether the response is complete. Omitted or
+   * SEARCH_COMPLETION_UNSPECIFIED means completion was not reported, as with
+   * older servers; clients must not treat it as PARTIAL. SEARCH_COMPLETION_FINAL
+   * means every selected tracker finished or timed out.
+   * SEARCH_COMPLETION_PARTIAL means the server returned before every selected
+   * tracker finished, for example at the SEARCH_WAIT_FASTEST quorum.
+   *
+   * @generated from field: chill.v4.SearchCompletion completion = 4;
+   */
+  completion: SearchCompletion;
 };
 
 /**
@@ -794,6 +815,15 @@ export declare type UserSearchRequest = Message<"chill.v4.UserSearchRequest"> & 
    * @generated from field: optional string indexer_id = 2;
    */
   indexerId?: string | undefined;
+
+  /**
+   * Controls how long the unary response waits for selected trackers.
+   * Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+   * behavior for old clients.
+   *
+   * @generated from field: chill.v4.SearchWait wait = 3;
+   */
+  wait: SearchWait;
 };
 
 /**
@@ -3004,6 +3034,73 @@ export enum IndexerStatus {
  * Describes the enum chill.v4.IndexerStatus.
  */
 export declare const IndexerStatusSchema: GenEnum<IndexerStatus>;
+
+/**
+ * @generated from enum chill.v4.SearchWait
+ */
+export enum SearchWait {
+  /**
+   * Treated as SEARCH_WAIT_ALL. Clients that omit wait send this value.
+   *
+   * @generated from enum value: SEARCH_WAIT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Return after all selected trackers finish or time out.
+   *
+   * @generated from enum value: SEARCH_WAIT_ALL = 1;
+   */
+  ALL = 1,
+
+  /**
+   * Return when min(ceil(selected / 2), 3) selected trackers return nonempty
+   * results, or when all selected trackers finish or time out. A response
+   * returned at that quorum sets SearchResponse.completion to
+   * SEARCH_COMPLETION_PARTIAL.
+   *
+   * @generated from enum value: SEARCH_WAIT_FASTEST = 2;
+   */
+  FASTEST = 2,
+}
+
+/**
+ * Describes the enum chill.v4.SearchWait.
+ */
+export declare const SearchWaitSchema: GenEnum<SearchWait>;
+
+/**
+ * @generated from enum chill.v4.SearchCompletion
+ */
+export enum SearchCompletion {
+  /**
+   * Completion was not reported. Servers that do not set completion send this
+   * value, so clients can distinguish an older response from FINAL or PARTIAL.
+   *
+   * @generated from enum value: SEARCH_COMPLETION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Every selected tracker finished or timed out.
+   *
+   * @generated from enum value: SEARCH_COMPLETION_FINAL = 1;
+   */
+  FINAL = 1,
+
+  /**
+   * The server returned before every selected tracker finished, so results may
+   * be missing trackers.
+   *
+   * @generated from enum value: SEARCH_COMPLETION_PARTIAL = 2;
+   */
+  PARTIAL = 2,
+}
+
+/**
+ * Describes the enum chill.v4.SearchCompletion.
+ */
+export declare const SearchCompletionSchema: GenEnum<SearchCompletion>;
 
 /**
  * @generated from enum chill.v4.MoviesSource

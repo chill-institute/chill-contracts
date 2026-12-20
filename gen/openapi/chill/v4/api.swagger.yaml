@@ -1091,6 +1091,12 @@ definitions:
     properties:
       query:
         type: string
+      wait:
+        $ref: '#/definitions/v4SearchWait'
+        description: |-
+          Controls how long the unary response waits for selected trackers.
+          Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+          behavior for old clients.
   v4CreateBingeRequest:
     type: object
     properties:
@@ -1662,6 +1668,15 @@ definitions:
           $ref: '#/definitions/v4BingeTitleMatch'
         description: Best matches first, at most 10. Titles without an IMDb ID are
           omitted.
+  v4SearchCompletion:
+    type: string
+    enum:
+      - SEARCH_COMPLETION_FINAL
+      - SEARCH_COMPLETION_PARTIAL
+    description: |2-
+       - SEARCH_COMPLETION_FINAL: Every selected tracker finished or timed out.
+       - SEARCH_COMPLETION_PARTIAL: The server returned before every selected tracker finished, so results may
+      be missing trackers.
   v4SearchResponse:
     type: object
     properties:
@@ -1677,6 +1692,15 @@ definitions:
         items:
           type: object
           $ref: '#/definitions/v4IndexerStat'
+      completion:
+        $ref: '#/definitions/v4SearchCompletion'
+        description: |-
+          Whether the response is complete. Omitted or
+          SEARCH_COMPLETION_UNSPECIFIED means completion was not reported, as with
+          older servers; clients must not treat it as PARTIAL. SEARCH_COMPLETION_FINAL
+          means every selected tracker finished or timed out.
+          SEARCH_COMPLETION_PARTIAL means the server returned before every selected
+          tracker finished, for example at the SEARCH_WAIT_FASTEST quorum.
   v4SearchResult:
     type: object
     properties:
@@ -1779,6 +1803,17 @@ definitions:
           Beta. When true, the client offers the redesigned search experience.
           Omission on save preserves the stored preference; missing stored values
           default to false (disabled).
+  v4SearchWait:
+    type: string
+    enum:
+      - SEARCH_WAIT_ALL
+      - SEARCH_WAIT_FASTEST
+    description: |2-
+       - SEARCH_WAIT_ALL: Return after all selected trackers finish or time out.
+       - SEARCH_WAIT_FASTEST: Return when min(ceil(selected / 2), 3) selected trackers return nonempty
+      results, or when all selected trackers finish or time out. A response
+      returned at that quorum sets SearchResponse.completion to
+      SEARCH_COMPLETION_PARTIAL.
   v4SetBingeCuratorNameRequest:
     type: object
     properties:
@@ -2177,6 +2212,12 @@ definitions:
         type: string
       indexerId:
         type: string
+      wait:
+        $ref: '#/definitions/v4SearchWait'
+        description: |-
+          Controls how long the unary response waits for selected trackers.
+          Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
+          behavior for old clients.
   v4UserSettings:
     type: object
     properties:

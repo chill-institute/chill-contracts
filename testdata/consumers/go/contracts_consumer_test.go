@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 
 	"connectrpc.com/connect/v2"
@@ -121,6 +122,175 @@ func TestSearchRedesignPresenceSurvivesWireAndJSONRoundTrip(t *testing.T) {
 				t.Fatal("missing value should read as disabled")
 			}
 		})
+	}
+}
+
+func TestSearchWaitContract(t *testing.T) {
+	if chillv4.SearchWait_SEARCH_WAIT_UNSPECIFIED != 0 ||
+		chillv4.SearchWait_SEARCH_WAIT_ALL != 1 ||
+		chillv4.SearchWait_SEARCH_WAIT_FASTEST != 2 {
+		t.Fatal("search wait enum numbers changed")
+	}
+	requests := []struct {
+		name  string
+		build func(chillv4.SearchWait) proto.Message
+		get   func(proto.Message) chillv4.SearchWait
+	}{
+		{
+			name: "core",
+			build: func(wait chillv4.SearchWait) proto.Message {
+				return &chillv4.CoreSearchRequest{Query: "dune", Wait: wait}
+			},
+			get: func(message proto.Message) chillv4.SearchWait {
+				return message.(*chillv4.CoreSearchRequest).GetWait()
+			},
+		},
+		{
+			name: "user",
+			build: func(wait chillv4.SearchWait) proto.Message {
+				return &chillv4.UserSearchRequest{Query: "dune", Wait: wait}
+			},
+			get: func(message proto.Message) chillv4.SearchWait {
+				return message.(*chillv4.UserSearchRequest).GetWait()
+			},
+		},
+	}
+	for _, request := range requests {
+		t.Run(request.name, func(t *testing.T) {
+			absent := request.build(chillv4.SearchWait_SEARCH_WAIT_UNSPECIFIED)
+			if got := request.get(absent); got != chillv4.SearchWait_SEARCH_WAIT_UNSPECIFIED {
+				t.Fatalf("absent wait = %v, want SEARCH_WAIT_UNSPECIFIED", got)
+			}
+			absentJSON, err := protojson.Marshal(absent)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.Contains(string(absentJSON), `"wait"`) {
+				t.Fatalf("absent wait should not be encoded: %s", absentJSON)
+			}
+			var fromOldJSON proto.Message = request.build(0)
+			if err := protojson.Unmarshal([]byte(`{"query":"dune"}`), fromOldJSON); err != nil {
+				t.Fatal(err)
+			}
+			if got := request.get(fromOldJSON); got != chillv4.SearchWait_SEARCH_WAIT_UNSPECIFIED {
+				t.Fatalf("old JSON payload wait = %v, want SEARCH_WAIT_UNSPECIFIED", got)
+			}
+			var fromOldBinary proto.Message = request.build(0)
+			if err := proto.Unmarshal(nil, fromOldBinary); err != nil {
+				t.Fatal(err)
+			}
+			if got := request.get(fromOldBinary); got != chillv4.SearchWait_SEARCH_WAIT_UNSPECIFIED {
+				t.Fatalf("old binary payload wait = %v, want SEARCH_WAIT_UNSPECIFIED", got)
+			}
+
+			for _, wait := range []chillv4.SearchWait{
+				chillv4.SearchWait_SEARCH_WAIT_ALL,
+				chillv4.SearchWait_SEARCH_WAIT_FASTEST,
+			} {
+				original := request.build(wait)
+				encoded, err := proto.Marshal(original)
+				if err != nil {
+					t.Fatal(err)
+				}
+				binaryDecoded := request.build(0)
+				if err := proto.Unmarshal(encoded, binaryDecoded); err != nil {
+					t.Fatal(err)
+				}
+				if request.get(binaryDecoded) != wait {
+					t.Fatalf("binary round trip wait = %v, want %v", request.get(binaryDecoded), wait)
+				}
+				jsonPayload, err := protojson.Marshal(original)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if !strings.Contains(string(jsonPayload), wait.String()) {
+					t.Fatalf("JSON payload %s does not name %s", jsonPayload, wait)
+				}
+				jsonDecoded := request.build(0)
+				if err := protojson.Unmarshal(jsonPayload, jsonDecoded); err != nil {
+					t.Fatal(err)
+				}
+				if request.get(jsonDecoded) != wait {
+					t.Fatalf("JSON round trip wait = %v, want %v", request.get(jsonDecoded), wait)
+				}
+				if !proto.Equal(original, binaryDecoded) || !proto.Equal(original, jsonDecoded) {
+					t.Fatalf("round trip changed request: original=%v binary=%v json=%v", original, binaryDecoded, jsonDecoded)
+				}
+			}
+		})
+	}
+}
+
+func TestSearchCompletionContract(t *testing.T) {
+	if chillv4.SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED != 0 ||
+		chillv4.SearchCompletion_SEARCH_COMPLETION_FINAL != 1 ||
+		chillv4.SearchCompletion_SEARCH_COMPLETION_PARTIAL != 2 {
+		t.Fatal("search completion enum numbers changed")
+	}
+	for _, test := range []struct {
+		name       string
+		completion chillv4.SearchCompletion
+		encoded    bool
+	}{
+		{name: "absent", completion: chillv4.SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED, encoded: false},
+		{name: "unspecified", completion: chillv4.SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED, encoded: false},
+		{name: "final", completion: chillv4.SearchCompletion_SEARCH_COMPLETION_FINAL, encoded: true},
+		{name: "partial", completion: chillv4.SearchCompletion_SEARCH_COMPLETION_PARTIAL, encoded: true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			original := &chillv4.SearchResponse{Query: "dune"}
+			if test.name != "absent" {
+				original.Completion = test.completion
+			}
+			if got := original.GetCompletion(); got != test.completion {
+				t.Fatalf("completion = %v, want %v", got, test.completion)
+			}
+			encoded, err := proto.Marshal(original)
+			if err != nil {
+				t.Fatal(err)
+			}
+			binaryDecoded := &chillv4.SearchResponse{}
+			if err := proto.Unmarshal(encoded, binaryDecoded); err != nil {
+				t.Fatal(err)
+			}
+			if binaryDecoded.GetCompletion() != test.completion {
+				t.Fatalf("binary round trip completion = %v, want %v", binaryDecoded.GetCompletion(), test.completion)
+			}
+			jsonPayload, err := protojson.Marshal(original)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := strings.Contains(string(jsonPayload), `"completion"`); got != test.encoded {
+				t.Fatalf("JSON payload %s completion presence = %v, want %v", jsonPayload, got, test.encoded)
+			}
+			if test.encoded && !strings.Contains(string(jsonPayload), test.completion.String()) {
+				t.Fatalf("JSON payload %s does not name %s", jsonPayload, test.completion)
+			}
+			jsonDecoded := &chillv4.SearchResponse{}
+			if err := protojson.Unmarshal(jsonPayload, jsonDecoded); err != nil {
+				t.Fatal(err)
+			}
+			if jsonDecoded.GetCompletion() != test.completion {
+				t.Fatalf("JSON round trip completion = %v, want %v", jsonDecoded.GetCompletion(), test.completion)
+			}
+			if !proto.Equal(original, binaryDecoded) || !proto.Equal(original, jsonDecoded) {
+				t.Fatalf("round trip changed response: original=%v binary=%v json=%v", original, binaryDecoded, jsonDecoded)
+			}
+		})
+	}
+	var oldJSON chillv4.SearchResponse
+	if err := protojson.Unmarshal([]byte(`{"query":"dune"}`), &oldJSON); err != nil {
+		t.Fatal(err)
+	}
+	if oldJSON.GetCompletion() != chillv4.SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED {
+		t.Fatalf("old JSON response completion = %v, want SEARCH_COMPLETION_UNSPECIFIED", oldJSON.GetCompletion())
+	}
+	var oldBinary chillv4.SearchResponse
+	if err := proto.Unmarshal([]byte{0x0a, 0x04, 'd', 'u', 'n', 'e'}, &oldBinary); err != nil {
+		t.Fatal(err)
+	}
+	if oldBinary.GetCompletion() != chillv4.SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED {
+		t.Fatalf("old binary response completion = %v, want SEARCH_COMPLETION_UNSPECIFIED", oldBinary.GetCompletion())
 	}
 }
 
