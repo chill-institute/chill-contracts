@@ -168,9 +168,9 @@ service UserService {
   // Tracker events carry result deltas and retry attempts. preview_ready is
   // sent at most once when min(ceil(selected / 2), 3) selected trackers return
   // nonempty results. The stream ends with one terminal event: done on a clean
-  // finish, or error when the search fails. Results delivered before a
-  // terminal error stay valid; the server never restarts the search on the
-  // stream. Rewritten provider queries are never sent.
+  // finish, or error when the search fails. Results and tracker stats
+  // delivered before a terminal error stay valid; the server never restarts
+  // the search on the stream. Rewritten provider queries are never sent.
   rpc SearchStream(UserSearchStreamRequest) returns (stream SearchStreamEvent) {
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
       security: {
@@ -959,7 +959,7 @@ enum SearchQueryProfile {
   SEARCH_QUERY_PROFILE_SMART = 2;
 }
 
-// Final state of a tracker attempt within a SearchStream event.
+// Lifecycle state reported by a tracker event for one tracker attempt.
 enum SearchTrackerEventStatus {
   SEARCH_TRACKER_EVENT_STATUS_UNSPECIFIED = 0;
   // The tracker is selected and queued, not yet started.
@@ -970,9 +970,11 @@ enum SearchTrackerEventStatus {
   SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED = 3;
   // The tracker completed without error and returned no results.
   SEARCH_TRACKER_EVENT_STATUS_EMPTY = 4;
-  // The tracker answered after the search moved past its wait deadline.
-  // Results delivered with LATE still count toward results and preview quorum
-  // when they arrive before the terminal event.
+  // The tracker attempt exhausted its per-attempt budget (for example 5 s),
+  // without recording a health failure or cooldown. Carries empty results and
+  // never counts toward total_results or the preview_ready quorum. Trackers
+  // that finish normally after preview_ready within their attempt budget emit
+  // SUCCEEDED, not LATE.
   SEARCH_TRACKER_EVENT_STATUS_LATE = 5;
   // The tracker failed for this attempt. A later typed retry, when allowed,
   // uses attempt 1.
@@ -1009,9 +1011,6 @@ message SearchStreamStarted {
   // Query rewriting profile applied to provider queries. The rewritten
   // provider queries themselves are never sent.
   SearchQueryProfile query_profile = 3;
-  // Attempt number of the initial tracker requests. Always 0; a typed retry
-  // of a tracker uses attempt 1 on a later tracker event.
-  uint32 attempt = 4;
 }
 
 // Tracker progress and result delta event. The server never sends rewritten
@@ -1070,12 +1069,13 @@ message SearchStreamFailure {
   bool retryable = 3;
 }
 
-// Terminal event after the last producer event on a clean finish. Every
-// selected tracker has finished or timed out.
+// Terminal event for a clean finish after the last producer event. Every
+// selected tracker finished, timed out, or was canceled cleanly. Stream-level
+// failures use SearchStreamError instead.
 message SearchStreamDone {
-  // Completion state of the search. SEARCH_COMPLETION_FINAL means every
-  // selected tracker finished or timed out. SEARCH_COMPLETION_PARTIAL means
-  // the server closed the stream before every selected tracker finished.
+  // Completion state of the search on a clean finish.
+  // SEARCH_COMPLETION_FINAL means every selected tracker finished, timed out,
+  // or was canceled cleanly.
   SearchCompletion completion = 1;
   // Count of results delivered on this stream, with each id + link identity
   // counted once.
@@ -1083,16 +1083,12 @@ message SearchStreamDone {
   // Per-tracker aggregate statistics for every selected tracker that ran, in
   // tracker_ids order.
   repeated IndexerStat indexer_stats = 3;
-  // Present when the stream ended with a stream-level error after producers
-  // stopped, for example timeout or cancellation. Results delivered earlier
-  // stay valid. Absent on a clean finish.
-  optional SearchStreamFailure failure = 4;
 }
 
-// Terminal error event. The stream ends immediately after this event, and
-// results delivered by earlier events stay valid. The server does not silently
-// restart the search or reset sequence. Clients show an error state; when
-// failure.retryable is true they may start a new stream.
+// Terminal stream failure. The stream ends immediately after this event;
+// results and indexer_stats delivered by earlier events remain valid. The
+// server does not silently restart the search or reset sequence. Clients show
+// an error state; when failure.retryable is true they may start a new stream.
 message SearchStreamError {
   SearchStreamFailure failure = 1;
   // Completion state when the error occurred. PARTIAL means some results may
@@ -1101,6 +1097,9 @@ message SearchStreamError {
   // Count of results delivered before this error, with each id + link identity
   // counted once.
   uint64 total_results = 3;
+  // Per-tracker aggregate statistics emitted before this error, in
+  // tracker_ids order. Partial stats remain valid alongside partial results.
+  repeated IndexerStat indexer_stats = 4;
 }
 
 enum MoviesSource {

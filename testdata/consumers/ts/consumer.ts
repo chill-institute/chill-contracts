@@ -67,7 +67,6 @@ const startedEvent: SearchStreamEvent = create(SearchStreamEventSchema, {
       query: "dune",
       trackerIds: ["alpha", "beta"],
       queryProfile: SearchQueryProfile.SMART,
-      attempt: 0,
     }),
   },
 });
@@ -105,7 +104,6 @@ const doneEvent: SearchStreamEvent = create(SearchStreamEventSchema, {
       completion: SearchCompletion.FINAL,
       totalResults: 1n,
       indexerStats: [],
-      failure: undefined,
     }),
   },
 });
@@ -121,6 +119,7 @@ const errorEvent: SearchStreamEvent = create(SearchStreamEventSchema, {
       }),
       completion: SearchCompletion.PARTIAL,
       totalResults: 1n,
+      indexerStats: [],
     }),
   },
 });

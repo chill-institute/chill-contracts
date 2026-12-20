@@ -9,6 +9,7 @@ import {
   CatalogSort,
   CoreSearchRequestSchema,
   DownloadSettingsSchema,
+  IndexerStatSchema,
   ReleaseInfoSchema,
   SearchCompletion,
   SearchQueryProfile,
@@ -100,7 +101,6 @@ const streamEvents = [
         query: "dune",
         trackerIds: ["alpha", "beta"],
         queryProfile: SearchQueryProfile.SMART,
-        attempt: 0,
       }),
     },
   }),
@@ -219,24 +219,7 @@ assert.equal(streamEvents[4].event.value.providerQueryIndex, 1);
 assert.equal(resultIdentities.size, 3);
 assert.equal(streamEvents[5].event.value.totalResults, 3n);
 assert.equal(streamEvents[5].event.value.completion, SearchCompletion.FINAL);
-
-const doneWithFailure = create(SearchStreamEventSchema, {
-  sequence: 3n,
-  event: {
-    case: "done",
-    value: create(SearchStreamDoneSchema, {
-      completion: SearchCompletion.PARTIAL,
-      totalResults: 1n,
-      failure: create(SearchStreamFailureSchema, {
-        code: "deadline_exceeded",
-        message: "tracker deadline passed",
-        retryable: true,
-      }),
-    }),
-  },
-});
-roundTripSearchStreamEvent(doneWithFailure);
-assert.equal(doneWithFailure.event.value.failure.retryable, true);
+assert.equal(Object.hasOwn(toJson(SearchStreamEventSchema, streamEvents[5]).done, "failure"), false);
 
 const failedEvents = [
   create(SearchStreamEventSchema, {
@@ -278,6 +261,14 @@ const failedEvents = [
         }),
         completion: SearchCompletion.PARTIAL,
         totalResults: 1n,
+        indexerStats: [
+          create(IndexerStatSchema, {
+            id: "alpha",
+            name: "Alpha",
+            elapsedMs: 40,
+            resultCount: 1,
+          }),
+        ],
       }),
     },
   }),
@@ -303,6 +294,9 @@ assert.equal(terminalError.value.completion, SearchCompletion.PARTIAL);
 assert.equal(terminalError.value.totalResults, 1n);
 assert.equal(terminalError.value.failure.code, "unavailable");
 assert.equal(terminalError.value.failure.retryable, true);
+assert.equal(terminalError.value.indexerStats.length, 1);
+assert.equal(terminalError.value.indexerStats[0].id, "alpha");
+assert.equal(terminalError.value.indexerStats[0].resultCount, 1);
 assert.deepEqual(
   partialResults.map((result) => `${result.id}|${result.link}`),
   ["release-1|https://alpha.example/1"],

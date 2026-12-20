@@ -16,6 +16,6 @@ Rules the schema cannot enforce:
   or preview; it is the only playback call that changes provider state.
 - Every `CoreService` and `UserService` response sends `Cache-Control: no-store`.
   Bearer tokens and signed URLs stay out of logs, traces, and shared caches.
-- `UserService.SearchStream` keeps results from events delivered before a
-  terminal error and never restarts a search on the same stream. Rewritten
-  provider queries never appear on the stream.
+- `UserService.SearchStream` keeps results and tracker stats from events
+  delivered before a terminal error and never restarts a search on the same
+  stream. Rewritten provider queries never appear on the stream.

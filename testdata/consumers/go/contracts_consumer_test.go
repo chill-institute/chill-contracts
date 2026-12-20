@@ -346,7 +346,6 @@ func TestSearchStreamSequenceRetryAndRoundTrip(t *testing.T) {
 				Query:        "dune",
 				TrackerIds:   []string{"alpha", "beta"},
 				QueryProfile: chillv4.SearchQueryProfile_SEARCH_QUERY_PROFILE_SMART,
-				Attempt:      0,
 			}},
 		},
 		{
@@ -475,6 +474,14 @@ func TestSearchStreamSequenceRetryAndRoundTrip(t *testing.T) {
 		}
 	}
 
+	doneJSON, err := protojson.Marshal(events[5])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(doneJSON), `"failure"`) {
+		t.Fatalf("done JSON must not carry stream failure: %s", doneJSON)
+	}
+
 	var request chillv4.UserSearchStreamRequest
 	if err := protojson.Unmarshal([]byte(`{"query":"dune","indexerId":"alpha"}`), &request); err != nil {
 		t.Fatal(err)
@@ -482,17 +489,9 @@ func TestSearchStreamSequenceRetryAndRoundTrip(t *testing.T) {
 	if request.GetQuery() != "dune" || request.GetIndexerId() != "alpha" {
 		t.Fatalf("stream request = %v", &request)
 	}
-	doneWithFailure := &chillv4.SearchStreamEvent{
-		Sequence: 3,
-		Event: &chillv4.SearchStreamEvent_Done{Done: &chillv4.SearchStreamDone{
-			Completion:   chillv4.SearchCompletion_SEARCH_COMPLETION_PARTIAL,
-			TotalResults: 1,
-			Failure:      &chillv4.SearchStreamFailure{Code: "deadline_exceeded", Message: "tracker deadline passed", Retryable: true},
-		}},
-	}
-	searchStreamRoundTrip(t, doneWithFailure)
-	if !doneWithFailure.GetDone().GetFailure().GetRetryable() {
-		t.Fatal("done failure retryable flag lost")
+	var rejected chillv4.UserSearchStreamRequest
+	if err := protojson.Unmarshal([]byte(`{"query":"dune","wait":"SEARCH_WAIT_FASTEST"}`), &rejected); err == nil {
+		t.Fatal("stream request JSON must reject wait field")
 	}
 }
 
@@ -596,6 +595,7 @@ func TestSearchStreamTerminalErrorKeepsPartialResults(t *testing.T) {
 			Failure:      &chillv4.SearchStreamFailure{Code: "unavailable", Message: "search backend failed", Retryable: true},
 			Completion:   chillv4.SearchCompletion_SEARCH_COMPLETION_PARTIAL,
 			TotalResults: 1,
+			IndexerStats: []*chillv4.IndexerStat{{Id: "alpha", Name: "Alpha", ElapsedMs: 40, ResultCount: 1}},
 		}}},
 	}
 	for _, event := range events {
@@ -628,6 +628,9 @@ func TestSearchStreamTerminalErrorKeepsPartialResults(t *testing.T) {
 		terminal.GetFailure().GetCode() != "unavailable" ||
 		!terminal.GetFailure().GetRetryable() {
 		t.Fatalf("terminal error = %v", terminal)
+	}
+	if stats := terminal.GetIndexerStats(); len(stats) != 1 || stats[0].GetId() != "alpha" || stats[0].GetResultCount() != 1 {
+		t.Fatalf("partial stats lost after terminal error: %v", terminal.GetIndexerStats())
 	}
 	if len(results) != 1 || results[0].GetId() != "release-1" || results[0].GetLink() != "https://alpha.example/1" {
 		t.Fatalf("partial results lost after terminal error: %v", results)

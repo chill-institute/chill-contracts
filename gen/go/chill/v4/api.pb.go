@@ -578,7 +578,7 @@ func (SearchQueryProfile) EnumDescriptor() ([]byte, []int) {
 	return file_chill_v4_api_proto_rawDescGZIP(), []int{10}
 }
 
-// Final state of a tracker attempt within a SearchStream event.
+// Lifecycle state reported by a tracker event for one tracker attempt.
 type SearchTrackerEventStatus int32
 
 const (
@@ -591,9 +591,11 @@ const (
 	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED SearchTrackerEventStatus = 3
 	// The tracker completed without error and returned no results.
 	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_EMPTY SearchTrackerEventStatus = 4
-	// The tracker answered after the search moved past its wait deadline.
-	// Results delivered with LATE still count toward results and preview quorum
-	// when they arrive before the terminal event.
+	// The tracker attempt exhausted its per-attempt budget (for example 5 s),
+	// without recording a health failure or cooldown. Carries empty results and
+	// never counts toward total_results or the preview_ready quorum. Trackers
+	// that finish normally after preview_ready within their attempt budget emit
+	// SUCCEEDED, not LATE.
 	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_LATE SearchTrackerEventStatus = 5
 	// The tracker failed for this attempt. A later typed retry, when allowed,
 	// uses attempt 1.
@@ -3268,10 +3270,7 @@ type SearchStreamStarted struct {
 	TrackerIds []string `protobuf:"bytes,2,rep,name=tracker_ids,json=trackerIds,proto3" json:"tracker_ids,omitempty"`
 	// Query rewriting profile applied to provider queries. The rewritten
 	// provider queries themselves are never sent.
-	QueryProfile SearchQueryProfile `protobuf:"varint,3,opt,name=query_profile,json=queryProfile,proto3,enum=chill.v4.SearchQueryProfile" json:"query_profile,omitempty"`
-	// Attempt number of the initial tracker requests. Always 0; a typed retry
-	// of a tracker uses attempt 1 on a later tracker event.
-	Attempt       uint32 `protobuf:"varint,4,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	QueryProfile  SearchQueryProfile `protobuf:"varint,3,opt,name=query_profile,json=queryProfile,proto3,enum=chill.v4.SearchQueryProfile" json:"query_profile,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3325,13 +3324,6 @@ func (x *SearchStreamStarted) GetQueryProfile() SearchQueryProfile {
 		return x.QueryProfile
 	}
 	return SearchQueryProfile_SEARCH_QUERY_PROFILE_UNSPECIFIED
-}
-
-func (x *SearchStreamStarted) GetAttempt() uint32 {
-	if x != nil {
-		return x.Attempt
-	}
-	return 0
 }
 
 // Tracker progress and result delta event. The server never sends rewritten
@@ -3587,24 +3579,21 @@ func (x *SearchStreamFailure) GetRetryable() bool {
 	return false
 }
 
-// Terminal event after the last producer event on a clean finish. Every
-// selected tracker has finished or timed out.
+// Terminal event for a clean finish after the last producer event. Every
+// selected tracker finished, timed out, or was canceled cleanly. Stream-level
+// failures use SearchStreamError instead.
 type SearchStreamDone struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Completion state of the search. SEARCH_COMPLETION_FINAL means every
-	// selected tracker finished or timed out. SEARCH_COMPLETION_PARTIAL means
-	// the server closed the stream before every selected tracker finished.
+	// Completion state of the search on a clean finish.
+	// SEARCH_COMPLETION_FINAL means every selected tracker finished, timed out,
+	// or was canceled cleanly.
 	Completion SearchCompletion `protobuf:"varint,1,opt,name=completion,proto3,enum=chill.v4.SearchCompletion" json:"completion,omitempty"`
 	// Count of results delivered on this stream, with each id + link identity
 	// counted once.
 	TotalResults uint64 `protobuf:"varint,2,opt,name=total_results,json=totalResults,proto3" json:"total_results,omitempty"`
 	// Per-tracker aggregate statistics for every selected tracker that ran, in
 	// tracker_ids order.
-	IndexerStats []*IndexerStat `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
-	// Present when the stream ended with a stream-level error after producers
-	// stopped, for example timeout or cancellation. Results delivered earlier
-	// stay valid. Absent on a clean finish.
-	Failure       *SearchStreamFailure `protobuf:"bytes,4,opt,name=failure,proto3,oneof" json:"failure,omitempty"`
+	IndexerStats  []*IndexerStat `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3660,17 +3649,10 @@ func (x *SearchStreamDone) GetIndexerStats() []*IndexerStat {
 	return nil
 }
 
-func (x *SearchStreamDone) GetFailure() *SearchStreamFailure {
-	if x != nil {
-		return x.Failure
-	}
-	return nil
-}
-
-// Terminal error event. The stream ends immediately after this event, and
-// results delivered by earlier events stay valid. The server does not silently
-// restart the search or reset sequence. Clients show an error state; when
-// failure.retryable is true they may start a new stream.
+// Terminal stream failure. The stream ends immediately after this event;
+// results and indexer_stats delivered by earlier events remain valid. The
+// server does not silently restart the search or reset sequence. Clients show
+// an error state; when failure.retryable is true they may start a new stream.
 type SearchStreamError struct {
 	state   protoimpl.MessageState `protogen:"open.v1"`
 	Failure *SearchStreamFailure   `protobuf:"bytes,1,opt,name=failure,proto3" json:"failure,omitempty"`
@@ -3679,7 +3661,10 @@ type SearchStreamError struct {
 	Completion SearchCompletion `protobuf:"varint,2,opt,name=completion,proto3,enum=chill.v4.SearchCompletion" json:"completion,omitempty"`
 	// Count of results delivered before this error, with each id + link identity
 	// counted once.
-	TotalResults  uint64 `protobuf:"varint,3,opt,name=total_results,json=totalResults,proto3" json:"total_results,omitempty"`
+	TotalResults uint64 `protobuf:"varint,3,opt,name=total_results,json=totalResults,proto3" json:"total_results,omitempty"`
+	// Per-tracker aggregate statistics emitted before this error, in
+	// tracker_ids order. Partial stats remain valid alongside partial results.
+	IndexerStats  []*IndexerStat `protobuf:"bytes,4,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3733,6 +3718,13 @@ func (x *SearchStreamError) GetTotalResults() uint64 {
 		return x.TotalResults
 	}
 	return 0
+}
+
+func (x *SearchStreamError) GetIndexerStats() []*IndexerStat {
+	if x != nil {
+		return x.IndexerStats
+	}
+	return nil
 }
 
 type GetMoviesBySourceRequest struct {
@@ -8169,13 +8161,12 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\rpreview_ready\x18\x04 \x01(\v2\".chill.v4.SearchStreamPreviewReadyH\x00R\fpreviewReady\x120\n" +
 	"\x04done\x18\x05 \x01(\v2\x1a.chill.v4.SearchStreamDoneH\x00R\x04done\x123\n" +
 	"\x05error\x18\x06 \x01(\v2\x1b.chill.v4.SearchStreamErrorH\x00R\x05errorB\a\n" +
-	"\x05event\"\xa9\x01\n" +
+	"\x05event\"\x8f\x01\n" +
 	"\x13SearchStreamStarted\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x12\x1f\n" +
 	"\vtracker_ids\x18\x02 \x03(\tR\n" +
 	"trackerIds\x12A\n" +
-	"\rquery_profile\x18\x03 \x01(\x0e2\x1c.chill.v4.SearchQueryProfileR\fqueryProfile\x12\x18\n" +
-	"\aattempt\x18\x04 \x01(\rR\aattempt\"\xff\x02\n" +
+	"\rquery_profile\x18\x03 \x01(\x0e2\x1c.chill.v4.SearchQueryProfileR\fqueryProfile\"\xff\x02\n" +
 	"\x13SearchStreamTracker\x12\x18\n" +
 	"\aattempt\x18\x01 \x01(\rR\aattempt\x120\n" +
 	"\x14provider_query_index\x18\x02 \x01(\rR\x12providerQueryIndex\x12\x1d\n" +
@@ -8196,22 +8187,20 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x13SearchStreamFailure\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x1c\n" +
-	"\tretryable\x18\x03 \x01(\bR\tretryable\"\xf9\x01\n" +
+	"\tretryable\x18\x03 \x01(\bR\tretryable\"\xaf\x01\n" +
 	"\x10SearchStreamDone\x12:\n" +
 	"\n" +
 	"completion\x18\x01 \x01(\x0e2\x1a.chill.v4.SearchCompletionR\n" +
 	"completion\x12#\n" +
 	"\rtotal_results\x18\x02 \x01(\x04R\ftotalResults\x12:\n" +
-	"\rindexer_stats\x18\x03 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\x12<\n" +
-	"\afailure\x18\x04 \x01(\v2\x1d.chill.v4.SearchStreamFailureH\x00R\afailure\x88\x01\x01B\n" +
-	"\n" +
-	"\b_failure\"\xad\x01\n" +
+	"\rindexer_stats\x18\x03 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\"\xe9\x01\n" +
 	"\x11SearchStreamError\x127\n" +
 	"\afailure\x18\x01 \x01(\v2\x1d.chill.v4.SearchStreamFailureR\afailure\x12:\n" +
 	"\n" +
 	"completion\x18\x02 \x01(\x0e2\x1a.chill.v4.SearchCompletionR\n" +
 	"completion\x12#\n" +
-	"\rtotal_results\x18\x03 \x01(\x04R\ftotalResults\"J\n" +
+	"\rtotal_results\x18\x03 \x01(\x04R\ftotalResults\x12:\n" +
+	"\rindexer_stats\x18\x04 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\"J\n" +
 	"\x18GetMoviesBySourceRequest\x12.\n" +
 	"\x06source\x18\x01 \x01(\x0e2\x16.chill.v4.MoviesSourceR\x06source\"\xf5\x03\n" +
 	"\x05Movie\x12\x0e\n" +
@@ -9069,9 +9058,9 @@ var file_chill_v4_api_proto_depIdxs = []int32{
 	46,  // 35: chill.v4.SearchStreamTracker.stat:type_name -> chill.v4.IndexerStat
 	9,   // 36: chill.v4.SearchStreamDone.completion:type_name -> chill.v4.SearchCompletion
 	46,  // 37: chill.v4.SearchStreamDone.indexer_stats:type_name -> chill.v4.IndexerStat
-	53,  // 38: chill.v4.SearchStreamDone.failure:type_name -> chill.v4.SearchStreamFailure
-	53,  // 39: chill.v4.SearchStreamError.failure:type_name -> chill.v4.SearchStreamFailure
-	9,   // 40: chill.v4.SearchStreamError.completion:type_name -> chill.v4.SearchCompletion
+	53,  // 38: chill.v4.SearchStreamError.failure:type_name -> chill.v4.SearchStreamFailure
+	9,   // 39: chill.v4.SearchStreamError.completion:type_name -> chill.v4.SearchCompletion
+	46,  // 40: chill.v4.SearchStreamError.indexer_stats:type_name -> chill.v4.IndexerStat
 	12,  // 41: chill.v4.GetMoviesBySourceRequest.source:type_name -> chill.v4.MoviesSource
 	12,  // 42: chill.v4.Movie.source:type_name -> chill.v4.MoviesSource
 	12,  // 43: chill.v4.GetMoviesBySourceResponse.source:type_name -> chill.v4.MoviesSource
@@ -9239,7 +9228,6 @@ func file_chill_v4_api_proto_init() {
 		(*SearchStreamEvent_Error)(nil),
 	}
 	file_chill_v4_api_proto_msgTypes[27].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[30].OneofWrappers = []any{}
 	file_chill_v4_api_proto_msgTypes[49].OneofWrappers = []any{}
 	file_chill_v4_api_proto_msgTypes[51].OneofWrappers = []any{}
 	file_chill_v4_api_proto_msgTypes[53].OneofWrappers = []any{}

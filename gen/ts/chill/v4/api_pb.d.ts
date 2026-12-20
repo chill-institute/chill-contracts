@@ -946,14 +946,6 @@ export declare type SearchStreamStarted = Message<"chill.v4.SearchStreamStarted"
    * @generated from field: chill.v4.SearchQueryProfile query_profile = 3;
    */
   queryProfile: SearchQueryProfile;
-
-  /**
-   * Attempt number of the initial tracker requests. Always 0; a typed retry
-   * of a tracker uses attempt 1 on a later tracker event.
-   *
-   * @generated from field: uint32 attempt = 4;
-   */
-  attempt: number;
 };
 
 /**
@@ -1115,16 +1107,17 @@ export declare type SearchStreamFailure = Message<"chill.v4.SearchStreamFailure"
 export declare const SearchStreamFailureSchema: GenMessage<SearchStreamFailure>;
 
 /**
- * Terminal event after the last producer event on a clean finish. Every
- * selected tracker has finished or timed out.
+ * Terminal event for a clean finish after the last producer event. Every
+ * selected tracker finished, timed out, or was canceled cleanly. Stream-level
+ * failures use SearchStreamError instead.
  *
  * @generated from message chill.v4.SearchStreamDone
  */
 export declare type SearchStreamDone = Message<"chill.v4.SearchStreamDone"> & {
   /**
-   * Completion state of the search. SEARCH_COMPLETION_FINAL means every
-   * selected tracker finished or timed out. SEARCH_COMPLETION_PARTIAL means
-   * the server closed the stream before every selected tracker finished.
+   * Completion state of the search on a clean finish.
+   * SEARCH_COMPLETION_FINAL means every selected tracker finished, timed out,
+   * or was canceled cleanly.
    *
    * @generated from field: chill.v4.SearchCompletion completion = 1;
    */
@@ -1145,15 +1138,6 @@ export declare type SearchStreamDone = Message<"chill.v4.SearchStreamDone"> & {
    * @generated from field: repeated chill.v4.IndexerStat indexer_stats = 3;
    */
   indexerStats: IndexerStat[];
-
-  /**
-   * Present when the stream ended with a stream-level error after producers
-   * stopped, for example timeout or cancellation. Results delivered earlier
-   * stay valid. Absent on a clean finish.
-   *
-   * @generated from field: optional chill.v4.SearchStreamFailure failure = 4;
-   */
-  failure?: SearchStreamFailure | undefined;
 };
 
 /**
@@ -1163,10 +1147,10 @@ export declare type SearchStreamDone = Message<"chill.v4.SearchStreamDone"> & {
 export declare const SearchStreamDoneSchema: GenMessage<SearchStreamDone>;
 
 /**
- * Terminal error event. The stream ends immediately after this event, and
- * results delivered by earlier events stay valid. The server does not silently
- * restart the search or reset sequence. Clients show an error state; when
- * failure.retryable is true they may start a new stream.
+ * Terminal stream failure. The stream ends immediately after this event;
+ * results and indexer_stats delivered by earlier events remain valid. The
+ * server does not silently restart the search or reset sequence. Clients show
+ * an error state; when failure.retryable is true they may start a new stream.
  *
  * @generated from message chill.v4.SearchStreamError
  */
@@ -1191,6 +1175,14 @@ export declare type SearchStreamError = Message<"chill.v4.SearchStreamError"> & 
    * @generated from field: uint64 total_results = 3;
    */
   totalResults: bigint;
+
+  /**
+   * Per-tracker aggregate statistics emitted before this error, in
+   * tracker_ids order. Partial stats remain valid alongside partial results.
+   *
+   * @generated from field: repeated chill.v4.IndexerStat indexer_stats = 4;
+   */
+  indexerStats: IndexerStat[];
 };
 
 /**
@@ -3503,7 +3495,7 @@ export enum SearchQueryProfile {
 export declare const SearchQueryProfileSchema: GenEnum<SearchQueryProfile>;
 
 /**
- * Final state of a tracker attempt within a SearchStream event.
+ * Lifecycle state reported by a tracker event for one tracker attempt.
  *
  * @generated from enum chill.v4.SearchTrackerEventStatus
  */
@@ -3542,9 +3534,11 @@ export enum SearchTrackerEventStatus {
   EMPTY = 4,
 
   /**
-   * The tracker answered after the search moved past its wait deadline.
-   * Results delivered with LATE still count toward results and preview quorum
-   * when they arrive before the terminal event.
+   * The tracker attempt exhausted its per-attempt budget (for example 5 s),
+   * without recording a health failure or cooldown. Carries empty results and
+   * never counts toward total_results or the preview_ready quorum. Trackers
+   * that finish normally after preview_ready within their attempt budget emit
+   * SUCCEEDED, not LATE.
    *
    * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_LATE = 5;
    */
@@ -4054,9 +4048,9 @@ export declare const UserService: GenService<{
    * Tracker events carry result deltas and retry attempts. preview_ready is
    * sent at most once when min(ceil(selected / 2), 3) selected trackers return
    * nonempty results. The stream ends with one terminal event: done on a clean
-   * finish, or error when the search fails. Results delivered before a
-   * terminal error stay valid; the server never restarts the search on the
-   * stream. Rewritten provider queries are never sent.
+   * finish, or error when the search fails. Results and tracker stats
+   * delivered before a terminal error stay valid; the server never restarts
+   * the search on the stream. Rewritten provider queries are never sent.
    *
    * @generated from rpc chill.v4.UserService.SearchStream
    */

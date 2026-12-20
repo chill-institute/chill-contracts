@@ -771,9 +771,9 @@ paths:
         Tracker events carry result deltas and retry attempts. preview_ready is
         sent at most once when min(ceil(selected / 2), 3) selected trackers return
         nonempty results. The stream ends with one terminal event: done on a clean
-        finish, or error when the search fails. Results delivered before a
-        terminal error stay valid; the server never restarts the search on the
-        stream. Rewritten provider queries are never sent.
+        finish, or error when the search fails. Results and tracker stats
+        delivered before a terminal error stay valid; the server never restarts
+        the search on the stream. Rewritten provider queries are never sent.
       operationId: UserService_SearchStream
       responses:
         "200":
@@ -1866,9 +1866,9 @@ definitions:
       completion:
         $ref: '#/definitions/v4SearchCompletion'
         description: |-
-          Completion state of the search. SEARCH_COMPLETION_FINAL means every
-          selected tracker finished or timed out. SEARCH_COMPLETION_PARTIAL means
-          the server closed the stream before every selected tracker finished.
+          Completion state of the search on a clean finish.
+          SEARCH_COMPLETION_FINAL means every selected tracker finished, timed out,
+          or was canceled cleanly.
       totalResults:
         type: string
         format: uint64
@@ -1883,15 +1883,10 @@ definitions:
         description: |-
           Per-tracker aggregate statistics for every selected tracker that ran, in
           tracker_ids order.
-      failure:
-        $ref: '#/definitions/v4SearchStreamFailure'
-        description: |-
-          Present when the stream ended with a stream-level error after producers
-          stopped, for example timeout or cancellation. Results delivered earlier
-          stay valid. Absent on a clean finish.
     description: |-
-      Terminal event after the last producer event on a clean finish. Every
-      selected tracker has finished or timed out.
+      Terminal event for a clean finish after the last producer event. Every
+      selected tracker finished, timed out, or was canceled cleanly. Stream-level
+      failures use SearchStreamError instead.
   v4SearchStreamError:
     type: object
     properties:
@@ -1908,11 +1903,19 @@ definitions:
         description: |-
           Count of results delivered before this error, with each id + link identity
           counted once.
+      indexerStats:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/v4IndexerStat'
+        description: |-
+          Per-tracker aggregate statistics emitted before this error, in
+          tracker_ids order. Partial stats remain valid alongside partial results.
     description: |-
-      Terminal error event. The stream ends immediately after this event, and
-      results delivered by earlier events stay valid. The server does not silently
-      restart the search or reset sequence. Clients show an error state; when
-      failure.retryable is true they may start a new stream.
+      Terminal stream failure. The stream ends immediately after this event;
+      results and indexer_stats delivered by earlier events remain valid. The
+      server does not silently restart the search or reset sequence. Clients show
+      an error state; when failure.retryable is true they may start a new stream.
   v4SearchStreamEvent:
     type: object
     properties:
@@ -1991,12 +1994,6 @@ definitions:
         description: |-
           Query rewriting profile applied to provider queries. The rewritten
           provider queries themselves are never sent.
-      attempt:
-        type: integer
-        format: int64
-        description: |-
-          Attempt number of the initial tracker requests. Always 0; a typed retry
-          of a tracker uses attempt 1 on a later tracker event.
     description: Initial plan event, always sequence 1 on a stream.
   v4SearchStreamTracker:
     type: object
@@ -2059,15 +2056,17 @@ definitions:
       - SEARCH_TRACKER_EVENT_STATUS_CANCELED
       - SEARCH_TRACKER_EVENT_STATUS_SKIPPED
     description: |-
-      Final state of a tracker attempt within a SearchStream event.
+      Lifecycle state reported by a tracker event for one tracker attempt.
 
        - SEARCH_TRACKER_EVENT_STATUS_PENDING: The tracker is selected and queued, not yet started.
        - SEARCH_TRACKER_EVENT_STATUS_STARTED: The tracker request started.
        - SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED: The tracker returned at least one result for this attempt.
        - SEARCH_TRACKER_EVENT_STATUS_EMPTY: The tracker completed without error and returned no results.
-       - SEARCH_TRACKER_EVENT_STATUS_LATE: The tracker answered after the search moved past its wait deadline.
-      Results delivered with LATE still count toward results and preview quorum
-      when they arrive before the terminal event.
+       - SEARCH_TRACKER_EVENT_STATUS_LATE: The tracker attempt exhausted its per-attempt budget (for example 5 s),
+      without recording a health failure or cooldown. Carries empty results and
+      never counts toward total_results or the preview_ready quorum. Trackers
+      that finish normally after preview_ready within their attempt budget emit
+      SUCCEEDED, not LATE.
        - SEARCH_TRACKER_EVENT_STATUS_FAILED: The tracker failed for this attempt. A later typed retry, when allowed,
       uses attempt 1.
        - SEARCH_TRACKER_EVENT_STATUS_CANCELED: The server canceled this tracker before it finished, for example because

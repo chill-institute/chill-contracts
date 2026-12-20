@@ -509,9 +509,9 @@ type UserServiceClient interface {
 	// Tracker events carry result deltas and retry attempts. preview_ready is
 	// sent at most once when min(ceil(selected / 2), 3) selected trackers return
 	// nonempty results. The stream ends with one terminal event: done on a clean
-	// finish, or error when the search fails. Results delivered before a
-	// terminal error stay valid; the server never restarts the search on the
-	// stream. Rewritten provider queries are never sent.
+	// finish, or error when the search fails. Results and tracker stats
+	// delivered before a terminal error stay valid; the server never restarts
+	// the search on the stream. Rewritten provider queries are never sent.
 	SearchStream(context.Context, *v4.UserSearchStreamRequest) (UserServiceSearchStreamClientStream, error)
 	GetMovies(context.Context, *v4.GetMoviesRequest) (*v4.GetMoviesResponse, error)
 	GetTVShows(context.Context, *v4.GetTVShowsRequest) (*v4.GetTVShowsResponse, error)
@@ -601,9 +601,9 @@ type UserServiceHandler interface {
 	// Tracker events carry result deltas and retry attempts. preview_ready is
 	// sent at most once when min(ceil(selected / 2), 3) selected trackers return
 	// nonempty results. The stream ends with one terminal event: done on a clean
-	// finish, or error when the search fails. Results delivered before a
-	// terminal error stay valid; the server never restarts the search on the
-	// stream. Rewritten provider queries are never sent.
+	// finish, or error when the search fails. Results and tracker stats
+	// delivered before a terminal error stay valid; the server never restarts
+	// the search on the stream. Rewritten provider queries are never sent.
 	SearchStream(context.Context, *v4.UserSearchStreamRequest, UserServiceSearchStreamServerStream) error
 	GetMovies(context.Context, *v4.GetMoviesRequest) (*v4.GetMoviesResponse, error)
 	GetTVShows(context.Context, *v4.GetTVShowsRequest) (*v4.GetTVShowsResponse, error)
