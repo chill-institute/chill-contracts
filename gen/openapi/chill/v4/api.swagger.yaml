@@ -1773,7 +1773,7 @@ definitions:
           "season 1" and "S01 title" become "title S01", and "s5e14", "5x14" and
           "season 5 episode 14" become "title S05E14". Omission on save preserves
           the stored preference; missing stored values default to false.
-      searchRedesignBeta:
+      searchRedesign:
         type: boolean
         description: |-
           Beta. When true, the client offers the redesigned search experience.

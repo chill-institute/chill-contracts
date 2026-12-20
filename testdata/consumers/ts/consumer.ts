@@ -14,6 +14,6 @@ const fileId: bigint = request.fileId;
 const input: typeof ResolvePlaybackRequestSchema = UserService.method.resolvePlayback.input;
 
 const betaPreference: SearchSettings = create(SearchSettingsSchema, {
-  searchRedesignBeta: true,
+  searchRedesign: true,
 });
-const betaValue: boolean | undefined = betaPreference.searchRedesignBeta;
+const betaValue: boolean | undefined = betaPreference.searchRedesign;

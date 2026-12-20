@@ -75,7 +75,7 @@ func TestCatalogSortPresenceSurvivesWireRoundTrip(t *testing.T) {
 	}
 }
 
-func TestSearchRedesignBetaPresenceSurvivesWireAndJSONRoundTrip(t *testing.T) {
+func TestSearchRedesignPresenceSurvivesWireAndJSONRoundTrip(t *testing.T) {
 	enabled := true
 	disabled := false
 	for _, test := range []struct {
@@ -88,9 +88,9 @@ func TestSearchRedesignBetaPresenceSurvivesWireAndJSONRoundTrip(t *testing.T) {
 		{name: "explicit false", value: &disabled, present: true},
 	} {
 		t.Run(test.name, func(t *testing.T) {
-			original := &chillv4.SearchSettings{SearchRedesignBeta: test.value}
-			if (original.SearchRedesignBeta != nil) != test.present {
-				t.Fatalf("presence before encoding = %v, want %v", original.SearchRedesignBeta != nil, test.present)
+			original := &chillv4.SearchSettings{SearchRedesign: test.value}
+			if (original.SearchRedesign != nil) != test.present {
+				t.Fatalf("presence before encoding = %v, want %v", original.SearchRedesign != nil, test.present)
 			}
 			encoded, err := proto.Marshal(original)
 			if err != nil {
@@ -100,7 +100,7 @@ func TestSearchRedesignBetaPresenceSurvivesWireAndJSONRoundTrip(t *testing.T) {
 			if err := proto.Unmarshal(encoded, decoded); err != nil {
 				t.Fatal(err)
 			}
-			if !proto.Equal(original, decoded) || (decoded.SearchRedesignBeta != nil) != test.present {
+			if !proto.Equal(original, decoded) || (decoded.SearchRedesign != nil) != test.present {
 				t.Fatalf("binary round trip changed presence: original=%v decoded=%v", original, decoded)
 			}
 			fromJSON := &chillv4.SearchSettings{}
@@ -111,13 +111,13 @@ func TestSearchRedesignBetaPresenceSurvivesWireAndJSONRoundTrip(t *testing.T) {
 			if err := protojson.Unmarshal(jsonPayload, fromJSON); err != nil {
 				t.Fatal(err)
 			}
-			if (fromJSON.SearchRedesignBeta != nil) != test.present {
-				t.Fatalf("JSON round trip changed presence for %s: payload=%s value=%v", test.name, jsonPayload, fromJSON.SearchRedesignBeta)
+			if (fromJSON.SearchRedesign != nil) != test.present {
+				t.Fatalf("JSON round trip changed presence for %s: payload=%s value=%v", test.name, jsonPayload, fromJSON.SearchRedesign)
 			}
-			if test.present && fromJSON.GetSearchRedesignBeta() != *test.value {
-				t.Fatalf("JSON round trip changed value: got %v want %v", fromJSON.GetSearchRedesignBeta(), *test.value)
+			if test.present && fromJSON.GetSearchRedesign() != *test.value {
+				t.Fatalf("JSON round trip changed value: got %v want %v", fromJSON.GetSearchRedesign(), *test.value)
 			}
-			if !test.present && fromJSON.GetSearchRedesignBeta() {
+			if !test.present && fromJSON.GetSearchRedesign() {
 				t.Fatal("missing value should read as disabled")
 			}
 		})

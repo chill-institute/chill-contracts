@@ -4540,9 +4540,9 @@ type SearchSettings struct {
 	// Beta. When true, the client offers the redesigned search experience.
 	// Omission on save preserves the stored preference; missing stored values
 	// default to false (disabled).
-	SearchRedesignBeta *bool `protobuf:"varint,14,opt,name=search_redesign_beta,json=searchRedesignBeta,proto3,oneof" json:"search_redesign_beta,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	SearchRedesign *bool `protobuf:"varint,14,opt,name=search_redesign,json=searchRedesign,proto3,oneof" json:"search_redesign,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *SearchSettings) Reset() {
@@ -4666,9 +4666,9 @@ func (x *SearchSettings) GetSmartSearch() bool {
 	return false
 }
 
-func (x *SearchSettings) GetSearchRedesignBeta() bool {
-	if x != nil && x.SearchRedesignBeta != nil {
-		return *x.SearchRedesignBeta
+func (x *SearchSettings) GetSearchRedesign() bool {
+	if x != nil && x.SearchRedesign != nil {
+		return *x.SearchRedesign
 	}
 	return false
 }
@@ -7345,7 +7345,7 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x06search\x18\x13 \x01(\v2\x18.chill.v4.SearchSettingsR\x06search\x123\n" +
 	"\acatalog\x18\x14 \x01(\v2\x19.chill.v4.CatalogSettingsR\acatalog\x126\n" +
 	"\bdownload\x18\x15 \x01(\v2\x1a.chill.v4.DownloadSettingsR\bdownload:#\x92A \n" +
-	"\x1e\xd2\x01\x06search\xd2\x01\acatalog\xd2\x01\bdownloadJ\x04\b\x01\x10\x13R\rcodec_filtersR\x14disabled_indexer_idsR\x12download_folder_idR\x14filter_nasty_resultsR\x1efilter_results_with_no_seedersR\rother_filtersR\x16remember_quick_filtersR\x12resolution_filtersR\x1esearch_result_display_behaviorR\x1csearch_result_title_behaviorR\vshow_moviesR\asort_byR\x0esort_directionR\x11card_display_typeR\rmovies_sourceR\rshow_tv_showsR\x0ftv_shows_source\"\xb0\a\n" +
+	"\x1e\xd2\x01\x06search\xd2\x01\acatalog\xd2\x01\bdownloadJ\x04\b\x01\x10\x13R\rcodec_filtersR\x14disabled_indexer_idsR\x12download_folder_idR\x14filter_nasty_resultsR\x1efilter_results_with_no_seedersR\rother_filtersR\x16remember_quick_filtersR\x12resolution_filtersR\x1esearch_result_display_behaviorR\x1csearch_result_title_behaviorR\vshow_moviesR\asort_byR\x0esort_directionR\x11card_display_typeR\rmovies_sourceR\rshow_tv_showsR\x0ftv_shows_source\"\xa2\a\n" +
 	"\x0eSearchSettings\x12:\n" +
 	"\rcodec_filters\x18\x01 \x03(\x0e2\x15.chill.v4.CodecFilterR\fcodecFilters\x120\n" +
 	"\x14disabled_indexer_ids\x18\x02 \x03(\tR\x12disabledIndexerIds\x120\n" +
@@ -7360,11 +7360,11 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	" \x01(\x0e2\x10.chill.v4.SortByR\x06sortBy\x12>\n" +
 	"\x0esort_direction\x18\v \x01(\x0e2\x17.chill.v4.SortDirectionR\rsortDirection\x12&\n" +
 	"\fexact_search\x18\f \x01(\bH\x00R\vexactSearch\x88\x01\x01\x12&\n" +
-	"\fsmart_search\x18\r \x01(\bH\x01R\vsmartSearch\x88\x01\x01\x125\n" +
-	"\x14search_redesign_beta\x18\x0e \x01(\bH\x02R\x12searchRedesignBeta\x88\x01\x01B\x0f\n" +
+	"\fsmart_search\x18\r \x01(\bH\x01R\vsmartSearch\x88\x01\x01\x12,\n" +
+	"\x0fsearch_redesign\x18\x0e \x01(\bH\x02R\x0esearchRedesign\x88\x01\x01B\x0f\n" +
 	"\r_exact_searchB\x0f\n" +
-	"\r_smart_searchB\x17\n" +
-	"\x15_search_redesign_beta\"\xef\x02\n" +
+	"\r_smart_searchB\x12\n" +
+	"\x10_search_redesign\"\xef\x02\n" +
 	"\x0fCatalogSettings\x12;\n" +
 	"\rmovies_source\x18\x01 \x01(\x0e2\x16.chill.v4.MoviesSourceR\fmoviesSource\x12?\n" +
 	"\x0ftv_shows_source\x18\x02 \x01(\x0e2\x17.chill.v4.TVShowsSourceR\rtvShowsSource\x12?\n" +

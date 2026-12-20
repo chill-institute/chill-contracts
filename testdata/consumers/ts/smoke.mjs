@@ -48,14 +48,14 @@ for (const sort of [
 
 for (const beta of [undefined, true, false]) {
   const settings = create(SearchSettingsSchema, {
-    ...(beta === undefined ? {} : { searchRedesignBeta: beta }),
+    ...(beta === undefined ? {} : { searchRedesign: beta }),
   });
-  assert.equal(settings.searchRedesignBeta, beta);
+  assert.equal(settings.searchRedesign, beta);
   const binaryRoundTrip = fromBinary(SearchSettingsSchema, toBinary(SearchSettingsSchema, settings));
-  assert.equal(binaryRoundTrip.searchRedesignBeta, beta);
+  assert.equal(binaryRoundTrip.searchRedesign, beta);
   const jsonRoundTrip = fromJson(SearchSettingsSchema, toJson(SearchSettingsSchema, settings));
-  assert.equal(jsonRoundTrip.searchRedesignBeta, beta);
-  assert.equal(Object.hasOwn(toJson(SearchSettingsSchema, settings), "searchRedesignBeta"), beta !== undefined);
+  assert.equal(jsonRoundTrip.searchRedesign, beta);
+  assert.equal(Object.hasOwn(toJson(SearchSettingsSchema, settings), "searchRedesign"), beta !== undefined);
 }
 
 const largeId = "9223372036854775807";
