@@ -1688,6 +1688,15 @@ export declare type SearchSettings = Message<"chill.v4.SearchSettings"> & {
    * @generated from field: optional bool smart_search = 13;
    */
   smartSearch?: boolean | undefined;
+
+  /**
+   * Beta. When true, the client offers the redesigned search experience.
+   * Omission on save preserves the stored preference; missing stored values
+   * default to false (disabled).
+   *
+   * @generated from field: optional bool search_redesign = 14;
+   */
+  searchRedesign?: boolean | undefined;
 };
 
 /**
