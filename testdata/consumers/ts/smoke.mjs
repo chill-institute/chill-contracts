@@ -46,6 +46,18 @@ for (const sort of [
   }
 }
 
+for (const beta of [undefined, true, false]) {
+  const settings = create(SearchSettingsSchema, {
+    ...(beta === undefined ? {} : { searchRedesignBeta: beta }),
+  });
+  assert.equal(settings.searchRedesignBeta, beta);
+  const binaryRoundTrip = fromBinary(SearchSettingsSchema, toBinary(SearchSettingsSchema, settings));
+  assert.equal(binaryRoundTrip.searchRedesignBeta, beta);
+  const jsonRoundTrip = fromJson(SearchSettingsSchema, toJson(SearchSettingsSchema, settings));
+  assert.equal(jsonRoundTrip.searchRedesignBeta, beta);
+  assert.equal(Object.hasOwn(toJson(SearchSettingsSchema, settings), "searchRedesignBeta"), beta !== undefined);
+}
+
 const largeId = "9223372036854775807";
 const request = fromJson(ResolvePlaybackRequestSchema, { fileId: largeId });
 assert.equal(toJson(ResolvePlaybackRequestSchema, request).fileId, largeId);
