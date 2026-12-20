@@ -1188,6 +1188,10 @@ message SearchSettings {
   // "season 5 episode 14" become "title S05E14". Omission on save preserves
   // the stored preference; missing stored values default to false.
   optional bool smart_search = 13;
+  // Beta. When true, the client offers the redesigned search experience.
+  // Omission on save preserves the stored preference; missing stored values
+  // default to false (disabled).
+  optional bool search_redesign = 14;
 }
 
 enum CatalogSort {

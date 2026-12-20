@@ -75,6 +75,55 @@ func TestCatalogSortPresenceSurvivesWireRoundTrip(t *testing.T) {
 	}
 }
 
+func TestSearchRedesignPresenceSurvivesWireAndJSONRoundTrip(t *testing.T) {
+	enabled := true
+	disabled := false
+	for _, test := range []struct {
+		name    string
+		value   *bool
+		present bool
+	}{
+		{name: "omitted", value: nil, present: false},
+		{name: "explicit true", value: &enabled, present: true},
+		{name: "explicit false", value: &disabled, present: true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			original := &chillv4.SearchSettings{SearchRedesign: test.value}
+			if (original.SearchRedesign != nil) != test.present {
+				t.Fatalf("presence before encoding = %v, want %v", original.SearchRedesign != nil, test.present)
+			}
+			encoded, err := proto.Marshal(original)
+			if err != nil {
+				t.Fatal(err)
+			}
+			decoded := &chillv4.SearchSettings{}
+			if err := proto.Unmarshal(encoded, decoded); err != nil {
+				t.Fatal(err)
+			}
+			if !proto.Equal(original, decoded) || (decoded.SearchRedesign != nil) != test.present {
+				t.Fatalf("binary round trip changed presence: original=%v decoded=%v", original, decoded)
+			}
+			fromJSON := &chillv4.SearchSettings{}
+			jsonPayload, err := protojson.Marshal(original)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := protojson.Unmarshal(jsonPayload, fromJSON); err != nil {
+				t.Fatal(err)
+			}
+			if (fromJSON.SearchRedesign != nil) != test.present {
+				t.Fatalf("JSON round trip changed presence for %s: payload=%s value=%v", test.name, jsonPayload, fromJSON.SearchRedesign)
+			}
+			if test.present && fromJSON.GetSearchRedesign() != *test.value {
+				t.Fatalf("JSON round trip changed value: got %v want %v", fromJSON.GetSearchRedesign(), *test.value)
+			}
+			if !test.present && fromJSON.GetSearchRedesign() {
+				t.Fatal("missing value should read as disabled")
+			}
+		})
+	}
+}
+
 func TestBingeCatalogOriginKeepsMediaTypeOnTheWire(t *testing.T) {
 	for _, mediaType := range []chillv4.BingeMediaType{
 		chillv4.BingeMediaType_BINGE_MEDIA_TYPE_UNSPECIFIED,
