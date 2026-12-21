@@ -467,6 +467,13 @@ export declare type CoreSearchRequest = Message<"chill.v4.CoreSearchRequest"> & 
    * @generated from field: string query = 1;
    */
   query: string;
+
+  /**
+   * Defaults to SEARCH_WAIT_ALL.
+   *
+   * @generated from field: chill.v4.SearchWait wait = 2;
+   */
+  wait: SearchWait;
 };
 
 /**
@@ -737,6 +744,13 @@ export declare type SearchResponse = Message<"chill.v4.SearchResponse"> & {
    * @generated from field: repeated chill.v4.IndexerStat indexer_stats = 3;
    */
   indexerStats: IndexerStat[];
+
+  /**
+   * Only SEARCH_COMPLETION_PARTIAL indicates an early return.
+   *
+   * @generated from field: chill.v4.SearchCompletion completion = 4;
+   */
+  completion: SearchCompletion;
 };
 
 /**
@@ -794,6 +808,13 @@ export declare type UserSearchRequest = Message<"chill.v4.UserSearchRequest"> & 
    * @generated from field: optional string indexer_id = 2;
    */
   indexerId?: string | undefined;
+
+  /**
+   * Defaults to SEARCH_WAIT_ALL.
+   *
+   * @generated from field: chill.v4.SearchWait wait = 3;
+   */
+  wait: SearchWait;
 };
 
 /**
@@ -801,6 +822,362 @@ export declare type UserSearchRequest = Message<"chill.v4.UserSearchRequest"> & 
  * Use `create(UserSearchRequestSchema)` to create a new message.
  */
 export declare const UserSearchRequestSchema: GenMessage<UserSearchRequest>;
+
+/**
+ * Request for SearchStream. Mirrors UserSearchRequest without wait: the stream
+ * always runs to its terminal event and reports progress as events arrive.
+ *
+ * @generated from message chill.v4.UserSearchStreamRequest
+ */
+export declare type UserSearchStreamRequest = Message<"chill.v4.UserSearchStreamRequest"> & {
+  /**
+   * Free-text search query. Same validation as UserSearchRequest.query.
+   *
+   * @generated from field: string query = 1;
+   */
+  query: string;
+
+  /**
+   * Optional tracker ID filter. When set, only that tracker is selected, like
+   * UserSearchRequest.indexer_id. Absent selects every enabled tracker.
+   *
+   * @generated from field: optional string indexer_id = 2;
+   */
+  indexerId?: string | undefined;
+};
+
+/**
+ * Describes the message chill.v4.UserSearchStreamRequest.
+ * Use `create(UserSearchStreamRequestSchema)` to create a new message.
+ */
+export declare const UserSearchStreamRequestSchema: GenMessage<UserSearchStreamRequest>;
+
+/**
+ * One sequenced event on a SearchStream. sequence starts at 1 on started and
+ * increases by one for every event on the stream.
+ *
+ * @generated from message chill.v4.SearchStreamEvent
+ */
+export declare type SearchStreamEvent = Message<"chill.v4.SearchStreamEvent"> & {
+  /**
+   * Monotonically increasing per stream, starting at 1.
+   *
+   * @generated from field: uint64 sequence = 1;
+   */
+  sequence: bigint;
+
+  /**
+   * Exactly one event payload is set.
+   *
+   * @generated from oneof chill.v4.SearchStreamEvent.event
+   */
+  event: {
+    /**
+     * @generated from field: chill.v4.SearchStreamStarted started = 2;
+     */
+    value: SearchStreamStarted;
+    case: "started";
+  } | {
+    /**
+     * @generated from field: chill.v4.SearchStreamTracker tracker = 3;
+     */
+    value: SearchStreamTracker;
+    case: "tracker";
+  } | {
+    /**
+     * @generated from field: chill.v4.SearchStreamPreviewReady preview_ready = 4;
+     */
+    value: SearchStreamPreviewReady;
+    case: "previewReady";
+  } | {
+    /**
+     * @generated from field: chill.v4.SearchStreamDone done = 5;
+     */
+    value: SearchStreamDone;
+    case: "done";
+  } | {
+    /**
+     * @generated from field: chill.v4.SearchStreamError error = 6;
+     */
+    value: SearchStreamError;
+    case: "error";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message chill.v4.SearchStreamEvent.
+ * Use `create(SearchStreamEventSchema)` to create a new message.
+ */
+export declare const SearchStreamEventSchema: GenMessage<SearchStreamEvent>;
+
+/**
+ * Initial plan event, always sequence 1 on a stream.
+ *
+ * @generated from message chill.v4.SearchStreamStarted
+ */
+export declare type SearchStreamStarted = Message<"chill.v4.SearchStreamStarted"> & {
+  /**
+   * Query as submitted by the caller.
+   *
+   * @generated from field: string query = 1;
+   */
+  query: string;
+
+  /**
+   * Selected tracker IDs in selection order. Same IDs as Indexer.id.
+   *
+   * @generated from field: repeated string tracker_ids = 2;
+   */
+  trackerIds: string[];
+
+  /**
+   * Query rewriting profile applied to provider queries. The rewritten
+   * provider queries themselves are never sent.
+   *
+   * @generated from field: chill.v4.SearchQueryProfile query_profile = 3;
+   */
+  queryProfile: SearchQueryProfile;
+};
+
+/**
+ * Describes the message chill.v4.SearchStreamStarted.
+ * Use `create(SearchStreamStartedSchema)` to create a new message.
+ */
+export declare const SearchStreamStartedSchema: GenMessage<SearchStreamStarted>;
+
+/**
+ * Tracker progress and result delta event. The server never sends rewritten
+ * provider query strings; provider_query_index identifies the provider query
+ * slot for diagnostics without exposing its text.
+ *
+ * @generated from message chill.v4.SearchStreamTracker
+ */
+export declare type SearchStreamTracker = Message<"chill.v4.SearchStreamTracker"> & {
+  /**
+   * Tracker request attempt. Initial requests use 0; typed retries use 1.
+   *
+   * @generated from field: uint32 attempt = 1;
+   */
+  attempt: number;
+
+  /**
+   * Zero-based index of the provider query sent to this tracker for this
+   * attempt. The provider query string is never exposed on the stream.
+   *
+   * @generated from field: uint32 provider_query_index = 2;
+   */
+  providerQueryIndex: number;
+
+  /**
+   * Selected tracker ID, matching SearchStreamStarted.tracker_ids.
+   *
+   * @generated from field: string tracker_id = 3;
+   */
+  trackerId: string;
+
+  /**
+   * @generated from field: chill.v4.SearchTrackerEventStatus status = 4;
+   */
+  status: SearchTrackerEventStatus;
+
+  /**
+   * Result deltas newly delivered by this event. Result identity is id + link:
+   * the same release served by different indexer links stays distinct, and
+   * clients merge rows on id plus link. Results delivered in earlier events
+   * are never repeated in later deltas.
+   *
+   * @generated from field: repeated chill.v4.SearchResult results = 5;
+   */
+  results: SearchResult[];
+
+  /**
+   * Aggregate tracker statistics for this attempt when the tracker reported
+   * them; absent for PENDING and STARTED events.
+   *
+   * @generated from field: optional chill.v4.IndexerStat stat = 6;
+   */
+  stat?: IndexerStat | undefined;
+
+  /**
+   * Failure reason when status is FAILED. Never contains the rewritten
+   * provider query or provider credentials.
+   *
+   * @generated from field: string error_message = 7;
+   */
+  errorMessage: string;
+
+  /**
+   * Elapsed time for this tracker attempt in milliseconds; absent when not
+   * yet measured. 0 is not used to mean unknown.
+   *
+   * @generated from field: optional int32 elapsed_ms = 8;
+   */
+  elapsedMs?: number | undefined;
+};
+
+/**
+ * Describes the message chill.v4.SearchStreamTracker.
+ * Use `create(SearchStreamTrackerSchema)` to create a new message.
+ */
+export declare const SearchStreamTrackerSchema: GenMessage<SearchStreamTracker>;
+
+/**
+ * Sent at most once, when the SEARCH_WAIT_FASTEST quorum is met.
+ * The stream continues to deliver results until its terminal event.
+ *
+ * @generated from message chill.v4.SearchStreamPreviewReady
+ */
+export declare type SearchStreamPreviewReady = Message<"chill.v4.SearchStreamPreviewReady"> & {
+  /**
+   * Selected tracker count for this stream.
+   *
+   * @generated from field: uint32 selected_trackers = 1;
+   */
+  selectedTrackers: number;
+
+  /**
+   * Nonempty trackers completed when the quorum was reached.
+   *
+   * @generated from field: uint32 nonempty_trackers = 2;
+   */
+  nonemptyTrackers: number;
+
+  /**
+   * Quorum required for preview_ready: min(ceil(selected_trackers / 2), 3),
+   * at least 1.
+   *
+   * @generated from field: uint32 quorum = 3;
+   */
+  quorum: number;
+};
+
+/**
+ * Describes the message chill.v4.SearchStreamPreviewReady.
+ * Use `create(SearchStreamPreviewReadySchema)` to create a new message.
+ */
+export declare const SearchStreamPreviewReadySchema: GenMessage<SearchStreamPreviewReady>;
+
+/**
+ * Stream-level failure detail. Never contains rewritten provider queries or
+ * provider credentials.
+ *
+ * @generated from message chill.v4.SearchStreamFailure
+ */
+export declare type SearchStreamFailure = Message<"chill.v4.SearchStreamFailure"> & {
+  /**
+   * Stable machine-readable reason code such as "unavailable" or
+   * "internal". Non-empty.
+   *
+   * @generated from field: string code = 1;
+   */
+  code: string;
+
+  /**
+   * Human-readable message safe to show or log.
+   *
+   * @generated from field: string message = 2;
+   */
+  message: string;
+
+  /**
+   * True when the caller may start a new stream to retry. The current stream
+   * is never retried or restarted by the server.
+   *
+   * @generated from field: bool retryable = 3;
+   */
+  retryable: boolean;
+};
+
+/**
+ * Describes the message chill.v4.SearchStreamFailure.
+ * Use `create(SearchStreamFailureSchema)` to create a new message.
+ */
+export declare const SearchStreamFailureSchema: GenMessage<SearchStreamFailure>;
+
+/**
+ * Terminal event for a clean finish after the last producer event. Every
+ * selected tracker finished, timed out, or was canceled cleanly. Stream-level
+ * failures use SearchStreamError instead.
+ *
+ * @generated from message chill.v4.SearchStreamDone
+ */
+export declare type SearchStreamDone = Message<"chill.v4.SearchStreamDone"> & {
+  /**
+   * Completion state of the search on a clean finish.
+   * SEARCH_COMPLETION_FINAL means every selected tracker finished, timed out,
+   * or was canceled cleanly.
+   *
+   * @generated from field: chill.v4.SearchCompletion completion = 1;
+   */
+  completion: SearchCompletion;
+
+  /**
+   * Count of results delivered on this stream, with each id + link identity
+   * counted once.
+   *
+   * @generated from field: uint64 total_results = 2;
+   */
+  totalResults: bigint;
+
+  /**
+   * Per-tracker aggregate statistics for every selected tracker that ran, in
+   * tracker_ids order.
+   *
+   * @generated from field: repeated chill.v4.IndexerStat indexer_stats = 3;
+   */
+  indexerStats: IndexerStat[];
+};
+
+/**
+ * Describes the message chill.v4.SearchStreamDone.
+ * Use `create(SearchStreamDoneSchema)` to create a new message.
+ */
+export declare const SearchStreamDoneSchema: GenMessage<SearchStreamDone>;
+
+/**
+ * Terminal stream failure. The stream ends immediately after this event;
+ * results and indexer_stats delivered by earlier events remain valid. The
+ * server does not silently restart the search or reset sequence. Clients show
+ * an error state; when failure.retryable is true they may start a new stream.
+ *
+ * @generated from message chill.v4.SearchStreamError
+ */
+export declare type SearchStreamError = Message<"chill.v4.SearchStreamError"> & {
+  /**
+   * @generated from field: chill.v4.SearchStreamFailure failure = 1;
+   */
+  failure?: SearchStreamFailure | undefined;
+
+  /**
+   * Completion state when the error occurred. PARTIAL means some results may
+   * have been delivered but the search did not finish.
+   *
+   * @generated from field: chill.v4.SearchCompletion completion = 2;
+   */
+  completion: SearchCompletion;
+
+  /**
+   * Count of results delivered before this error, with each id + link identity
+   * counted once.
+   *
+   * @generated from field: uint64 total_results = 3;
+   */
+  totalResults: bigint;
+
+  /**
+   * Per-tracker aggregate statistics emitted before this error, in
+   * tracker_ids order. Partial stats remain valid alongside partial results.
+   *
+   * @generated from field: repeated chill.v4.IndexerStat indexer_stats = 4;
+   */
+  indexerStats: IndexerStat[];
+};
+
+/**
+ * Describes the message chill.v4.SearchStreamError.
+ * Use `create(SearchStreamErrorSchema)` to create a new message.
+ */
+export declare const SearchStreamErrorSchema: GenMessage<SearchStreamError>;
 
 /**
  * @generated from message chill.v4.GetMoviesBySourceRequest
@@ -1688,6 +2065,15 @@ export declare type SearchSettings = Message<"chill.v4.SearchSettings"> & {
    * @generated from field: optional bool smart_search = 13;
    */
   smartSearch?: boolean | undefined;
+
+  /**
+   * Beta. When true, the client offers the redesigned search experience.
+   * Omission on save preserves the stored preference; missing stored values
+   * default to false (disabled).
+   *
+   * @generated from field: optional bool search_redesign = 14;
+   */
+  searchRedesign?: boolean | undefined;
 };
 
 /**
@@ -2997,6 +3383,182 @@ export enum IndexerStatus {
 export declare const IndexerStatusSchema: GenEnum<IndexerStatus>;
 
 /**
+ * @generated from enum chill.v4.SearchWait
+ */
+export enum SearchWait {
+  /**
+   * Treated as SEARCH_WAIT_ALL. Clients that omit wait send this value.
+   *
+   * @generated from enum value: SEARCH_WAIT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Return after all selected trackers finish or time out.
+   *
+   * @generated from enum value: SEARCH_WAIT_ALL = 1;
+   */
+  ALL = 1,
+
+  /**
+   * Return when min(ceil(selected / 2), 3) trackers have results or all
+   * trackers finish. Check completion: even FASTEST can return FINAL.
+   *
+   * @generated from enum value: SEARCH_WAIT_FASTEST = 2;
+   */
+  FASTEST = 2,
+}
+
+/**
+ * Describes the enum chill.v4.SearchWait.
+ */
+export declare const SearchWaitSchema: GenEnum<SearchWait>;
+
+/**
+ * @generated from enum chill.v4.SearchCompletion
+ */
+export enum SearchCompletion {
+  /**
+   * The server did not report completion.
+   *
+   * @generated from enum value: SEARCH_COMPLETION_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Every selected tracker finished or timed out.
+   *
+   * @generated from enum value: SEARCH_COMPLETION_FINAL = 1;
+   */
+  FINAL = 1,
+
+  /**
+   * The search ended before all selected trackers finished.
+   *
+   * @generated from enum value: SEARCH_COMPLETION_PARTIAL = 2;
+   */
+  PARTIAL = 2,
+}
+
+/**
+ * Describes the enum chill.v4.SearchCompletion.
+ */
+export declare const SearchCompletionSchema: GenEnum<SearchCompletion>;
+
+/**
+ * How the server builds provider queries for a stream. The rewritten query
+ * strings are never sent; only the profile is reported.
+ *
+ * @generated from enum chill.v4.SearchQueryProfile
+ */
+export enum SearchQueryProfile {
+  /**
+   * @generated from enum value: SEARCH_QUERY_PROFILE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Provider queries use the caller's query without rewriting.
+   *
+   * @generated from enum value: SEARCH_QUERY_PROFILE_RAW = 1;
+   */
+  RAW = 1,
+
+  /**
+   * Free-text queries are rewritten into release-name forms before reaching
+   * trackers, as with the smart_search user setting.
+   *
+   * @generated from enum value: SEARCH_QUERY_PROFILE_SMART = 2;
+   */
+  SMART = 2,
+}
+
+/**
+ * Describes the enum chill.v4.SearchQueryProfile.
+ */
+export declare const SearchQueryProfileSchema: GenEnum<SearchQueryProfile>;
+
+/**
+ * Lifecycle state reported by a tracker event for one tracker attempt.
+ *
+ * @generated from enum chill.v4.SearchTrackerEventStatus
+ */
+export enum SearchTrackerEventStatus {
+  /**
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * The tracker is selected and queued, not yet started.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_PENDING = 1;
+   */
+  PENDING = 1,
+
+  /**
+   * The tracker request started.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_STARTED = 2;
+   */
+  STARTED = 2,
+
+  /**
+   * The tracker returned at least one result for this attempt.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED = 3;
+   */
+  SUCCEEDED = 3,
+
+  /**
+   * The tracker completed without error and returned no results.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_EMPTY = 4;
+   */
+  EMPTY = 4,
+
+  /**
+   * The tracker attempt exhausted its per-attempt budget (for example 5 s),
+   * without recording a health failure or cooldown. Carries empty results and
+   * never counts toward total_results or the preview_ready quorum. Trackers
+   * that finish normally after preview_ready within their attempt budget emit
+   * SUCCEEDED, not LATE.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_LATE = 5;
+   */
+  LATE = 5,
+
+  /**
+   * The tracker failed for this attempt. A later typed retry, when allowed,
+   * uses attempt 1.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_FAILED = 6;
+   */
+  FAILED = 6,
+
+  /**
+   * The server canceled this tracker before it finished, for example because
+   * the stream ended.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_CANCELED = 7;
+   */
+  CANCELED = 7,
+
+  /**
+   * The tracker was not attempted, for example because its selected provider
+   * query is empty or the search ended first.
+   *
+   * @generated from enum value: SEARCH_TRACKER_EVENT_STATUS_SKIPPED = 8;
+   */
+  SKIPPED = 8,
+}
+
+/**
+ * Describes the enum chill.v4.SearchTrackerEventStatus.
+ */
+export declare const SearchTrackerEventStatusSchema: GenEnum<SearchTrackerEventStatus>;
+
+/**
  * @generated from enum chill.v4.MoviesSource
  */
 export enum MoviesSource {
@@ -3463,6 +4025,23 @@ export declare const UserService: GenService<{
     methodKind: "unary";
     input: typeof UserSearchRequestSchema;
     output: typeof SearchResponseSchema;
+  },
+  /**
+   * Stream sequenced search events for one search. The first event is
+   * started with sequence 1; every later event increments sequence by one.
+   * Tracker events carry result deltas and retry attempts. preview_ready is
+   * sent at most once when min(ceil(selected / 2), 3) selected trackers return
+   * nonempty results. The stream ends with one terminal event: done on a clean
+   * finish, or error when the search fails. Results and tracker stats
+   * delivered before a terminal error stay valid; the server never restarts
+   * the search on the stream. Rewritten provider queries are never sent.
+   *
+   * @generated from rpc chill.v4.UserService.SearchStream
+   */
+  searchStream: {
+    methodKind: "server_streaming";
+    input: typeof UserSearchStreamRequestSchema;
+    output: typeof SearchStreamEventSchema;
   },
   /**
    * @generated from rpc chill.v4.UserService.GetMovies

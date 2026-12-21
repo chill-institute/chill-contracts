@@ -415,6 +415,248 @@ func (IndexerStatus) EnumDescriptor() ([]byte, []int) {
 	return file_chill_v4_api_proto_rawDescGZIP(), []int{7}
 }
 
+type SearchWait int32
+
+const (
+	// Treated as SEARCH_WAIT_ALL. Clients that omit wait send this value.
+	SearchWait_SEARCH_WAIT_UNSPECIFIED SearchWait = 0
+	// Return after all selected trackers finish or time out.
+	SearchWait_SEARCH_WAIT_ALL SearchWait = 1
+	// Return when min(ceil(selected / 2), 3) trackers have results or all
+	// trackers finish. Check completion: even FASTEST can return FINAL.
+	SearchWait_SEARCH_WAIT_FASTEST SearchWait = 2
+)
+
+// Enum value maps for SearchWait.
+var (
+	SearchWait_name = map[int32]string{
+		0: "SEARCH_WAIT_UNSPECIFIED",
+		1: "SEARCH_WAIT_ALL",
+		2: "SEARCH_WAIT_FASTEST",
+	}
+	SearchWait_value = map[string]int32{
+		"SEARCH_WAIT_UNSPECIFIED": 0,
+		"SEARCH_WAIT_ALL":         1,
+		"SEARCH_WAIT_FASTEST":     2,
+	}
+)
+
+func (x SearchWait) Enum() *SearchWait {
+	p := new(SearchWait)
+	*p = x
+	return p
+}
+
+func (x SearchWait) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SearchWait) Descriptor() protoreflect.EnumDescriptor {
+	return file_chill_v4_api_proto_enumTypes[8].Descriptor()
+}
+
+func (SearchWait) Type() protoreflect.EnumType {
+	return &file_chill_v4_api_proto_enumTypes[8]
+}
+
+func (x SearchWait) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SearchWait.Descriptor instead.
+func (SearchWait) EnumDescriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{8}
+}
+
+type SearchCompletion int32
+
+const (
+	// The server did not report completion.
+	SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED SearchCompletion = 0
+	// Every selected tracker finished or timed out.
+	SearchCompletion_SEARCH_COMPLETION_FINAL SearchCompletion = 1
+	// The search ended before all selected trackers finished.
+	SearchCompletion_SEARCH_COMPLETION_PARTIAL SearchCompletion = 2
+)
+
+// Enum value maps for SearchCompletion.
+var (
+	SearchCompletion_name = map[int32]string{
+		0: "SEARCH_COMPLETION_UNSPECIFIED",
+		1: "SEARCH_COMPLETION_FINAL",
+		2: "SEARCH_COMPLETION_PARTIAL",
+	}
+	SearchCompletion_value = map[string]int32{
+		"SEARCH_COMPLETION_UNSPECIFIED": 0,
+		"SEARCH_COMPLETION_FINAL":       1,
+		"SEARCH_COMPLETION_PARTIAL":     2,
+	}
+)
+
+func (x SearchCompletion) Enum() *SearchCompletion {
+	p := new(SearchCompletion)
+	*p = x
+	return p
+}
+
+func (x SearchCompletion) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SearchCompletion) Descriptor() protoreflect.EnumDescriptor {
+	return file_chill_v4_api_proto_enumTypes[9].Descriptor()
+}
+
+func (SearchCompletion) Type() protoreflect.EnumType {
+	return &file_chill_v4_api_proto_enumTypes[9]
+}
+
+func (x SearchCompletion) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SearchCompletion.Descriptor instead.
+func (SearchCompletion) EnumDescriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{9}
+}
+
+// How the server builds provider queries for a stream. The rewritten query
+// strings are never sent; only the profile is reported.
+type SearchQueryProfile int32
+
+const (
+	SearchQueryProfile_SEARCH_QUERY_PROFILE_UNSPECIFIED SearchQueryProfile = 0
+	// Provider queries use the caller's query without rewriting.
+	SearchQueryProfile_SEARCH_QUERY_PROFILE_RAW SearchQueryProfile = 1
+	// Free-text queries are rewritten into release-name forms before reaching
+	// trackers, as with the smart_search user setting.
+	SearchQueryProfile_SEARCH_QUERY_PROFILE_SMART SearchQueryProfile = 2
+)
+
+// Enum value maps for SearchQueryProfile.
+var (
+	SearchQueryProfile_name = map[int32]string{
+		0: "SEARCH_QUERY_PROFILE_UNSPECIFIED",
+		1: "SEARCH_QUERY_PROFILE_RAW",
+		2: "SEARCH_QUERY_PROFILE_SMART",
+	}
+	SearchQueryProfile_value = map[string]int32{
+		"SEARCH_QUERY_PROFILE_UNSPECIFIED": 0,
+		"SEARCH_QUERY_PROFILE_RAW":         1,
+		"SEARCH_QUERY_PROFILE_SMART":       2,
+	}
+)
+
+func (x SearchQueryProfile) Enum() *SearchQueryProfile {
+	p := new(SearchQueryProfile)
+	*p = x
+	return p
+}
+
+func (x SearchQueryProfile) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SearchQueryProfile) Descriptor() protoreflect.EnumDescriptor {
+	return file_chill_v4_api_proto_enumTypes[10].Descriptor()
+}
+
+func (SearchQueryProfile) Type() protoreflect.EnumType {
+	return &file_chill_v4_api_proto_enumTypes[10]
+}
+
+func (x SearchQueryProfile) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SearchQueryProfile.Descriptor instead.
+func (SearchQueryProfile) EnumDescriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{10}
+}
+
+// Lifecycle state reported by a tracker event for one tracker attempt.
+type SearchTrackerEventStatus int32
+
+const (
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_UNSPECIFIED SearchTrackerEventStatus = 0
+	// The tracker is selected and queued, not yet started.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_PENDING SearchTrackerEventStatus = 1
+	// The tracker request started.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_STARTED SearchTrackerEventStatus = 2
+	// The tracker returned at least one result for this attempt.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED SearchTrackerEventStatus = 3
+	// The tracker completed without error and returned no results.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_EMPTY SearchTrackerEventStatus = 4
+	// The tracker attempt exhausted its per-attempt budget (for example 5 s),
+	// without recording a health failure or cooldown. Carries empty results and
+	// never counts toward total_results or the preview_ready quorum. Trackers
+	// that finish normally after preview_ready within their attempt budget emit
+	// SUCCEEDED, not LATE.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_LATE SearchTrackerEventStatus = 5
+	// The tracker failed for this attempt. A later typed retry, when allowed,
+	// uses attempt 1.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_FAILED SearchTrackerEventStatus = 6
+	// The server canceled this tracker before it finished, for example because
+	// the stream ended.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_CANCELED SearchTrackerEventStatus = 7
+	// The tracker was not attempted, for example because its selected provider
+	// query is empty or the search ended first.
+	SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_SKIPPED SearchTrackerEventStatus = 8
+)
+
+// Enum value maps for SearchTrackerEventStatus.
+var (
+	SearchTrackerEventStatus_name = map[int32]string{
+		0: "SEARCH_TRACKER_EVENT_STATUS_UNSPECIFIED",
+		1: "SEARCH_TRACKER_EVENT_STATUS_PENDING",
+		2: "SEARCH_TRACKER_EVENT_STATUS_STARTED",
+		3: "SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED",
+		4: "SEARCH_TRACKER_EVENT_STATUS_EMPTY",
+		5: "SEARCH_TRACKER_EVENT_STATUS_LATE",
+		6: "SEARCH_TRACKER_EVENT_STATUS_FAILED",
+		7: "SEARCH_TRACKER_EVENT_STATUS_CANCELED",
+		8: "SEARCH_TRACKER_EVENT_STATUS_SKIPPED",
+	}
+	SearchTrackerEventStatus_value = map[string]int32{
+		"SEARCH_TRACKER_EVENT_STATUS_UNSPECIFIED": 0,
+		"SEARCH_TRACKER_EVENT_STATUS_PENDING":     1,
+		"SEARCH_TRACKER_EVENT_STATUS_STARTED":     2,
+		"SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED":   3,
+		"SEARCH_TRACKER_EVENT_STATUS_EMPTY":       4,
+		"SEARCH_TRACKER_EVENT_STATUS_LATE":        5,
+		"SEARCH_TRACKER_EVENT_STATUS_FAILED":      6,
+		"SEARCH_TRACKER_EVENT_STATUS_CANCELED":    7,
+		"SEARCH_TRACKER_EVENT_STATUS_SKIPPED":     8,
+	}
+)
+
+func (x SearchTrackerEventStatus) Enum() *SearchTrackerEventStatus {
+	p := new(SearchTrackerEventStatus)
+	*p = x
+	return p
+}
+
+func (x SearchTrackerEventStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SearchTrackerEventStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_chill_v4_api_proto_enumTypes[11].Descriptor()
+}
+
+func (SearchTrackerEventStatus) Type() protoreflect.EnumType {
+	return &file_chill_v4_api_proto_enumTypes[11]
+}
+
+func (x SearchTrackerEventStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SearchTrackerEventStatus.Descriptor instead.
+func (SearchTrackerEventStatus) EnumDescriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{11}
+}
+
 type MoviesSource int32
 
 const (
@@ -457,11 +699,11 @@ func (x MoviesSource) String() string {
 }
 
 func (MoviesSource) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[8].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[12].Descriptor()
 }
 
 func (MoviesSource) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[8]
+	return &file_chill_v4_api_proto_enumTypes[12]
 }
 
 func (x MoviesSource) Number() protoreflect.EnumNumber {
@@ -470,7 +712,7 @@ func (x MoviesSource) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use MoviesSource.Descriptor instead.
 func (MoviesSource) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{8}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{12}
 }
 
 type TVShowsSource int32
@@ -530,11 +772,11 @@ func (x TVShowsSource) String() string {
 }
 
 func (TVShowsSource) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[9].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[13].Descriptor()
 }
 
 func (TVShowsSource) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[9]
+	return &file_chill_v4_api_proto_enumTypes[13]
 }
 
 func (x TVShowsSource) Number() protoreflect.EnumNumber {
@@ -543,7 +785,7 @@ func (x TVShowsSource) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TVShowsSource.Descriptor instead.
 func (TVShowsSource) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{9}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{13}
 }
 
 type TVShowStatus int32
@@ -588,11 +830,11 @@ func (x TVShowStatus) String() string {
 }
 
 func (TVShowStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[10].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[14].Descriptor()
 }
 
 func (TVShowStatus) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[10]
+	return &file_chill_v4_api_proto_enumTypes[14]
 }
 
 func (x TVShowStatus) Number() protoreflect.EnumNumber {
@@ -601,7 +843,7 @@ func (x TVShowStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TVShowStatus.Descriptor instead.
 func (TVShowStatus) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{10}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{14}
 }
 
 type ResolutionFilter int32
@@ -640,11 +882,11 @@ func (x ResolutionFilter) String() string {
 }
 
 func (ResolutionFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[11].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[15].Descriptor()
 }
 
 func (ResolutionFilter) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[11]
+	return &file_chill_v4_api_proto_enumTypes[15]
 }
 
 func (x ResolutionFilter) Number() protoreflect.EnumNumber {
@@ -653,7 +895,7 @@ func (x ResolutionFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ResolutionFilter.Descriptor instead.
 func (ResolutionFilter) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{11}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{15}
 }
 
 type CodecFilter int32
@@ -689,11 +931,11 @@ func (x CodecFilter) String() string {
 }
 
 func (CodecFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[12].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[16].Descriptor()
 }
 
 func (CodecFilter) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[12]
+	return &file_chill_v4_api_proto_enumTypes[16]
 }
 
 func (x CodecFilter) Number() protoreflect.EnumNumber {
@@ -702,7 +944,7 @@ func (x CodecFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CodecFilter.Descriptor instead.
 func (CodecFilter) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{12}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{16}
 }
 
 type OtherFilter int32
@@ -735,11 +977,11 @@ func (x OtherFilter) String() string {
 }
 
 func (OtherFilter) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[13].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[17].Descriptor()
 }
 
 func (OtherFilter) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[13]
+	return &file_chill_v4_api_proto_enumTypes[17]
 }
 
 func (x OtherFilter) Number() protoreflect.EnumNumber {
@@ -748,7 +990,7 @@ func (x OtherFilter) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OtherFilter.Descriptor instead.
 func (OtherFilter) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{13}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{17}
 }
 
 type SearchResultDisplayBehavior int32
@@ -784,11 +1026,11 @@ func (x SearchResultDisplayBehavior) String() string {
 }
 
 func (SearchResultDisplayBehavior) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[14].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[18].Descriptor()
 }
 
 func (SearchResultDisplayBehavior) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[14]
+	return &file_chill_v4_api_proto_enumTypes[18]
 }
 
 func (x SearchResultDisplayBehavior) Number() protoreflect.EnumNumber {
@@ -797,7 +1039,7 @@ func (x SearchResultDisplayBehavior) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SearchResultDisplayBehavior.Descriptor instead.
 func (SearchResultDisplayBehavior) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{14}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{18}
 }
 
 type SearchResultTitleBehavior int32
@@ -833,11 +1075,11 @@ func (x SearchResultTitleBehavior) String() string {
 }
 
 func (SearchResultTitleBehavior) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[15].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[19].Descriptor()
 }
 
 func (SearchResultTitleBehavior) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[15]
+	return &file_chill_v4_api_proto_enumTypes[19]
 }
 
 func (x SearchResultTitleBehavior) Number() protoreflect.EnumNumber {
@@ -846,7 +1088,7 @@ func (x SearchResultTitleBehavior) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SearchResultTitleBehavior.Descriptor instead.
 func (SearchResultTitleBehavior) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{15}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{19}
 }
 
 type SortBy int32
@@ -891,11 +1133,11 @@ func (x SortBy) String() string {
 }
 
 func (SortBy) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[16].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[20].Descriptor()
 }
 
 func (SortBy) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[16]
+	return &file_chill_v4_api_proto_enumTypes[20]
 }
 
 func (x SortBy) Number() protoreflect.EnumNumber {
@@ -904,7 +1146,7 @@ func (x SortBy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SortBy.Descriptor instead.
 func (SortBy) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{16}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{20}
 }
 
 type SortDirection int32
@@ -940,11 +1182,11 @@ func (x SortDirection) String() string {
 }
 
 func (SortDirection) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[17].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[21].Descriptor()
 }
 
 func (SortDirection) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[17]
+	return &file_chill_v4_api_proto_enumTypes[21]
 }
 
 func (x SortDirection) Number() protoreflect.EnumNumber {
@@ -953,7 +1195,7 @@ func (x SortDirection) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SortDirection.Descriptor instead.
 func (SortDirection) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{17}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{21}
 }
 
 type CatalogSort int32
@@ -999,11 +1241,11 @@ func (x CatalogSort) String() string {
 }
 
 func (CatalogSort) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[18].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[22].Descriptor()
 }
 
 func (CatalogSort) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[18]
+	return &file_chill_v4_api_proto_enumTypes[22]
 }
 
 func (x CatalogSort) Number() protoreflect.EnumNumber {
@@ -1012,7 +1254,7 @@ func (x CatalogSort) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CatalogSort.Descriptor instead.
 func (CatalogSort) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{18}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{22}
 }
 
 type BingeMediaType int32
@@ -1048,11 +1290,11 @@ func (x BingeMediaType) String() string {
 }
 
 func (BingeMediaType) Descriptor() protoreflect.EnumDescriptor {
-	return file_chill_v4_api_proto_enumTypes[19].Descriptor()
+	return file_chill_v4_api_proto_enumTypes[23].Descriptor()
 }
 
 func (BingeMediaType) Type() protoreflect.EnumType {
-	return &file_chill_v4_api_proto_enumTypes[19]
+	return &file_chill_v4_api_proto_enumTypes[23]
 }
 
 func (x BingeMediaType) Number() protoreflect.EnumNumber {
@@ -1061,7 +1303,7 @@ func (x BingeMediaType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BingeMediaType.Descriptor instead.
 func (BingeMediaType) EnumDescriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{19}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{23}
 }
 
 type ResolvePlaybackRequest struct {
@@ -2136,8 +2378,10 @@ func (x *UserIndexer) GetLogoUrl() string {
 }
 
 type CoreSearchRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Query string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	// Defaults to SEARCH_WAIT_ALL.
+	Wait          SearchWait `protobuf:"varint,2,opt,name=wait,proto3,enum=chill.v4.SearchWait" json:"wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2177,6 +2421,13 @@ func (x *CoreSearchRequest) GetQuery() string {
 		return x.Query
 	}
 	return ""
+}
+
+func (x *CoreSearchRequest) GetWait() SearchWait {
+	if x != nil {
+		return x.Wait
+	}
+	return SearchWait_SEARCH_WAIT_UNSPECIFIED
 }
 
 // Facts parsed once from a release name with chill-institute/torrentname.
@@ -2592,10 +2843,12 @@ func (x *SearchResult) GetReleaseInfo() *ReleaseInfo {
 }
 
 type SearchResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
-	Results       []*SearchResult        `protobuf:"bytes,2,rep,name=results,proto3" json:"results,omitempty"`
-	IndexerStats  []*IndexerStat         `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Query        string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	Results      []*SearchResult        `protobuf:"bytes,2,rep,name=results,proto3" json:"results,omitempty"`
+	IndexerStats []*IndexerStat         `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
+	// Only SEARCH_COMPLETION_PARTIAL indicates an early return.
+	Completion    SearchCompletion `protobuf:"varint,4,opt,name=completion,proto3,enum=chill.v4.SearchCompletion" json:"completion,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2649,6 +2902,13 @@ func (x *SearchResponse) GetIndexerStats() []*IndexerStat {
 		return x.IndexerStats
 	}
 	return nil
+}
+
+func (x *SearchResponse) GetCompletion() SearchCompletion {
+	if x != nil {
+		return x.Completion
+	}
+	return SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED
 }
 
 type IndexerStat struct {
@@ -2728,9 +2988,11 @@ func (x *IndexerStat) GetError() string {
 }
 
 type UserSearchRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
-	IndexerId     *string                `protobuf:"bytes,2,opt,name=indexer_id,json=indexerId,proto3,oneof" json:"indexer_id,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Query     string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	IndexerId *string                `protobuf:"bytes,2,opt,name=indexer_id,json=indexerId,proto3,oneof" json:"indexer_id,omitempty"`
+	// Defaults to SEARCH_WAIT_ALL.
+	Wait          SearchWait `protobuf:"varint,3,opt,name=wait,proto3,enum=chill.v4.SearchWait" json:"wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2779,6 +3041,676 @@ func (x *UserSearchRequest) GetIndexerId() string {
 	return ""
 }
 
+func (x *UserSearchRequest) GetWait() SearchWait {
+	if x != nil {
+		return x.Wait
+	}
+	return SearchWait_SEARCH_WAIT_UNSPECIFIED
+}
+
+// Request for SearchStream. Mirrors UserSearchRequest without wait: the stream
+// always runs to its terminal event and reports progress as events arrive.
+type UserSearchStreamRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Free-text search query. Same validation as UserSearchRequest.query.
+	Query string `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	// Optional tracker ID filter. When set, only that tracker is selected, like
+	// UserSearchRequest.indexer_id. Absent selects every enabled tracker.
+	IndexerId     *string `protobuf:"bytes,2,opt,name=indexer_id,json=indexerId,proto3,oneof" json:"indexer_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserSearchStreamRequest) Reset() {
+	*x = UserSearchStreamRequest{}
+	mi := &file_chill_v4_api_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserSearchStreamRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserSearchStreamRequest) ProtoMessage() {}
+
+func (x *UserSearchStreamRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserSearchStreamRequest.ProtoReflect.Descriptor instead.
+func (*UserSearchStreamRequest) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *UserSearchStreamRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *UserSearchStreamRequest) GetIndexerId() string {
+	if x != nil && x.IndexerId != nil {
+		return *x.IndexerId
+	}
+	return ""
+}
+
+// One sequenced event on a SearchStream. sequence starts at 1 on started and
+// increases by one for every event on the stream.
+type SearchStreamEvent struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Monotonically increasing per stream, starting at 1.
+	Sequence uint64 `protobuf:"varint,1,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	// Exactly one event payload is set.
+	//
+	// Types that are valid to be assigned to Event:
+	//
+	//	*SearchStreamEvent_Started
+	//	*SearchStreamEvent_Tracker
+	//	*SearchStreamEvent_PreviewReady
+	//	*SearchStreamEvent_Done
+	//	*SearchStreamEvent_Error
+	Event         isSearchStreamEvent_Event `protobuf_oneof:"event"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStreamEvent) Reset() {
+	*x = SearchStreamEvent{}
+	mi := &file_chill_v4_api_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStreamEvent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStreamEvent) ProtoMessage() {}
+
+func (x *SearchStreamEvent) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStreamEvent.ProtoReflect.Descriptor instead.
+func (*SearchStreamEvent) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *SearchStreamEvent) GetSequence() uint64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
+func (x *SearchStreamEvent) GetEvent() isSearchStreamEvent_Event {
+	if x != nil {
+		return x.Event
+	}
+	return nil
+}
+
+func (x *SearchStreamEvent) GetStarted() *SearchStreamStarted {
+	if x != nil {
+		if x, ok := x.Event.(*SearchStreamEvent_Started); ok {
+			return x.Started
+		}
+	}
+	return nil
+}
+
+func (x *SearchStreamEvent) GetTracker() *SearchStreamTracker {
+	if x != nil {
+		if x, ok := x.Event.(*SearchStreamEvent_Tracker); ok {
+			return x.Tracker
+		}
+	}
+	return nil
+}
+
+func (x *SearchStreamEvent) GetPreviewReady() *SearchStreamPreviewReady {
+	if x != nil {
+		if x, ok := x.Event.(*SearchStreamEvent_PreviewReady); ok {
+			return x.PreviewReady
+		}
+	}
+	return nil
+}
+
+func (x *SearchStreamEvent) GetDone() *SearchStreamDone {
+	if x != nil {
+		if x, ok := x.Event.(*SearchStreamEvent_Done); ok {
+			return x.Done
+		}
+	}
+	return nil
+}
+
+func (x *SearchStreamEvent) GetError() *SearchStreamError {
+	if x != nil {
+		if x, ok := x.Event.(*SearchStreamEvent_Error); ok {
+			return x.Error
+		}
+	}
+	return nil
+}
+
+type isSearchStreamEvent_Event interface {
+	isSearchStreamEvent_Event()
+}
+
+type SearchStreamEvent_Started struct {
+	Started *SearchStreamStarted `protobuf:"bytes,2,opt,name=started,proto3,oneof"`
+}
+
+type SearchStreamEvent_Tracker struct {
+	Tracker *SearchStreamTracker `protobuf:"bytes,3,opt,name=tracker,proto3,oneof"`
+}
+
+type SearchStreamEvent_PreviewReady struct {
+	PreviewReady *SearchStreamPreviewReady `protobuf:"bytes,4,opt,name=preview_ready,json=previewReady,proto3,oneof"`
+}
+
+type SearchStreamEvent_Done struct {
+	Done *SearchStreamDone `protobuf:"bytes,5,opt,name=done,proto3,oneof"`
+}
+
+type SearchStreamEvent_Error struct {
+	Error *SearchStreamError `protobuf:"bytes,6,opt,name=error,proto3,oneof"`
+}
+
+func (*SearchStreamEvent_Started) isSearchStreamEvent_Event() {}
+
+func (*SearchStreamEvent_Tracker) isSearchStreamEvent_Event() {}
+
+func (*SearchStreamEvent_PreviewReady) isSearchStreamEvent_Event() {}
+
+func (*SearchStreamEvent_Done) isSearchStreamEvent_Event() {}
+
+func (*SearchStreamEvent_Error) isSearchStreamEvent_Event() {}
+
+// Initial plan event, always sequence 1 on a stream.
+type SearchStreamStarted struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Query as submitted by the caller.
+	Query string `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	// Selected tracker IDs in selection order. Same IDs as Indexer.id.
+	TrackerIds []string `protobuf:"bytes,2,rep,name=tracker_ids,json=trackerIds,proto3" json:"tracker_ids,omitempty"`
+	// Query rewriting profile applied to provider queries. The rewritten
+	// provider queries themselves are never sent.
+	QueryProfile  SearchQueryProfile `protobuf:"varint,3,opt,name=query_profile,json=queryProfile,proto3,enum=chill.v4.SearchQueryProfile" json:"query_profile,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStreamStarted) Reset() {
+	*x = SearchStreamStarted{}
+	mi := &file_chill_v4_api_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStreamStarted) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStreamStarted) ProtoMessage() {}
+
+func (x *SearchStreamStarted) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStreamStarted.ProtoReflect.Descriptor instead.
+func (*SearchStreamStarted) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *SearchStreamStarted) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *SearchStreamStarted) GetTrackerIds() []string {
+	if x != nil {
+		return x.TrackerIds
+	}
+	return nil
+}
+
+func (x *SearchStreamStarted) GetQueryProfile() SearchQueryProfile {
+	if x != nil {
+		return x.QueryProfile
+	}
+	return SearchQueryProfile_SEARCH_QUERY_PROFILE_UNSPECIFIED
+}
+
+// Tracker progress and result delta event. The server never sends rewritten
+// provider query strings; provider_query_index identifies the provider query
+// slot for diagnostics without exposing its text.
+type SearchStreamTracker struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Tracker request attempt. Initial requests use 0; typed retries use 1.
+	Attempt uint32 `protobuf:"varint,1,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	// Zero-based index of the provider query sent to this tracker for this
+	// attempt. The provider query string is never exposed on the stream.
+	ProviderQueryIndex uint32 `protobuf:"varint,2,opt,name=provider_query_index,json=providerQueryIndex,proto3" json:"provider_query_index,omitempty"`
+	// Selected tracker ID, matching SearchStreamStarted.tracker_ids.
+	TrackerId string                   `protobuf:"bytes,3,opt,name=tracker_id,json=trackerId,proto3" json:"tracker_id,omitempty"`
+	Status    SearchTrackerEventStatus `protobuf:"varint,4,opt,name=status,proto3,enum=chill.v4.SearchTrackerEventStatus" json:"status,omitempty"`
+	// Result deltas newly delivered by this event. Result identity is id + link:
+	// the same release served by different indexer links stays distinct, and
+	// clients merge rows on id plus link. Results delivered in earlier events
+	// are never repeated in later deltas.
+	Results []*SearchResult `protobuf:"bytes,5,rep,name=results,proto3" json:"results,omitempty"`
+	// Aggregate tracker statistics for this attempt when the tracker reported
+	// them; absent for PENDING and STARTED events.
+	Stat *IndexerStat `protobuf:"bytes,6,opt,name=stat,proto3,oneof" json:"stat,omitempty"`
+	// Failure reason when status is FAILED. Never contains the rewritten
+	// provider query or provider credentials.
+	ErrorMessage string `protobuf:"bytes,7,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	// Elapsed time for this tracker attempt in milliseconds; absent when not
+	// yet measured. 0 is not used to mean unknown.
+	ElapsedMs     *int32 `protobuf:"varint,8,opt,name=elapsed_ms,json=elapsedMs,proto3,oneof" json:"elapsed_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStreamTracker) Reset() {
+	*x = SearchStreamTracker{}
+	mi := &file_chill_v4_api_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStreamTracker) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStreamTracker) ProtoMessage() {}
+
+func (x *SearchStreamTracker) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStreamTracker.ProtoReflect.Descriptor instead.
+func (*SearchStreamTracker) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *SearchStreamTracker) GetAttempt() uint32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *SearchStreamTracker) GetProviderQueryIndex() uint32 {
+	if x != nil {
+		return x.ProviderQueryIndex
+	}
+	return 0
+}
+
+func (x *SearchStreamTracker) GetTrackerId() string {
+	if x != nil {
+		return x.TrackerId
+	}
+	return ""
+}
+
+func (x *SearchStreamTracker) GetStatus() SearchTrackerEventStatus {
+	if x != nil {
+		return x.Status
+	}
+	return SearchTrackerEventStatus_SEARCH_TRACKER_EVENT_STATUS_UNSPECIFIED
+}
+
+func (x *SearchStreamTracker) GetResults() []*SearchResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+func (x *SearchStreamTracker) GetStat() *IndexerStat {
+	if x != nil {
+		return x.Stat
+	}
+	return nil
+}
+
+func (x *SearchStreamTracker) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *SearchStreamTracker) GetElapsedMs() int32 {
+	if x != nil && x.ElapsedMs != nil {
+		return *x.ElapsedMs
+	}
+	return 0
+}
+
+// Sent at most once, when the SEARCH_WAIT_FASTEST quorum is met.
+// The stream continues to deliver results until its terminal event.
+type SearchStreamPreviewReady struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Selected tracker count for this stream.
+	SelectedTrackers uint32 `protobuf:"varint,1,opt,name=selected_trackers,json=selectedTrackers,proto3" json:"selected_trackers,omitempty"`
+	// Nonempty trackers completed when the quorum was reached.
+	NonemptyTrackers uint32 `protobuf:"varint,2,opt,name=nonempty_trackers,json=nonemptyTrackers,proto3" json:"nonempty_trackers,omitempty"`
+	// Quorum required for preview_ready: min(ceil(selected_trackers / 2), 3),
+	// at least 1.
+	Quorum        uint32 `protobuf:"varint,3,opt,name=quorum,proto3" json:"quorum,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStreamPreviewReady) Reset() {
+	*x = SearchStreamPreviewReady{}
+	mi := &file_chill_v4_api_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStreamPreviewReady) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStreamPreviewReady) ProtoMessage() {}
+
+func (x *SearchStreamPreviewReady) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStreamPreviewReady.ProtoReflect.Descriptor instead.
+func (*SearchStreamPreviewReady) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *SearchStreamPreviewReady) GetSelectedTrackers() uint32 {
+	if x != nil {
+		return x.SelectedTrackers
+	}
+	return 0
+}
+
+func (x *SearchStreamPreviewReady) GetNonemptyTrackers() uint32 {
+	if x != nil {
+		return x.NonemptyTrackers
+	}
+	return 0
+}
+
+func (x *SearchStreamPreviewReady) GetQuorum() uint32 {
+	if x != nil {
+		return x.Quorum
+	}
+	return 0
+}
+
+// Stream-level failure detail. Never contains rewritten provider queries or
+// provider credentials.
+type SearchStreamFailure struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Stable machine-readable reason code such as "unavailable" or
+	// "internal". Non-empty.
+	Code string `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	// Human-readable message safe to show or log.
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// True when the caller may start a new stream to retry. The current stream
+	// is never retried or restarted by the server.
+	Retryable     bool `protobuf:"varint,3,opt,name=retryable,proto3" json:"retryable,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStreamFailure) Reset() {
+	*x = SearchStreamFailure{}
+	mi := &file_chill_v4_api_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStreamFailure) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStreamFailure) ProtoMessage() {}
+
+func (x *SearchStreamFailure) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStreamFailure.ProtoReflect.Descriptor instead.
+func (*SearchStreamFailure) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *SearchStreamFailure) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *SearchStreamFailure) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *SearchStreamFailure) GetRetryable() bool {
+	if x != nil {
+		return x.Retryable
+	}
+	return false
+}
+
+// Terminal event for a clean finish after the last producer event. Every
+// selected tracker finished, timed out, or was canceled cleanly. Stream-level
+// failures use SearchStreamError instead.
+type SearchStreamDone struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Completion state of the search on a clean finish.
+	// SEARCH_COMPLETION_FINAL means every selected tracker finished, timed out,
+	// or was canceled cleanly.
+	Completion SearchCompletion `protobuf:"varint,1,opt,name=completion,proto3,enum=chill.v4.SearchCompletion" json:"completion,omitempty"`
+	// Count of results delivered on this stream, with each id + link identity
+	// counted once.
+	TotalResults uint64 `protobuf:"varint,2,opt,name=total_results,json=totalResults,proto3" json:"total_results,omitempty"`
+	// Per-tracker aggregate statistics for every selected tracker that ran, in
+	// tracker_ids order.
+	IndexerStats  []*IndexerStat `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStreamDone) Reset() {
+	*x = SearchStreamDone{}
+	mi := &file_chill_v4_api_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStreamDone) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStreamDone) ProtoMessage() {}
+
+func (x *SearchStreamDone) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStreamDone.ProtoReflect.Descriptor instead.
+func (*SearchStreamDone) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SearchStreamDone) GetCompletion() SearchCompletion {
+	if x != nil {
+		return x.Completion
+	}
+	return SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED
+}
+
+func (x *SearchStreamDone) GetTotalResults() uint64 {
+	if x != nil {
+		return x.TotalResults
+	}
+	return 0
+}
+
+func (x *SearchStreamDone) GetIndexerStats() []*IndexerStat {
+	if x != nil {
+		return x.IndexerStats
+	}
+	return nil
+}
+
+// Terminal stream failure. The stream ends immediately after this event;
+// results and indexer_stats delivered by earlier events remain valid. The
+// server does not silently restart the search or reset sequence. Clients show
+// an error state; when failure.retryable is true they may start a new stream.
+type SearchStreamError struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Failure *SearchStreamFailure   `protobuf:"bytes,1,opt,name=failure,proto3" json:"failure,omitempty"`
+	// Completion state when the error occurred. PARTIAL means some results may
+	// have been delivered but the search did not finish.
+	Completion SearchCompletion `protobuf:"varint,2,opt,name=completion,proto3,enum=chill.v4.SearchCompletion" json:"completion,omitempty"`
+	// Count of results delivered before this error, with each id + link identity
+	// counted once.
+	TotalResults uint64 `protobuf:"varint,3,opt,name=total_results,json=totalResults,proto3" json:"total_results,omitempty"`
+	// Per-tracker aggregate statistics emitted before this error, in
+	// tracker_ids order. Partial stats remain valid alongside partial results.
+	IndexerStats  []*IndexerStat `protobuf:"bytes,4,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchStreamError) Reset() {
+	*x = SearchStreamError{}
+	mi := &file_chill_v4_api_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchStreamError) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchStreamError) ProtoMessage() {}
+
+func (x *SearchStreamError) ProtoReflect() protoreflect.Message {
+	mi := &file_chill_v4_api_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchStreamError.ProtoReflect.Descriptor instead.
+func (*SearchStreamError) Descriptor() ([]byte, []int) {
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *SearchStreamError) GetFailure() *SearchStreamFailure {
+	if x != nil {
+		return x.Failure
+	}
+	return nil
+}
+
+func (x *SearchStreamError) GetCompletion() SearchCompletion {
+	if x != nil {
+		return x.Completion
+	}
+	return SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED
+}
+
+func (x *SearchStreamError) GetTotalResults() uint64 {
+	if x != nil {
+		return x.TotalResults
+	}
+	return 0
+}
+
+func (x *SearchStreamError) GetIndexerStats() []*IndexerStat {
+	if x != nil {
+		return x.IndexerStats
+	}
+	return nil
+}
+
 type GetMoviesBySourceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Source        MoviesSource           `protobuf:"varint,1,opt,name=source,proto3,enum=chill.v4.MoviesSource" json:"source,omitempty"`
@@ -2788,7 +3720,7 @@ type GetMoviesBySourceRequest struct {
 
 func (x *GetMoviesBySourceRequest) Reset() {
 	*x = GetMoviesBySourceRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[24]
+	mi := &file_chill_v4_api_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2800,7 +3732,7 @@ func (x *GetMoviesBySourceRequest) String() string {
 func (*GetMoviesBySourceRequest) ProtoMessage() {}
 
 func (x *GetMoviesBySourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[24]
+	mi := &file_chill_v4_api_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2813,7 +3745,7 @@ func (x *GetMoviesBySourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMoviesBySourceRequest.ProtoReflect.Descriptor instead.
 func (*GetMoviesBySourceRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{24}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *GetMoviesBySourceRequest) GetSource() MoviesSource {
@@ -2849,7 +3781,7 @@ type Movie struct {
 
 func (x *Movie) Reset() {
 	*x = Movie{}
-	mi := &file_chill_v4_api_proto_msgTypes[25]
+	mi := &file_chill_v4_api_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2861,7 +3793,7 @@ func (x *Movie) String() string {
 func (*Movie) ProtoMessage() {}
 
 func (x *Movie) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[25]
+	mi := &file_chill_v4_api_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2874,7 +3806,7 @@ func (x *Movie) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Movie.ProtoReflect.Descriptor instead.
 func (*Movie) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{25}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *Movie) GetId() string {
@@ -3006,7 +3938,7 @@ type GetMoviesBySourceResponse struct {
 
 func (x *GetMoviesBySourceResponse) Reset() {
 	*x = GetMoviesBySourceResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[26]
+	mi := &file_chill_v4_api_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3018,7 +3950,7 @@ func (x *GetMoviesBySourceResponse) String() string {
 func (*GetMoviesBySourceResponse) ProtoMessage() {}
 
 func (x *GetMoviesBySourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[26]
+	mi := &file_chill_v4_api_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3031,7 +3963,7 @@ func (x *GetMoviesBySourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMoviesBySourceResponse.ProtoReflect.Descriptor instead.
 func (*GetMoviesBySourceResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{26}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetMoviesBySourceResponse) GetSource() MoviesSource {
@@ -3056,7 +3988,7 @@ type GetMoviesRequest struct {
 
 func (x *GetMoviesRequest) Reset() {
 	*x = GetMoviesRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[27]
+	mi := &file_chill_v4_api_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3068,7 +4000,7 @@ func (x *GetMoviesRequest) String() string {
 func (*GetMoviesRequest) ProtoMessage() {}
 
 func (x *GetMoviesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[27]
+	mi := &file_chill_v4_api_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3081,7 +4013,7 @@ func (x *GetMoviesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMoviesRequest.ProtoReflect.Descriptor instead.
 func (*GetMoviesRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{27}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{35}
 }
 
 type GetMoviesResponse struct {
@@ -3095,7 +4027,7 @@ type GetMoviesResponse struct {
 
 func (x *GetMoviesResponse) Reset() {
 	*x = GetMoviesResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[28]
+	mi := &file_chill_v4_api_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3107,7 +4039,7 @@ func (x *GetMoviesResponse) String() string {
 func (*GetMoviesResponse) ProtoMessage() {}
 
 func (x *GetMoviesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[28]
+	mi := &file_chill_v4_api_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3120,7 +4052,7 @@ func (x *GetMoviesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMoviesResponse.ProtoReflect.Descriptor instead.
 func (*GetMoviesResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{28}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetMoviesResponse) GetSource() MoviesSource {
@@ -3165,7 +4097,7 @@ type TVShow struct {
 
 func (x *TVShow) Reset() {
 	*x = TVShow{}
-	mi := &file_chill_v4_api_proto_msgTypes[29]
+	mi := &file_chill_v4_api_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3177,7 +4109,7 @@ func (x *TVShow) String() string {
 func (*TVShow) ProtoMessage() {}
 
 func (x *TVShow) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[29]
+	mi := &file_chill_v4_api_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3190,7 +4122,7 @@ func (x *TVShow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TVShow.ProtoReflect.Descriptor instead.
 func (*TVShow) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{29}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *TVShow) GetImdbId() string {
@@ -3286,7 +4218,7 @@ type GetTVShowsBySourceRequest struct {
 
 func (x *GetTVShowsBySourceRequest) Reset() {
 	*x = GetTVShowsBySourceRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[30]
+	mi := &file_chill_v4_api_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3298,7 +4230,7 @@ func (x *GetTVShowsBySourceRequest) String() string {
 func (*GetTVShowsBySourceRequest) ProtoMessage() {}
 
 func (x *GetTVShowsBySourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[30]
+	mi := &file_chill_v4_api_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3311,7 +4243,7 @@ func (x *GetTVShowsBySourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowsBySourceRequest.ProtoReflect.Descriptor instead.
 func (*GetTVShowsBySourceRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{30}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetTVShowsBySourceRequest) GetSource() TVShowsSource {
@@ -3331,7 +4263,7 @@ type GetTVShowsBySourceResponse struct {
 
 func (x *GetTVShowsBySourceResponse) Reset() {
 	*x = GetTVShowsBySourceResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[31]
+	mi := &file_chill_v4_api_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3343,7 +4275,7 @@ func (x *GetTVShowsBySourceResponse) String() string {
 func (*GetTVShowsBySourceResponse) ProtoMessage() {}
 
 func (x *GetTVShowsBySourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[31]
+	mi := &file_chill_v4_api_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3356,7 +4288,7 @@ func (x *GetTVShowsBySourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowsBySourceResponse.ProtoReflect.Descriptor instead.
 func (*GetTVShowsBySourceResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{31}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetTVShowsBySourceResponse) GetSource() TVShowsSource {
@@ -3386,7 +4318,7 @@ type GetTVShowsRequest struct {
 
 func (x *GetTVShowsRequest) Reset() {
 	*x = GetTVShowsRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[32]
+	mi := &file_chill_v4_api_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3398,7 +4330,7 @@ func (x *GetTVShowsRequest) String() string {
 func (*GetTVShowsRequest) ProtoMessage() {}
 
 func (x *GetTVShowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[32]
+	mi := &file_chill_v4_api_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3411,7 +4343,7 @@ func (x *GetTVShowsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowsRequest.ProtoReflect.Descriptor instead.
 func (*GetTVShowsRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{32}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetTVShowsRequest) GetSource() TVShowsSource {
@@ -3431,7 +4363,7 @@ type GetTVShowsResponse struct {
 
 func (x *GetTVShowsResponse) Reset() {
 	*x = GetTVShowsResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[33]
+	mi := &file_chill_v4_api_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3443,7 +4375,7 @@ func (x *GetTVShowsResponse) String() string {
 func (*GetTVShowsResponse) ProtoMessage() {}
 
 func (x *GetTVShowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[33]
+	mi := &file_chill_v4_api_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3456,7 +4388,7 @@ func (x *GetTVShowsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowsResponse.ProtoReflect.Descriptor instead.
 func (*GetTVShowsResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{33}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *GetTVShowsResponse) GetSource() TVShowsSource {
@@ -3495,7 +4427,7 @@ type TVShowDetail struct {
 
 func (x *TVShowDetail) Reset() {
 	*x = TVShowDetail{}
-	mi := &file_chill_v4_api_proto_msgTypes[34]
+	mi := &file_chill_v4_api_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3507,7 +4439,7 @@ func (x *TVShowDetail) String() string {
 func (*TVShowDetail) ProtoMessage() {}
 
 func (x *TVShowDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[34]
+	mi := &file_chill_v4_api_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3520,7 +4452,7 @@ func (x *TVShowDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TVShowDetail.ProtoReflect.Descriptor instead.
 func (*TVShowDetail) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{34}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *TVShowDetail) GetImdbId() string {
@@ -3627,7 +4559,7 @@ type TVShowSeason struct {
 
 func (x *TVShowSeason) Reset() {
 	*x = TVShowSeason{}
-	mi := &file_chill_v4_api_proto_msgTypes[35]
+	mi := &file_chill_v4_api_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3639,7 +4571,7 @@ func (x *TVShowSeason) String() string {
 func (*TVShowSeason) ProtoMessage() {}
 
 func (x *TVShowSeason) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[35]
+	mi := &file_chill_v4_api_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3652,7 +4584,7 @@ func (x *TVShowSeason) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TVShowSeason.ProtoReflect.Descriptor instead.
 func (*TVShowSeason) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{35}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *TVShowSeason) GetSeasonNumber() int32 {
@@ -3706,7 +4638,7 @@ type TVShowEpisode struct {
 
 func (x *TVShowEpisode) Reset() {
 	*x = TVShowEpisode{}
-	mi := &file_chill_v4_api_proto_msgTypes[36]
+	mi := &file_chill_v4_api_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3718,7 +4650,7 @@ func (x *TVShowEpisode) String() string {
 func (*TVShowEpisode) ProtoMessage() {}
 
 func (x *TVShowEpisode) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[36]
+	mi := &file_chill_v4_api_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3731,7 +4663,7 @@ func (x *TVShowEpisode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TVShowEpisode.ProtoReflect.Descriptor instead.
 func (*TVShowEpisode) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{36}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *TVShowEpisode) GetSeasonNumber() int32 {
@@ -3799,7 +4731,7 @@ type GetTVShowDetailRequest struct {
 
 func (x *GetTVShowDetailRequest) Reset() {
 	*x = GetTVShowDetailRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[37]
+	mi := &file_chill_v4_api_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3811,7 +4743,7 @@ func (x *GetTVShowDetailRequest) String() string {
 func (*GetTVShowDetailRequest) ProtoMessage() {}
 
 func (x *GetTVShowDetailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[37]
+	mi := &file_chill_v4_api_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3824,7 +4756,7 @@ func (x *GetTVShowDetailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowDetailRequest.ProtoReflect.Descriptor instead.
 func (*GetTVShowDetailRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{37}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *GetTVShowDetailRequest) GetImdbId() string {
@@ -3844,7 +4776,7 @@ type GetTVShowDetailResponse struct {
 
 func (x *GetTVShowDetailResponse) Reset() {
 	*x = GetTVShowDetailResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[38]
+	mi := &file_chill_v4_api_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3856,7 +4788,7 @@ func (x *GetTVShowDetailResponse) String() string {
 func (*GetTVShowDetailResponse) ProtoMessage() {}
 
 func (x *GetTVShowDetailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[38]
+	mi := &file_chill_v4_api_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3869,7 +4801,7 @@ func (x *GetTVShowDetailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowDetailResponse.ProtoReflect.Descriptor instead.
 func (*GetTVShowDetailResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{38}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *GetTVShowDetailResponse) GetShow() *TVShowDetail {
@@ -3896,7 +4828,7 @@ type GetTVShowSeasonRequest struct {
 
 func (x *GetTVShowSeasonRequest) Reset() {
 	*x = GetTVShowSeasonRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[39]
+	mi := &file_chill_v4_api_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3908,7 +4840,7 @@ func (x *GetTVShowSeasonRequest) String() string {
 func (*GetTVShowSeasonRequest) ProtoMessage() {}
 
 func (x *GetTVShowSeasonRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[39]
+	mi := &file_chill_v4_api_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3921,7 +4853,7 @@ func (x *GetTVShowSeasonRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowSeasonRequest.ProtoReflect.Descriptor instead.
 func (*GetTVShowSeasonRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{39}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *GetTVShowSeasonRequest) GetImdbId() string {
@@ -3950,7 +4882,7 @@ type GetTVShowSeasonResponse struct {
 
 func (x *GetTVShowSeasonResponse) Reset() {
 	*x = GetTVShowSeasonResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[40]
+	mi := &file_chill_v4_api_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3962,7 +4894,7 @@ func (x *GetTVShowSeasonResponse) String() string {
 func (*GetTVShowSeasonResponse) ProtoMessage() {}
 
 func (x *GetTVShowSeasonResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[40]
+	mi := &file_chill_v4_api_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3975,7 +4907,7 @@ func (x *GetTVShowSeasonResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowSeasonResponse.ProtoReflect.Descriptor instead.
 func (*GetTVShowSeasonResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{40}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetTVShowSeasonResponse) GetImdbId() string {
@@ -4027,7 +4959,7 @@ type TVShowDownload struct {
 
 func (x *TVShowDownload) Reset() {
 	*x = TVShowDownload{}
-	mi := &file_chill_v4_api_proto_msgTypes[41]
+	mi := &file_chill_v4_api_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4039,7 +4971,7 @@ func (x *TVShowDownload) String() string {
 func (*TVShowDownload) ProtoMessage() {}
 
 func (x *TVShowDownload) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[41]
+	mi := &file_chill_v4_api_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4052,7 +4984,7 @@ func (x *TVShowDownload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TVShowDownload.ProtoReflect.Descriptor instead.
 func (*TVShowDownload) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{41}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *TVShowDownload) GetTitle() string {
@@ -4143,7 +5075,7 @@ type GetTVShowEpisodeDownloadRequest struct {
 
 func (x *GetTVShowEpisodeDownloadRequest) Reset() {
 	*x = GetTVShowEpisodeDownloadRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[42]
+	mi := &file_chill_v4_api_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4155,7 +5087,7 @@ func (x *GetTVShowEpisodeDownloadRequest) String() string {
 func (*GetTVShowEpisodeDownloadRequest) ProtoMessage() {}
 
 func (x *GetTVShowEpisodeDownloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[42]
+	mi := &file_chill_v4_api_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4168,7 +5100,7 @@ func (x *GetTVShowEpisodeDownloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowEpisodeDownloadRequest.ProtoReflect.Descriptor instead.
 func (*GetTVShowEpisodeDownloadRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{42}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetTVShowEpisodeDownloadRequest) GetImdbId() string {
@@ -4202,7 +5134,7 @@ type GetTVShowEpisodeDownloadResponse struct {
 
 func (x *GetTVShowEpisodeDownloadResponse) Reset() {
 	*x = GetTVShowEpisodeDownloadResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[43]
+	mi := &file_chill_v4_api_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4214,7 +5146,7 @@ func (x *GetTVShowEpisodeDownloadResponse) String() string {
 func (*GetTVShowEpisodeDownloadResponse) ProtoMessage() {}
 
 func (x *GetTVShowEpisodeDownloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[43]
+	mi := &file_chill_v4_api_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4227,7 +5159,7 @@ func (x *GetTVShowEpisodeDownloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowEpisodeDownloadResponse.ProtoReflect.Descriptor instead.
 func (*GetTVShowEpisodeDownloadResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{43}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetTVShowEpisodeDownloadResponse) GetDownload() *TVShowDownload {
@@ -4254,7 +5186,7 @@ type GetTVShowSeasonDownloadsRequest struct {
 
 func (x *GetTVShowSeasonDownloadsRequest) Reset() {
 	*x = GetTVShowSeasonDownloadsRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[44]
+	mi := &file_chill_v4_api_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4266,7 +5198,7 @@ func (x *GetTVShowSeasonDownloadsRequest) String() string {
 func (*GetTVShowSeasonDownloadsRequest) ProtoMessage() {}
 
 func (x *GetTVShowSeasonDownloadsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[44]
+	mi := &file_chill_v4_api_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4279,7 +5211,7 @@ func (x *GetTVShowSeasonDownloadsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowSeasonDownloadsRequest.ProtoReflect.Descriptor instead.
 func (*GetTVShowSeasonDownloadsRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{44}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetTVShowSeasonDownloadsRequest) GetImdbId() string {
@@ -4307,7 +5239,7 @@ type GetTVShowSeasonDownloadsResponse struct {
 
 func (x *GetTVShowSeasonDownloadsResponse) Reset() {
 	*x = GetTVShowSeasonDownloadsResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[45]
+	mi := &file_chill_v4_api_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4319,7 +5251,7 @@ func (x *GetTVShowSeasonDownloadsResponse) String() string {
 func (*GetTVShowSeasonDownloadsResponse) ProtoMessage() {}
 
 func (x *GetTVShowSeasonDownloadsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[45]
+	mi := &file_chill_v4_api_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4332,7 +5264,7 @@ func (x *GetTVShowSeasonDownloadsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTVShowSeasonDownloadsResponse.ProtoReflect.Descriptor instead.
 func (*GetTVShowSeasonDownloadsResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{45}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *GetTVShowSeasonDownloadsResponse) GetSeasonPack() *TVShowDownload {
@@ -4367,7 +5299,7 @@ type TVShowEpisodeDownloadResult struct {
 
 func (x *TVShowEpisodeDownloadResult) Reset() {
 	*x = TVShowEpisodeDownloadResult{}
-	mi := &file_chill_v4_api_proto_msgTypes[46]
+	mi := &file_chill_v4_api_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4379,7 +5311,7 @@ func (x *TVShowEpisodeDownloadResult) String() string {
 func (*TVShowEpisodeDownloadResult) ProtoMessage() {}
 
 func (x *TVShowEpisodeDownloadResult) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[46]
+	mi := &file_chill_v4_api_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4392,7 +5324,7 @@ func (x *TVShowEpisodeDownloadResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TVShowEpisodeDownloadResult.ProtoReflect.Descriptor instead.
 func (*TVShowEpisodeDownloadResult) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{46}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *TVShowEpisodeDownloadResult) GetEpisodeNumber() int32 {
@@ -4424,7 +5356,7 @@ type GetUserSettingsRequest struct {
 
 func (x *GetUserSettingsRequest) Reset() {
 	*x = GetUserSettingsRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[47]
+	mi := &file_chill_v4_api_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4436,7 +5368,7 @@ func (x *GetUserSettingsRequest) String() string {
 func (*GetUserSettingsRequest) ProtoMessage() {}
 
 func (x *GetUserSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[47]
+	mi := &file_chill_v4_api_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4449,7 +5381,7 @@ func (x *GetUserSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetUserSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{47}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{55}
 }
 
 type UserSettings struct {
@@ -4463,7 +5395,7 @@ type UserSettings struct {
 
 func (x *UserSettings) Reset() {
 	*x = UserSettings{}
-	mi := &file_chill_v4_api_proto_msgTypes[48]
+	mi := &file_chill_v4_api_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4475,7 +5407,7 @@ func (x *UserSettings) String() string {
 func (*UserSettings) ProtoMessage() {}
 
 func (x *UserSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[48]
+	mi := &file_chill_v4_api_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4488,7 +5420,7 @@ func (x *UserSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserSettings.ProtoReflect.Descriptor instead.
 func (*UserSettings) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{48}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *UserSettings) GetSearch() *SearchSettings {
@@ -4536,14 +5468,18 @@ type SearchSettings struct {
 	// "season 1" and "S01 title" become "title S01", and "s5e14", "5x14" and
 	// "season 5 episode 14" become "title S05E14". Omission on save preserves
 	// the stored preference; missing stored values default to false.
-	SmartSearch   *bool `protobuf:"varint,13,opt,name=smart_search,json=smartSearch,proto3,oneof" json:"smart_search,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	SmartSearch *bool `protobuf:"varint,13,opt,name=smart_search,json=smartSearch,proto3,oneof" json:"smart_search,omitempty"`
+	// Beta. When true, the client offers the redesigned search experience.
+	// Omission on save preserves the stored preference; missing stored values
+	// default to false (disabled).
+	SearchRedesign *bool `protobuf:"varint,14,opt,name=search_redesign,json=searchRedesign,proto3,oneof" json:"search_redesign,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *SearchSettings) Reset() {
 	*x = SearchSettings{}
-	mi := &file_chill_v4_api_proto_msgTypes[49]
+	mi := &file_chill_v4_api_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4555,7 +5491,7 @@ func (x *SearchSettings) String() string {
 func (*SearchSettings) ProtoMessage() {}
 
 func (x *SearchSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[49]
+	mi := &file_chill_v4_api_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4568,7 +5504,7 @@ func (x *SearchSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchSettings.ProtoReflect.Descriptor instead.
 func (*SearchSettings) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{49}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *SearchSettings) GetCodecFilters() []CodecFilter {
@@ -4662,6 +5598,13 @@ func (x *SearchSettings) GetSmartSearch() bool {
 	return false
 }
 
+func (x *SearchSettings) GetSearchRedesign() bool {
+	if x != nil && x.SearchRedesign != nil {
+		return *x.SearchRedesign
+	}
+	return false
+}
+
 type CatalogSettings struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MoviesSource  MoviesSource           `protobuf:"varint,1,opt,name=movies_source,json=moviesSource,proto3,enum=chill.v4.MoviesSource" json:"movies_source,omitempty"`
@@ -4684,7 +5627,7 @@ type CatalogSettings struct {
 
 func (x *CatalogSettings) Reset() {
 	*x = CatalogSettings{}
-	mi := &file_chill_v4_api_proto_msgTypes[50]
+	mi := &file_chill_v4_api_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4696,7 +5639,7 @@ func (x *CatalogSettings) String() string {
 func (*CatalogSettings) ProtoMessage() {}
 
 func (x *CatalogSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[50]
+	mi := &file_chill_v4_api_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4709,7 +5652,7 @@ func (x *CatalogSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogSettings.ProtoReflect.Descriptor instead.
 func (*CatalogSettings) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{50}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *CatalogSettings) GetMoviesSource() MoviesSource {
@@ -4758,7 +5701,7 @@ type DownloadSettings struct {
 
 func (x *DownloadSettings) Reset() {
 	*x = DownloadSettings{}
-	mi := &file_chill_v4_api_proto_msgTypes[51]
+	mi := &file_chill_v4_api_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4770,7 +5713,7 @@ func (x *DownloadSettings) String() string {
 func (*DownloadSettings) ProtoMessage() {}
 
 func (x *DownloadSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[51]
+	mi := &file_chill_v4_api_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4783,7 +5726,7 @@ func (x *DownloadSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadSettings.ProtoReflect.Descriptor instead.
 func (*DownloadSettings) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{51}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *DownloadSettings) GetFolderId() int64 {
@@ -4802,7 +5745,7 @@ type SaveUserSettingsRequest struct {
 
 func (x *SaveUserSettingsRequest) Reset() {
 	*x = SaveUserSettingsRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[52]
+	mi := &file_chill_v4_api_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4814,7 +5757,7 @@ func (x *SaveUserSettingsRequest) String() string {
 func (*SaveUserSettingsRequest) ProtoMessage() {}
 
 func (x *SaveUserSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[52]
+	mi := &file_chill_v4_api_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4827,7 +5770,7 @@ func (x *SaveUserSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveUserSettingsRequest.ProtoReflect.Descriptor instead.
 func (*SaveUserSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{52}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *SaveUserSettingsRequest) GetSettings() *UserSettings {
@@ -4851,7 +5794,7 @@ type CatalogOrigin struct {
 
 func (x *CatalogOrigin) Reset() {
 	*x = CatalogOrigin{}
-	mi := &file_chill_v4_api_proto_msgTypes[53]
+	mi := &file_chill_v4_api_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4863,7 +5806,7 @@ func (x *CatalogOrigin) String() string {
 func (*CatalogOrigin) ProtoMessage() {}
 
 func (x *CatalogOrigin) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[53]
+	mi := &file_chill_v4_api_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4876,7 +5819,7 @@ func (x *CatalogOrigin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CatalogOrigin.ProtoReflect.Descriptor instead.
 func (*CatalogOrigin) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{53}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *CatalogOrigin) GetCatalog() isCatalogOrigin_Catalog {
@@ -4947,7 +5890,7 @@ type AddTransferRequest struct {
 
 func (x *AddTransferRequest) Reset() {
 	*x = AddTransferRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[54]
+	mi := &file_chill_v4_api_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4959,7 +5902,7 @@ func (x *AddTransferRequest) String() string {
 func (*AddTransferRequest) ProtoMessage() {}
 
 func (x *AddTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[54]
+	mi := &file_chill_v4_api_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4972,7 +5915,7 @@ func (x *AddTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddTransferRequest.ProtoReflect.Descriptor instead.
 func (*AddTransferRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{54}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *AddTransferRequest) GetUrl() string {
@@ -4999,7 +5942,7 @@ type AddTransferResponse struct {
 
 func (x *AddTransferResponse) Reset() {
 	*x = AddTransferResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[55]
+	mi := &file_chill_v4_api_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5011,7 +5954,7 @@ func (x *AddTransferResponse) String() string {
 func (*AddTransferResponse) ProtoMessage() {}
 
 func (x *AddTransferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[55]
+	mi := &file_chill_v4_api_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5024,7 +5967,7 @@ func (x *AddTransferResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddTransferResponse.ProtoReflect.Descriptor instead.
 func (*AddTransferResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{55}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *AddTransferResponse) GetStatus() string {
@@ -5050,7 +5993,7 @@ type GetTransferRequest struct {
 
 func (x *GetTransferRequest) Reset() {
 	*x = GetTransferRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[56]
+	mi := &file_chill_v4_api_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5062,7 +6005,7 @@ func (x *GetTransferRequest) String() string {
 func (*GetTransferRequest) ProtoMessage() {}
 
 func (x *GetTransferRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[56]
+	mi := &file_chill_v4_api_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5075,7 +6018,7 @@ func (x *GetTransferRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTransferRequest.ProtoReflect.Descriptor instead.
 func (*GetTransferRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{56}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetTransferRequest) GetId() int64 {
@@ -5094,7 +6037,7 @@ type GetTransferResponse struct {
 
 func (x *GetTransferResponse) Reset() {
 	*x = GetTransferResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[57]
+	mi := &file_chill_v4_api_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5106,7 +6049,7 @@ func (x *GetTransferResponse) String() string {
 func (*GetTransferResponse) ProtoMessage() {}
 
 func (x *GetTransferResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[57]
+	mi := &file_chill_v4_api_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5119,7 +6062,7 @@ func (x *GetTransferResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTransferResponse.ProtoReflect.Descriptor instead.
 func (*GetTransferResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{57}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *GetTransferResponse) GetTransfer() *Transfer {
@@ -5159,7 +6102,7 @@ type Transfer struct {
 
 func (x *Transfer) Reset() {
 	*x = Transfer{}
-	mi := &file_chill_v4_api_proto_msgTypes[58]
+	mi := &file_chill_v4_api_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5171,7 +6114,7 @@ func (x *Transfer) String() string {
 func (*Transfer) ProtoMessage() {}
 
 func (x *Transfer) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[58]
+	mi := &file_chill_v4_api_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5184,7 +6127,7 @@ func (x *Transfer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Transfer.ProtoReflect.Descriptor instead.
 func (*Transfer) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{58}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *Transfer) GetId() int64 {
@@ -5349,7 +6292,7 @@ type GetDownloadFolderRequest struct {
 
 func (x *GetDownloadFolderRequest) Reset() {
 	*x = GetDownloadFolderRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[59]
+	mi := &file_chill_v4_api_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5361,7 +6304,7 @@ func (x *GetDownloadFolderRequest) String() string {
 func (*GetDownloadFolderRequest) ProtoMessage() {}
 
 func (x *GetDownloadFolderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[59]
+	mi := &file_chill_v4_api_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5374,7 +6317,7 @@ func (x *GetDownloadFolderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDownloadFolderRequest.ProtoReflect.Descriptor instead.
 func (*GetDownloadFolderRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{59}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{67}
 }
 
 type GetDownloadFolderResponse struct {
@@ -5386,7 +6329,7 @@ type GetDownloadFolderResponse struct {
 
 func (x *GetDownloadFolderResponse) Reset() {
 	*x = GetDownloadFolderResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[60]
+	mi := &file_chill_v4_api_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5398,7 +6341,7 @@ func (x *GetDownloadFolderResponse) String() string {
 func (*GetDownloadFolderResponse) ProtoMessage() {}
 
 func (x *GetDownloadFolderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[60]
+	mi := &file_chill_v4_api_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5411,7 +6354,7 @@ func (x *GetDownloadFolderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDownloadFolderResponse.ProtoReflect.Descriptor instead.
 func (*GetDownloadFolderResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{60}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *GetDownloadFolderResponse) GetFolder() *UserFile {
@@ -5433,7 +6376,7 @@ type GetFolderRequest struct {
 
 func (x *GetFolderRequest) Reset() {
 	*x = GetFolderRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[61]
+	mi := &file_chill_v4_api_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5445,7 +6388,7 @@ func (x *GetFolderRequest) String() string {
 func (*GetFolderRequest) ProtoMessage() {}
 
 func (x *GetFolderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[61]
+	mi := &file_chill_v4_api_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5458,7 +6401,7 @@ func (x *GetFolderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFolderRequest.ProtoReflect.Descriptor instead.
 func (*GetFolderRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{61}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *GetFolderRequest) GetId() int64 {
@@ -5491,7 +6434,7 @@ type UserFile struct {
 
 func (x *UserFile) Reset() {
 	*x = UserFile{}
-	mi := &file_chill_v4_api_proto_msgTypes[62]
+	mi := &file_chill_v4_api_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5503,7 +6446,7 @@ func (x *UserFile) String() string {
 func (*UserFile) ProtoMessage() {}
 
 func (x *UserFile) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[62]
+	mi := &file_chill_v4_api_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5516,7 +6459,7 @@ func (x *UserFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserFile.ProtoReflect.Descriptor instead.
 func (*UserFile) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{62}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *UserFile) GetId() int64 {
@@ -5571,7 +6514,7 @@ type GetFolderResponse struct {
 
 func (x *GetFolderResponse) Reset() {
 	*x = GetFolderResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[63]
+	mi := &file_chill_v4_api_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5583,7 +6526,7 @@ func (x *GetFolderResponse) String() string {
 func (*GetFolderResponse) ProtoMessage() {}
 
 func (x *GetFolderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[63]
+	mi := &file_chill_v4_api_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5596,7 +6539,7 @@ func (x *GetFolderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFolderResponse.ProtoReflect.Descriptor instead.
 func (*GetFolderResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{63}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *GetFolderResponse) GetParent() *UserFile {
@@ -5630,7 +6573,7 @@ type FindOwnedVideosRequest struct {
 
 func (x *FindOwnedVideosRequest) Reset() {
 	*x = FindOwnedVideosRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[64]
+	mi := &file_chill_v4_api_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5642,7 +6585,7 @@ func (x *FindOwnedVideosRequest) String() string {
 func (*FindOwnedVideosRequest) ProtoMessage() {}
 
 func (x *FindOwnedVideosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[64]
+	mi := &file_chill_v4_api_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5655,7 +6598,7 @@ func (x *FindOwnedVideosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindOwnedVideosRequest.ProtoReflect.Descriptor instead.
 func (*FindOwnedVideosRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{64}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *FindOwnedVideosRequest) GetTitle() string {
@@ -5696,7 +6639,7 @@ type FindOwnedVideosResponse struct {
 
 func (x *FindOwnedVideosResponse) Reset() {
 	*x = FindOwnedVideosResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[65]
+	mi := &file_chill_v4_api_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5708,7 +6651,7 @@ func (x *FindOwnedVideosResponse) String() string {
 func (*FindOwnedVideosResponse) ProtoMessage() {}
 
 func (x *FindOwnedVideosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[65]
+	mi := &file_chill_v4_api_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5721,7 +6664,7 @@ func (x *FindOwnedVideosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindOwnedVideosResponse.ProtoReflect.Descriptor instead.
 func (*FindOwnedVideosResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{65}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *FindOwnedVideosResponse) GetVideos() []*UserFile {
@@ -5739,7 +6682,7 @@ type GetUserProfileRequest struct {
 
 func (x *GetUserProfileRequest) Reset() {
 	*x = GetUserProfileRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[66]
+	mi := &file_chill_v4_api_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5751,7 +6694,7 @@ func (x *GetUserProfileRequest) String() string {
 func (*GetUserProfileRequest) ProtoMessage() {}
 
 func (x *GetUserProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[66]
+	mi := &file_chill_v4_api_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5764,7 +6707,7 @@ func (x *GetUserProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserProfileRequest.ProtoReflect.Descriptor instead.
 func (*GetUserProfileRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{66}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{74}
 }
 
 type UserProfile struct {
@@ -5779,7 +6722,7 @@ type UserProfile struct {
 
 func (x *UserProfile) Reset() {
 	*x = UserProfile{}
-	mi := &file_chill_v4_api_proto_msgTypes[67]
+	mi := &file_chill_v4_api_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5791,7 +6734,7 @@ func (x *UserProfile) String() string {
 func (*UserProfile) ProtoMessage() {}
 
 func (x *UserProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[67]
+	mi := &file_chill_v4_api_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5804,7 +6747,7 @@ func (x *UserProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserProfile.ProtoReflect.Descriptor instead.
 func (*UserProfile) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{67}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *UserProfile) GetUserId() string {
@@ -5850,7 +6793,7 @@ type BingeItemInput struct {
 
 func (x *BingeItemInput) Reset() {
 	*x = BingeItemInput{}
-	mi := &file_chill_v4_api_proto_msgTypes[68]
+	mi := &file_chill_v4_api_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5862,7 +6805,7 @@ func (x *BingeItemInput) String() string {
 func (*BingeItemInput) ProtoMessage() {}
 
 func (x *BingeItemInput) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[68]
+	mi := &file_chill_v4_api_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5875,7 +6818,7 @@ func (x *BingeItemInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BingeItemInput.ProtoReflect.Descriptor instead.
 func (*BingeItemInput) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{68}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *BingeItemInput) GetImdbId() string {
@@ -5916,7 +6859,7 @@ type BingeItem struct {
 
 func (x *BingeItem) Reset() {
 	*x = BingeItem{}
-	mi := &file_chill_v4_api_proto_msgTypes[69]
+	mi := &file_chill_v4_api_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5928,7 +6871,7 @@ func (x *BingeItem) String() string {
 func (*BingeItem) ProtoMessage() {}
 
 func (x *BingeItem) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[69]
+	mi := &file_chill_v4_api_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5941,7 +6884,7 @@ func (x *BingeItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BingeItem.ProtoReflect.Descriptor instead.
 func (*BingeItem) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{69}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *BingeItem) GetImdbId() string {
@@ -6042,7 +6985,7 @@ type BingeSummary struct {
 
 func (x *BingeSummary) Reset() {
 	*x = BingeSummary{}
-	mi := &file_chill_v4_api_proto_msgTypes[70]
+	mi := &file_chill_v4_api_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6054,7 +6997,7 @@ func (x *BingeSummary) String() string {
 func (*BingeSummary) ProtoMessage() {}
 
 func (x *BingeSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[70]
+	mi := &file_chill_v4_api_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6067,7 +7010,7 @@ func (x *BingeSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BingeSummary.ProtoReflect.Descriptor instead.
 func (*BingeSummary) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{70}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *BingeSummary) GetId() string {
@@ -6147,7 +7090,7 @@ type Binge struct {
 
 func (x *Binge) Reset() {
 	*x = Binge{}
-	mi := &file_chill_v4_api_proto_msgTypes[71]
+	mi := &file_chill_v4_api_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6159,7 +7102,7 @@ func (x *Binge) String() string {
 func (*Binge) ProtoMessage() {}
 
 func (x *Binge) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[71]
+	mi := &file_chill_v4_api_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6172,7 +7115,7 @@ func (x *Binge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Binge.ProtoReflect.Descriptor instead.
 func (*Binge) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{71}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *Binge) GetId() string {
@@ -6232,7 +7175,7 @@ type ListBingesRequest struct {
 
 func (x *ListBingesRequest) Reset() {
 	*x = ListBingesRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[72]
+	mi := &file_chill_v4_api_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6244,7 +7187,7 @@ func (x *ListBingesRequest) String() string {
 func (*ListBingesRequest) ProtoMessage() {}
 
 func (x *ListBingesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[72]
+	mi := &file_chill_v4_api_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6257,7 +7200,7 @@ func (x *ListBingesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBingesRequest.ProtoReflect.Descriptor instead.
 func (*ListBingesRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{72}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{80}
 }
 
 type ListBingesResponse struct {
@@ -6276,7 +7219,7 @@ type ListBingesResponse struct {
 
 func (x *ListBingesResponse) Reset() {
 	*x = ListBingesResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[73]
+	mi := &file_chill_v4_api_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6288,7 +7231,7 @@ func (x *ListBingesResponse) String() string {
 func (*ListBingesResponse) ProtoMessage() {}
 
 func (x *ListBingesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[73]
+	mi := &file_chill_v4_api_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6301,7 +7244,7 @@ func (x *ListBingesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBingesResponse.ProtoReflect.Descriptor instead.
 func (*ListBingesResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{73}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ListBingesResponse) GetBinges() []*BingeSummary {
@@ -6341,7 +7284,7 @@ type GetBingeRequest struct {
 
 func (x *GetBingeRequest) Reset() {
 	*x = GetBingeRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[74]
+	mi := &file_chill_v4_api_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6353,7 +7296,7 @@ func (x *GetBingeRequest) String() string {
 func (*GetBingeRequest) ProtoMessage() {}
 
 func (x *GetBingeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[74]
+	mi := &file_chill_v4_api_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6366,7 +7309,7 @@ func (x *GetBingeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBingeRequest.ProtoReflect.Descriptor instead.
 func (*GetBingeRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{74}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *GetBingeRequest) GetId() string {
@@ -6385,7 +7328,7 @@ type GetBingeResponse struct {
 
 func (x *GetBingeResponse) Reset() {
 	*x = GetBingeResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[75]
+	mi := &file_chill_v4_api_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6397,7 +7340,7 @@ func (x *GetBingeResponse) String() string {
 func (*GetBingeResponse) ProtoMessage() {}
 
 func (x *GetBingeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[75]
+	mi := &file_chill_v4_api_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6410,7 +7353,7 @@ func (x *GetBingeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBingeResponse.ProtoReflect.Descriptor instead.
 func (*GetBingeResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{75}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *GetBingeResponse) GetBinge() *Binge {
@@ -6434,7 +7377,7 @@ type CreateBingeRequest struct {
 
 func (x *CreateBingeRequest) Reset() {
 	*x = CreateBingeRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[76]
+	mi := &file_chill_v4_api_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6446,7 +7389,7 @@ func (x *CreateBingeRequest) String() string {
 func (*CreateBingeRequest) ProtoMessage() {}
 
 func (x *CreateBingeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[76]
+	mi := &file_chill_v4_api_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6459,7 +7402,7 @@ func (x *CreateBingeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBingeRequest.ProtoReflect.Descriptor instead.
 func (*CreateBingeRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{76}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *CreateBingeRequest) GetTitle() string {
@@ -6492,7 +7435,7 @@ type CreateBingeResponse struct {
 
 func (x *CreateBingeResponse) Reset() {
 	*x = CreateBingeResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[77]
+	mi := &file_chill_v4_api_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6504,7 +7447,7 @@ func (x *CreateBingeResponse) String() string {
 func (*CreateBingeResponse) ProtoMessage() {}
 
 func (x *CreateBingeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[77]
+	mi := &file_chill_v4_api_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6517,7 +7460,7 @@ func (x *CreateBingeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBingeResponse.ProtoReflect.Descriptor instead.
 func (*CreateBingeResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{77}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *CreateBingeResponse) GetBinge() *Binge {
@@ -6545,7 +7488,7 @@ type UpdateBingeRequest struct {
 
 func (x *UpdateBingeRequest) Reset() {
 	*x = UpdateBingeRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[78]
+	mi := &file_chill_v4_api_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6557,7 +7500,7 @@ func (x *UpdateBingeRequest) String() string {
 func (*UpdateBingeRequest) ProtoMessage() {}
 
 func (x *UpdateBingeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[78]
+	mi := &file_chill_v4_api_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6570,7 +7513,7 @@ func (x *UpdateBingeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateBingeRequest.ProtoReflect.Descriptor instead.
 func (*UpdateBingeRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{78}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *UpdateBingeRequest) GetId() string {
@@ -6617,7 +7560,7 @@ type UpdateBingeResponse struct {
 
 func (x *UpdateBingeResponse) Reset() {
 	*x = UpdateBingeResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[79]
+	mi := &file_chill_v4_api_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6629,7 +7572,7 @@ func (x *UpdateBingeResponse) String() string {
 func (*UpdateBingeResponse) ProtoMessage() {}
 
 func (x *UpdateBingeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[79]
+	mi := &file_chill_v4_api_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6642,7 +7585,7 @@ func (x *UpdateBingeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateBingeResponse.ProtoReflect.Descriptor instead.
 func (*UpdateBingeResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{79}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *UpdateBingeResponse) GetBinge() *Binge {
@@ -6661,7 +7604,7 @@ type DeleteBingeRequest struct {
 
 func (x *DeleteBingeRequest) Reset() {
 	*x = DeleteBingeRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[80]
+	mi := &file_chill_v4_api_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6673,7 +7616,7 @@ func (x *DeleteBingeRequest) String() string {
 func (*DeleteBingeRequest) ProtoMessage() {}
 
 func (x *DeleteBingeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[80]
+	mi := &file_chill_v4_api_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6686,7 +7629,7 @@ func (x *DeleteBingeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteBingeRequest.ProtoReflect.Descriptor instead.
 func (*DeleteBingeRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{80}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *DeleteBingeRequest) GetId() string {
@@ -6704,7 +7647,7 @@ type DeleteBingeResponse struct {
 
 func (x *DeleteBingeResponse) Reset() {
 	*x = DeleteBingeResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[81]
+	mi := &file_chill_v4_api_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6716,7 +7659,7 @@ func (x *DeleteBingeResponse) String() string {
 func (*DeleteBingeResponse) ProtoMessage() {}
 
 func (x *DeleteBingeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[81]
+	mi := &file_chill_v4_api_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6729,7 +7672,7 @@ func (x *DeleteBingeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteBingeResponse.ProtoReflect.Descriptor instead.
 func (*DeleteBingeResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{81}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{89}
 }
 
 // Error detail on invalid_argument from CreateBinge and UpdateBinge when
@@ -6744,7 +7687,7 @@ type BingeItemsUnresolved struct {
 
 func (x *BingeItemsUnresolved) Reset() {
 	*x = BingeItemsUnresolved{}
-	mi := &file_chill_v4_api_proto_msgTypes[82]
+	mi := &file_chill_v4_api_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6756,7 +7699,7 @@ func (x *BingeItemsUnresolved) String() string {
 func (*BingeItemsUnresolved) ProtoMessage() {}
 
 func (x *BingeItemsUnresolved) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[82]
+	mi := &file_chill_v4_api_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6769,7 +7712,7 @@ func (x *BingeItemsUnresolved) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BingeItemsUnresolved.ProtoReflect.Descriptor instead.
 func (*BingeItemsUnresolved) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{82}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *BingeItemsUnresolved) GetImdbIds() []string {
@@ -6790,7 +7733,7 @@ type SetBingeCuratorNameRequest struct {
 
 func (x *SetBingeCuratorNameRequest) Reset() {
 	*x = SetBingeCuratorNameRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[83]
+	mi := &file_chill_v4_api_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6802,7 +7745,7 @@ func (x *SetBingeCuratorNameRequest) String() string {
 func (*SetBingeCuratorNameRequest) ProtoMessage() {}
 
 func (x *SetBingeCuratorNameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[83]
+	mi := &file_chill_v4_api_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6815,7 +7758,7 @@ func (x *SetBingeCuratorNameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetBingeCuratorNameRequest.ProtoReflect.Descriptor instead.
 func (*SetBingeCuratorNameRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{83}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *SetBingeCuratorNameRequest) GetDisplayName() string {
@@ -6834,7 +7777,7 @@ type SetBingeCuratorNameResponse struct {
 
 func (x *SetBingeCuratorNameResponse) Reset() {
 	*x = SetBingeCuratorNameResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[84]
+	mi := &file_chill_v4_api_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6846,7 +7789,7 @@ func (x *SetBingeCuratorNameResponse) String() string {
 func (*SetBingeCuratorNameResponse) ProtoMessage() {}
 
 func (x *SetBingeCuratorNameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[84]
+	mi := &file_chill_v4_api_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6859,7 +7802,7 @@ func (x *SetBingeCuratorNameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetBingeCuratorNameResponse.ProtoReflect.Descriptor instead.
 func (*SetBingeCuratorNameResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{84}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *SetBingeCuratorNameResponse) GetDisplayName() string {
@@ -6879,7 +7822,7 @@ type SearchBingeTitlesRequest struct {
 
 func (x *SearchBingeTitlesRequest) Reset() {
 	*x = SearchBingeTitlesRequest{}
-	mi := &file_chill_v4_api_proto_msgTypes[85]
+	mi := &file_chill_v4_api_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6891,7 +7834,7 @@ func (x *SearchBingeTitlesRequest) String() string {
 func (*SearchBingeTitlesRequest) ProtoMessage() {}
 
 func (x *SearchBingeTitlesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[85]
+	mi := &file_chill_v4_api_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6904,7 +7847,7 @@ func (x *SearchBingeTitlesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchBingeTitlesRequest.ProtoReflect.Descriptor instead.
 func (*SearchBingeTitlesRequest) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{85}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *SearchBingeTitlesRequest) GetQuery() string {
@@ -6929,7 +7872,7 @@ type BingeTitleMatch struct {
 
 func (x *BingeTitleMatch) Reset() {
 	*x = BingeTitleMatch{}
-	mi := &file_chill_v4_api_proto_msgTypes[86]
+	mi := &file_chill_v4_api_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6941,7 +7884,7 @@ func (x *BingeTitleMatch) String() string {
 func (*BingeTitleMatch) ProtoMessage() {}
 
 func (x *BingeTitleMatch) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[86]
+	mi := &file_chill_v4_api_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6954,7 +7897,7 @@ func (x *BingeTitleMatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BingeTitleMatch.ProtoReflect.Descriptor instead.
 func (*BingeTitleMatch) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{86}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *BingeTitleMatch) GetImdbId() string {
@@ -7002,7 +7945,7 @@ type SearchBingeTitlesResponse struct {
 
 func (x *SearchBingeTitlesResponse) Reset() {
 	*x = SearchBingeTitlesResponse{}
-	mi := &file_chill_v4_api_proto_msgTypes[87]
+	mi := &file_chill_v4_api_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7014,7 +7957,7 @@ func (x *SearchBingeTitlesResponse) String() string {
 func (*SearchBingeTitlesResponse) ProtoMessage() {}
 
 func (x *SearchBingeTitlesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_chill_v4_api_proto_msgTypes[87]
+	mi := &file_chill_v4_api_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7027,7 +7970,7 @@ func (x *SearchBingeTitlesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchBingeTitlesResponse.ProtoReflect.Descriptor instead.
 func (*SearchBingeTitlesResponse) Descriptor() ([]byte, []int) {
-	return file_chill_v4_api_proto_rawDescGZIP(), []int{87}
+	return file_chill_v4_api_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *SearchBingeTitlesResponse) GetMatches() []*BingeTitleMatch {
@@ -7104,9 +8047,10 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x04tags\x18\x04 \x03(\tR\x04tags\x124\n" +
 	"\x06status\x18\a \x01(\x0e2\x17.chill.v4.IndexerStatusH\x00R\x06status\x88\x01\x01\x12\x19\n" +
 	"\blogo_url\x18\b \x01(\tR\alogoUrlB\t\n" +
-	"\a_statusJ\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\ahealthy\")\n" +
+	"\a_statusJ\x04\b\x05\x10\x06J\x04\b\x06\x10\aR\ahealthy\"S\n" +
 	"\x11CoreSearchRequest\x12\x14\n" +
-	"\x05query\x18\x01 \x01(\tR\x05query\"\xd8\x06\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\x12(\n" +
+	"\x04wait\x18\x02 \x01(\x0e2\x14.chill.v4.SearchWaitR\x04wait\"\xd8\x06\n" +
 	"\vReleaseInfo\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12\x17\n" +
 	"\x04year\x18\x02 \x01(\x05H\x00R\x04year\x88\x01\x01\x12\x1b\n" +
@@ -7168,23 +8112,79 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\frelease_info\x18\v \x01(\v2\x15.chill.v4.ReleaseInfoH\x01R\vreleaseInfo\x88\x01\x01B\n" +
 	"\n" +
 	"\b_imdb_idB\x0f\n" +
-	"\r_release_info\"\x94\x01\n" +
+	"\r_release_info\"\xd0\x01\n" +
 	"\x0eSearchResponse\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x120\n" +
 	"\aresults\x18\x02 \x03(\v2\x16.chill.v4.SearchResultR\aresults\x12:\n" +
-	"\rindexer_stats\x18\x03 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\"\x89\x01\n" +
+	"\rindexer_stats\x18\x03 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\x12:\n" +
+	"\n" +
+	"completion\x18\x04 \x01(\x0e2\x1a.chill.v4.SearchCompletionR\n" +
+	"completion\"\x89\x01\n" +
 	"\vIndexerStat\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
 	"elapsed_ms\x18\x03 \x01(\x05R\telapsedMs\x12!\n" +
 	"\fresult_count\x18\x04 \x01(\x05R\vresultCount\x12\x14\n" +
-	"\x05error\x18\x05 \x01(\tR\x05error\"\\\n" +
+	"\x05error\x18\x05 \x01(\tR\x05error\"\x86\x01\n" +
 	"\x11UserSearchRequest\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x12\"\n" +
 	"\n" +
+	"indexer_id\x18\x02 \x01(\tH\x00R\tindexerId\x88\x01\x01\x12(\n" +
+	"\x04wait\x18\x03 \x01(\x0e2\x14.chill.v4.SearchWaitR\x04waitB\r\n" +
+	"\v_indexer_id\"b\n" +
+	"\x17UserSearchStreamRequest\x12\x14\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\x12\"\n" +
+	"\n" +
 	"indexer_id\x18\x02 \x01(\tH\x00R\tindexerId\x88\x01\x01B\r\n" +
-	"\v_indexer_id\"J\n" +
+	"\v_indexer_id\"\xe0\x02\n" +
+	"\x11SearchStreamEvent\x12\x1a\n" +
+	"\bsequence\x18\x01 \x01(\x04R\bsequence\x129\n" +
+	"\astarted\x18\x02 \x01(\v2\x1d.chill.v4.SearchStreamStartedH\x00R\astarted\x129\n" +
+	"\atracker\x18\x03 \x01(\v2\x1d.chill.v4.SearchStreamTrackerH\x00R\atracker\x12I\n" +
+	"\rpreview_ready\x18\x04 \x01(\v2\".chill.v4.SearchStreamPreviewReadyH\x00R\fpreviewReady\x120\n" +
+	"\x04done\x18\x05 \x01(\v2\x1a.chill.v4.SearchStreamDoneH\x00R\x04done\x123\n" +
+	"\x05error\x18\x06 \x01(\v2\x1b.chill.v4.SearchStreamErrorH\x00R\x05errorB\a\n" +
+	"\x05event\"\x8f\x01\n" +
+	"\x13SearchStreamStarted\x12\x14\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\x12\x1f\n" +
+	"\vtracker_ids\x18\x02 \x03(\tR\n" +
+	"trackerIds\x12A\n" +
+	"\rquery_profile\x18\x03 \x01(\x0e2\x1c.chill.v4.SearchQueryProfileR\fqueryProfile\"\xff\x02\n" +
+	"\x13SearchStreamTracker\x12\x18\n" +
+	"\aattempt\x18\x01 \x01(\rR\aattempt\x120\n" +
+	"\x14provider_query_index\x18\x02 \x01(\rR\x12providerQueryIndex\x12\x1d\n" +
+	"\n" +
+	"tracker_id\x18\x03 \x01(\tR\ttrackerId\x12:\n" +
+	"\x06status\x18\x04 \x01(\x0e2\".chill.v4.SearchTrackerEventStatusR\x06status\x120\n" +
+	"\aresults\x18\x05 \x03(\v2\x16.chill.v4.SearchResultR\aresults\x12.\n" +
+	"\x04stat\x18\x06 \x01(\v2\x15.chill.v4.IndexerStatH\x00R\x04stat\x88\x01\x01\x12#\n" +
+	"\rerror_message\x18\a \x01(\tR\ferrorMessage\x12\"\n" +
+	"\n" +
+	"elapsed_ms\x18\b \x01(\x05H\x01R\telapsedMs\x88\x01\x01B\a\n" +
+	"\x05_statB\r\n" +
+	"\v_elapsed_ms\"\x8c\x01\n" +
+	"\x18SearchStreamPreviewReady\x12+\n" +
+	"\x11selected_trackers\x18\x01 \x01(\rR\x10selectedTrackers\x12+\n" +
+	"\x11nonempty_trackers\x18\x02 \x01(\rR\x10nonemptyTrackers\x12\x16\n" +
+	"\x06quorum\x18\x03 \x01(\rR\x06quorum\"a\n" +
+	"\x13SearchStreamFailure\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x1c\n" +
+	"\tretryable\x18\x03 \x01(\bR\tretryable\"\xaf\x01\n" +
+	"\x10SearchStreamDone\x12:\n" +
+	"\n" +
+	"completion\x18\x01 \x01(\x0e2\x1a.chill.v4.SearchCompletionR\n" +
+	"completion\x12#\n" +
+	"\rtotal_results\x18\x02 \x01(\x04R\ftotalResults\x12:\n" +
+	"\rindexer_stats\x18\x03 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\"\xe9\x01\n" +
+	"\x11SearchStreamError\x127\n" +
+	"\afailure\x18\x01 \x01(\v2\x1d.chill.v4.SearchStreamFailureR\afailure\x12:\n" +
+	"\n" +
+	"completion\x18\x02 \x01(\x0e2\x1a.chill.v4.SearchCompletionR\n" +
+	"completion\x12#\n" +
+	"\rtotal_results\x18\x03 \x01(\x04R\ftotalResults\x12:\n" +
+	"\rindexer_stats\x18\x04 \x03(\v2\x15.chill.v4.IndexerStatR\findexerStats\"J\n" +
 	"\x18GetMoviesBySourceRequest\x12.\n" +
 	"\x06source\x18\x01 \x01(\x0e2\x16.chill.v4.MoviesSourceR\x06source\"\xf5\x03\n" +
 	"\x05Movie\x12\x0e\n" +
@@ -7334,7 +8334,7 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x06search\x18\x13 \x01(\v2\x18.chill.v4.SearchSettingsR\x06search\x123\n" +
 	"\acatalog\x18\x14 \x01(\v2\x19.chill.v4.CatalogSettingsR\acatalog\x126\n" +
 	"\bdownload\x18\x15 \x01(\v2\x1a.chill.v4.DownloadSettingsR\bdownload:#\x92A \n" +
-	"\x1e\xd2\x01\x06search\xd2\x01\acatalog\xd2\x01\bdownloadJ\x04\b\x01\x10\x13R\rcodec_filtersR\x14disabled_indexer_idsR\x12download_folder_idR\x14filter_nasty_resultsR\x1efilter_results_with_no_seedersR\rother_filtersR\x16remember_quick_filtersR\x12resolution_filtersR\x1esearch_result_display_behaviorR\x1csearch_result_title_behaviorR\vshow_moviesR\asort_byR\x0esort_directionR\x11card_display_typeR\rmovies_sourceR\rshow_tv_showsR\x0ftv_shows_source\"\xe0\x06\n" +
+	"\x1e\xd2\x01\x06search\xd2\x01\acatalog\xd2\x01\bdownloadJ\x04\b\x01\x10\x13R\rcodec_filtersR\x14disabled_indexer_idsR\x12download_folder_idR\x14filter_nasty_resultsR\x1efilter_results_with_no_seedersR\rother_filtersR\x16remember_quick_filtersR\x12resolution_filtersR\x1esearch_result_display_behaviorR\x1csearch_result_title_behaviorR\vshow_moviesR\asort_byR\x0esort_directionR\x11card_display_typeR\rmovies_sourceR\rshow_tv_showsR\x0ftv_shows_source\"\xa2\a\n" +
 	"\x0eSearchSettings\x12:\n" +
 	"\rcodec_filters\x18\x01 \x03(\x0e2\x15.chill.v4.CodecFilterR\fcodecFilters\x120\n" +
 	"\x14disabled_indexer_ids\x18\x02 \x03(\tR\x12disabledIndexerIds\x120\n" +
@@ -7349,9 +8349,11 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	" \x01(\x0e2\x10.chill.v4.SortByR\x06sortBy\x12>\n" +
 	"\x0esort_direction\x18\v \x01(\x0e2\x17.chill.v4.SortDirectionR\rsortDirection\x12&\n" +
 	"\fexact_search\x18\f \x01(\bH\x00R\vexactSearch\x88\x01\x01\x12&\n" +
-	"\fsmart_search\x18\r \x01(\bH\x01R\vsmartSearch\x88\x01\x01B\x0f\n" +
+	"\fsmart_search\x18\r \x01(\bH\x01R\vsmartSearch\x88\x01\x01\x12,\n" +
+	"\x0fsearch_redesign\x18\x0e \x01(\bH\x02R\x0esearchRedesign\x88\x01\x01B\x0f\n" +
 	"\r_exact_searchB\x0f\n" +
-	"\r_smart_search\"\xef\x02\n" +
+	"\r_smart_searchB\x12\n" +
+	"\x10_search_redesign\"\xef\x02\n" +
 	"\x0fCatalogSettings\x12;\n" +
 	"\rmovies_source\x18\x01 \x01(\x0e2\x16.chill.v4.MoviesSourceR\fmoviesSource\x12?\n" +
 	"\x0ftv_shows_source\x18\x02 \x01(\x0e2\x17.chill.v4.TVShowsSourceR\rtvShowsSource\x12?\n" +
@@ -7572,7 +8574,30 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\x1aINDEXER_STATUS_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16INDEXER_STATUS_HEALTHY\x10\x01\x12\x1b\n" +
 	"\x17INDEXER_STATUS_DEGRADED\x10\x02\x12\x17\n" +
-	"\x13INDEXER_STATUS_DOWN\x10\x03*\xc3\x01\n" +
+	"\x13INDEXER_STATUS_DOWN\x10\x03*W\n" +
+	"\n" +
+	"SearchWait\x12\x1b\n" +
+	"\x17SEARCH_WAIT_UNSPECIFIED\x10\x00\x12\x13\n" +
+	"\x0fSEARCH_WAIT_ALL\x10\x01\x12\x17\n" +
+	"\x13SEARCH_WAIT_FASTEST\x10\x02*q\n" +
+	"\x10SearchCompletion\x12!\n" +
+	"\x1dSEARCH_COMPLETION_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17SEARCH_COMPLETION_FINAL\x10\x01\x12\x1d\n" +
+	"\x19SEARCH_COMPLETION_PARTIAL\x10\x02*x\n" +
+	"\x12SearchQueryProfile\x12$\n" +
+	" SEARCH_QUERY_PROFILE_UNSPECIFIED\x10\x00\x12\x1c\n" +
+	"\x18SEARCH_QUERY_PROFILE_RAW\x10\x01\x12\x1e\n" +
+	"\x1aSEARCH_QUERY_PROFILE_SMART\x10\x02*\x8c\x03\n" +
+	"\x18SearchTrackerEventStatus\x12+\n" +
+	"'SEARCH_TRACKER_EVENT_STATUS_UNSPECIFIED\x10\x00\x12'\n" +
+	"#SEARCH_TRACKER_EVENT_STATUS_PENDING\x10\x01\x12'\n" +
+	"#SEARCH_TRACKER_EVENT_STATUS_STARTED\x10\x02\x12)\n" +
+	"%SEARCH_TRACKER_EVENT_STATUS_SUCCEEDED\x10\x03\x12%\n" +
+	"!SEARCH_TRACKER_EVENT_STATUS_EMPTY\x10\x04\x12$\n" +
+	" SEARCH_TRACKER_EVENT_STATUS_LATE\x10\x05\x12&\n" +
+	"\"SEARCH_TRACKER_EVENT_STATUS_FAILED\x10\x06\x12(\n" +
+	"$SEARCH_TRACKER_EVENT_STATUS_CANCELED\x10\a\x12'\n" +
+	"#SEARCH_TRACKER_EVENT_STATUS_SKIPPED\x10\b*\xc3\x01\n" +
 	"\fMoviesSource\x12\x1d\n" +
 	"\x19MOVIES_SOURCE_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dMOVIES_SOURCE_IMDB_MOVIEMETER\x10\x01\x12\x1e\n" +
@@ -7672,7 +8697,7 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\n" +
 	"ApiKeyAuth\x12\x00r\x1f\n" +
 	"\x1d\n" +
-	"\tX-API-Key\x12\fCore API key\x18\x01(\x012\x84\"\n" +
+	"\tX-API-Key\x12\fCore API key\x18\x01(\x012\xaf#\n" +
 	"\vUserService\x12\xaa\x01\n" +
 	"\vGetIndexers\x12 .chill.v4.UserGetIndexersRequest\x1a!.chill.v4.UserGetIndexersResponse\"V\x92ASb\x10\n" +
 	"\x0e\n" +
@@ -7685,7 +8710,13 @@ const file_chill_v4_api_proto_rawDesc = "" +
 	"\n" +
 	"BearerAuth\x12\x00r?\n" +
 	"=\n" +
-	"\rAuthorization\x12(User auth token. Format: Bearer <token>.\x18\x01(\x01\x12\x9c\x01\n" +
+	"\rAuthorization\x12(User auth token. Format: Bearer <token>.\x18\x01(\x01\x12\xa8\x01\n" +
+	"\fSearchStream\x12!.chill.v4.UserSearchStreamRequest\x1a\x1b.chill.v4.SearchStreamEvent\"V\x92ASb\x10\n" +
+	"\x0e\n" +
+	"\n" +
+	"BearerAuth\x12\x00r?\n" +
+	"=\n" +
+	"\rAuthorization\x12(User auth token. Format: Bearer <token>.\x18\x01(\x010\x01\x12\x9c\x01\n" +
 	"\tGetMovies\x12\x1a.chill.v4.GetMoviesRequest\x1a\x1b.chill.v4.GetMoviesResponse\"V\x92ASb\x10\n" +
 	"\x0e\n" +
 	"\n" +
@@ -7847,8 +8878,8 @@ func file_chill_v4_api_proto_rawDescGZIP() []byte {
 	return file_chill_v4_api_proto_rawDescData
 }
 
-var file_chill_v4_api_proto_enumTypes = make([]protoimpl.EnumInfo, 20)
-var file_chill_v4_api_proto_msgTypes = make([]protoimpl.MessageInfo, 88)
+var file_chill_v4_api_proto_enumTypes = make([]protoimpl.EnumInfo, 24)
+var file_chill_v4_api_proto_msgTypes = make([]protoimpl.MessageInfo, 96)
 var file_chill_v4_api_proto_goTypes = []any{
 	(PlaybackDelivery)(0),                    // 0: chill.v4.PlaybackDelivery
 	(PendingReason)(0),                       // 1: chill.v4.PendingReason
@@ -7858,264 +8889,295 @@ var file_chill_v4_api_proto_goTypes = []any{
 	(AudioCodec)(0),                          // 5: chill.v4.AudioCodec
 	(SubtitleFormat)(0),                      // 6: chill.v4.SubtitleFormat
 	(IndexerStatus)(0),                       // 7: chill.v4.IndexerStatus
-	(MoviesSource)(0),                        // 8: chill.v4.MoviesSource
-	(TVShowsSource)(0),                       // 9: chill.v4.TVShowsSource
-	(TVShowStatus)(0),                        // 10: chill.v4.TVShowStatus
-	(ResolutionFilter)(0),                    // 11: chill.v4.ResolutionFilter
-	(CodecFilter)(0),                         // 12: chill.v4.CodecFilter
-	(OtherFilter)(0),                         // 13: chill.v4.OtherFilter
-	(SearchResultDisplayBehavior)(0),         // 14: chill.v4.SearchResultDisplayBehavior
-	(SearchResultTitleBehavior)(0),           // 15: chill.v4.SearchResultTitleBehavior
-	(SortBy)(0),                              // 16: chill.v4.SortBy
-	(SortDirection)(0),                       // 17: chill.v4.SortDirection
-	(CatalogSort)(0),                         // 18: chill.v4.CatalogSort
-	(BingeMediaType)(0),                      // 19: chill.v4.BingeMediaType
-	(*ResolvePlaybackRequest)(nil),           // 20: chill.v4.ResolvePlaybackRequest
-	(*ResolvePlaybackResponse)(nil),          // 21: chill.v4.ResolvePlaybackResponse
-	(*PlaybackReady)(nil),                    // 22: chill.v4.PlaybackReady
-	(*PlaybackPending)(nil),                  // 23: chill.v4.PlaybackPending
-	(*StartPlaybackConversionRequest)(nil),   // 24: chill.v4.StartPlaybackConversionRequest
-	(*StartPlaybackConversionResponse)(nil),  // 25: chill.v4.StartPlaybackConversionResponse
-	(*PlaybackUnavailable)(nil),              // 26: chill.v4.PlaybackUnavailable
-	(*PlaybackUrl)(nil),                      // 27: chill.v4.PlaybackUrl
-	(*PlaybackFormat)(nil),                   // 28: chill.v4.PlaybackFormat
-	(*Subtitle)(nil),                         // 29: chill.v4.Subtitle
-	(*HealthCheckRequest)(nil),               // 30: chill.v4.HealthCheckRequest
-	(*HealthResponse)(nil),                   // 31: chill.v4.HealthResponse
-	(*CoreGetIndexersRequest)(nil),           // 32: chill.v4.CoreGetIndexersRequest
-	(*Indexer)(nil),                          // 33: chill.v4.Indexer
-	(*CoreGetIndexersResponse)(nil),          // 34: chill.v4.CoreGetIndexersResponse
-	(*UserGetIndexersRequest)(nil),           // 35: chill.v4.UserGetIndexersRequest
-	(*UserGetIndexersResponse)(nil),          // 36: chill.v4.UserGetIndexersResponse
-	(*UserIndexer)(nil),                      // 37: chill.v4.UserIndexer
-	(*CoreSearchRequest)(nil),                // 38: chill.v4.CoreSearchRequest
-	(*ReleaseInfo)(nil),                      // 39: chill.v4.ReleaseInfo
-	(*SearchResult)(nil),                     // 40: chill.v4.SearchResult
-	(*SearchResponse)(nil),                   // 41: chill.v4.SearchResponse
-	(*IndexerStat)(nil),                      // 42: chill.v4.IndexerStat
-	(*UserSearchRequest)(nil),                // 43: chill.v4.UserSearchRequest
-	(*GetMoviesBySourceRequest)(nil),         // 44: chill.v4.GetMoviesBySourceRequest
-	(*Movie)(nil),                            // 45: chill.v4.Movie
-	(*GetMoviesBySourceResponse)(nil),        // 46: chill.v4.GetMoviesBySourceResponse
-	(*GetMoviesRequest)(nil),                 // 47: chill.v4.GetMoviesRequest
-	(*GetMoviesResponse)(nil),                // 48: chill.v4.GetMoviesResponse
-	(*TVShow)(nil),                           // 49: chill.v4.TVShow
-	(*GetTVShowsBySourceRequest)(nil),        // 50: chill.v4.GetTVShowsBySourceRequest
-	(*GetTVShowsBySourceResponse)(nil),       // 51: chill.v4.GetTVShowsBySourceResponse
-	(*GetTVShowsRequest)(nil),                // 52: chill.v4.GetTVShowsRequest
-	(*GetTVShowsResponse)(nil),               // 53: chill.v4.GetTVShowsResponse
-	(*TVShowDetail)(nil),                     // 54: chill.v4.TVShowDetail
-	(*TVShowSeason)(nil),                     // 55: chill.v4.TVShowSeason
-	(*TVShowEpisode)(nil),                    // 56: chill.v4.TVShowEpisode
-	(*GetTVShowDetailRequest)(nil),           // 57: chill.v4.GetTVShowDetailRequest
-	(*GetTVShowDetailResponse)(nil),          // 58: chill.v4.GetTVShowDetailResponse
-	(*GetTVShowSeasonRequest)(nil),           // 59: chill.v4.GetTVShowSeasonRequest
-	(*GetTVShowSeasonResponse)(nil),          // 60: chill.v4.GetTVShowSeasonResponse
-	(*TVShowDownload)(nil),                   // 61: chill.v4.TVShowDownload
-	(*GetTVShowEpisodeDownloadRequest)(nil),  // 62: chill.v4.GetTVShowEpisodeDownloadRequest
-	(*GetTVShowEpisodeDownloadResponse)(nil), // 63: chill.v4.GetTVShowEpisodeDownloadResponse
-	(*GetTVShowSeasonDownloadsRequest)(nil),  // 64: chill.v4.GetTVShowSeasonDownloadsRequest
-	(*GetTVShowSeasonDownloadsResponse)(nil), // 65: chill.v4.GetTVShowSeasonDownloadsResponse
-	(*TVShowEpisodeDownloadResult)(nil),      // 66: chill.v4.TVShowEpisodeDownloadResult
-	(*GetUserSettingsRequest)(nil),           // 67: chill.v4.GetUserSettingsRequest
-	(*UserSettings)(nil),                     // 68: chill.v4.UserSettings
-	(*SearchSettings)(nil),                   // 69: chill.v4.SearchSettings
-	(*CatalogSettings)(nil),                  // 70: chill.v4.CatalogSettings
-	(*DownloadSettings)(nil),                 // 71: chill.v4.DownloadSettings
-	(*SaveUserSettingsRequest)(nil),          // 72: chill.v4.SaveUserSettingsRequest
-	(*CatalogOrigin)(nil),                    // 73: chill.v4.CatalogOrigin
-	(*AddTransferRequest)(nil),               // 74: chill.v4.AddTransferRequest
-	(*AddTransferResponse)(nil),              // 75: chill.v4.AddTransferResponse
-	(*GetTransferRequest)(nil),               // 76: chill.v4.GetTransferRequest
-	(*GetTransferResponse)(nil),              // 77: chill.v4.GetTransferResponse
-	(*Transfer)(nil),                         // 78: chill.v4.Transfer
-	(*GetDownloadFolderRequest)(nil),         // 79: chill.v4.GetDownloadFolderRequest
-	(*GetDownloadFolderResponse)(nil),        // 80: chill.v4.GetDownloadFolderResponse
-	(*GetFolderRequest)(nil),                 // 81: chill.v4.GetFolderRequest
-	(*UserFile)(nil),                         // 82: chill.v4.UserFile
-	(*GetFolderResponse)(nil),                // 83: chill.v4.GetFolderResponse
-	(*FindOwnedVideosRequest)(nil),           // 84: chill.v4.FindOwnedVideosRequest
-	(*FindOwnedVideosResponse)(nil),          // 85: chill.v4.FindOwnedVideosResponse
-	(*GetUserProfileRequest)(nil),            // 86: chill.v4.GetUserProfileRequest
-	(*UserProfile)(nil),                      // 87: chill.v4.UserProfile
-	(*BingeItemInput)(nil),                   // 88: chill.v4.BingeItemInput
-	(*BingeItem)(nil),                        // 89: chill.v4.BingeItem
-	(*BingeSummary)(nil),                     // 90: chill.v4.BingeSummary
-	(*Binge)(nil),                            // 91: chill.v4.Binge
-	(*ListBingesRequest)(nil),                // 92: chill.v4.ListBingesRequest
-	(*ListBingesResponse)(nil),               // 93: chill.v4.ListBingesResponse
-	(*GetBingeRequest)(nil),                  // 94: chill.v4.GetBingeRequest
-	(*GetBingeResponse)(nil),                 // 95: chill.v4.GetBingeResponse
-	(*CreateBingeRequest)(nil),               // 96: chill.v4.CreateBingeRequest
-	(*CreateBingeResponse)(nil),              // 97: chill.v4.CreateBingeResponse
-	(*UpdateBingeRequest)(nil),               // 98: chill.v4.UpdateBingeRequest
-	(*UpdateBingeResponse)(nil),              // 99: chill.v4.UpdateBingeResponse
-	(*DeleteBingeRequest)(nil),               // 100: chill.v4.DeleteBingeRequest
-	(*DeleteBingeResponse)(nil),              // 101: chill.v4.DeleteBingeResponse
-	(*BingeItemsUnresolved)(nil),             // 102: chill.v4.BingeItemsUnresolved
-	(*SetBingeCuratorNameRequest)(nil),       // 103: chill.v4.SetBingeCuratorNameRequest
-	(*SetBingeCuratorNameResponse)(nil),      // 104: chill.v4.SetBingeCuratorNameResponse
-	(*SearchBingeTitlesRequest)(nil),         // 105: chill.v4.SearchBingeTitlesRequest
-	(*BingeTitleMatch)(nil),                  // 106: chill.v4.BingeTitleMatch
-	(*SearchBingeTitlesResponse)(nil),        // 107: chill.v4.SearchBingeTitlesResponse
-	(*timestamppb.Timestamp)(nil),            // 108: google.protobuf.Timestamp
+	(SearchWait)(0),                          // 8: chill.v4.SearchWait
+	(SearchCompletion)(0),                    // 9: chill.v4.SearchCompletion
+	(SearchQueryProfile)(0),                  // 10: chill.v4.SearchQueryProfile
+	(SearchTrackerEventStatus)(0),            // 11: chill.v4.SearchTrackerEventStatus
+	(MoviesSource)(0),                        // 12: chill.v4.MoviesSource
+	(TVShowsSource)(0),                       // 13: chill.v4.TVShowsSource
+	(TVShowStatus)(0),                        // 14: chill.v4.TVShowStatus
+	(ResolutionFilter)(0),                    // 15: chill.v4.ResolutionFilter
+	(CodecFilter)(0),                         // 16: chill.v4.CodecFilter
+	(OtherFilter)(0),                         // 17: chill.v4.OtherFilter
+	(SearchResultDisplayBehavior)(0),         // 18: chill.v4.SearchResultDisplayBehavior
+	(SearchResultTitleBehavior)(0),           // 19: chill.v4.SearchResultTitleBehavior
+	(SortBy)(0),                              // 20: chill.v4.SortBy
+	(SortDirection)(0),                       // 21: chill.v4.SortDirection
+	(CatalogSort)(0),                         // 22: chill.v4.CatalogSort
+	(BingeMediaType)(0),                      // 23: chill.v4.BingeMediaType
+	(*ResolvePlaybackRequest)(nil),           // 24: chill.v4.ResolvePlaybackRequest
+	(*ResolvePlaybackResponse)(nil),          // 25: chill.v4.ResolvePlaybackResponse
+	(*PlaybackReady)(nil),                    // 26: chill.v4.PlaybackReady
+	(*PlaybackPending)(nil),                  // 27: chill.v4.PlaybackPending
+	(*StartPlaybackConversionRequest)(nil),   // 28: chill.v4.StartPlaybackConversionRequest
+	(*StartPlaybackConversionResponse)(nil),  // 29: chill.v4.StartPlaybackConversionResponse
+	(*PlaybackUnavailable)(nil),              // 30: chill.v4.PlaybackUnavailable
+	(*PlaybackUrl)(nil),                      // 31: chill.v4.PlaybackUrl
+	(*PlaybackFormat)(nil),                   // 32: chill.v4.PlaybackFormat
+	(*Subtitle)(nil),                         // 33: chill.v4.Subtitle
+	(*HealthCheckRequest)(nil),               // 34: chill.v4.HealthCheckRequest
+	(*HealthResponse)(nil),                   // 35: chill.v4.HealthResponse
+	(*CoreGetIndexersRequest)(nil),           // 36: chill.v4.CoreGetIndexersRequest
+	(*Indexer)(nil),                          // 37: chill.v4.Indexer
+	(*CoreGetIndexersResponse)(nil),          // 38: chill.v4.CoreGetIndexersResponse
+	(*UserGetIndexersRequest)(nil),           // 39: chill.v4.UserGetIndexersRequest
+	(*UserGetIndexersResponse)(nil),          // 40: chill.v4.UserGetIndexersResponse
+	(*UserIndexer)(nil),                      // 41: chill.v4.UserIndexer
+	(*CoreSearchRequest)(nil),                // 42: chill.v4.CoreSearchRequest
+	(*ReleaseInfo)(nil),                      // 43: chill.v4.ReleaseInfo
+	(*SearchResult)(nil),                     // 44: chill.v4.SearchResult
+	(*SearchResponse)(nil),                   // 45: chill.v4.SearchResponse
+	(*IndexerStat)(nil),                      // 46: chill.v4.IndexerStat
+	(*UserSearchRequest)(nil),                // 47: chill.v4.UserSearchRequest
+	(*UserSearchStreamRequest)(nil),          // 48: chill.v4.UserSearchStreamRequest
+	(*SearchStreamEvent)(nil),                // 49: chill.v4.SearchStreamEvent
+	(*SearchStreamStarted)(nil),              // 50: chill.v4.SearchStreamStarted
+	(*SearchStreamTracker)(nil),              // 51: chill.v4.SearchStreamTracker
+	(*SearchStreamPreviewReady)(nil),         // 52: chill.v4.SearchStreamPreviewReady
+	(*SearchStreamFailure)(nil),              // 53: chill.v4.SearchStreamFailure
+	(*SearchStreamDone)(nil),                 // 54: chill.v4.SearchStreamDone
+	(*SearchStreamError)(nil),                // 55: chill.v4.SearchStreamError
+	(*GetMoviesBySourceRequest)(nil),         // 56: chill.v4.GetMoviesBySourceRequest
+	(*Movie)(nil),                            // 57: chill.v4.Movie
+	(*GetMoviesBySourceResponse)(nil),        // 58: chill.v4.GetMoviesBySourceResponse
+	(*GetMoviesRequest)(nil),                 // 59: chill.v4.GetMoviesRequest
+	(*GetMoviesResponse)(nil),                // 60: chill.v4.GetMoviesResponse
+	(*TVShow)(nil),                           // 61: chill.v4.TVShow
+	(*GetTVShowsBySourceRequest)(nil),        // 62: chill.v4.GetTVShowsBySourceRequest
+	(*GetTVShowsBySourceResponse)(nil),       // 63: chill.v4.GetTVShowsBySourceResponse
+	(*GetTVShowsRequest)(nil),                // 64: chill.v4.GetTVShowsRequest
+	(*GetTVShowsResponse)(nil),               // 65: chill.v4.GetTVShowsResponse
+	(*TVShowDetail)(nil),                     // 66: chill.v4.TVShowDetail
+	(*TVShowSeason)(nil),                     // 67: chill.v4.TVShowSeason
+	(*TVShowEpisode)(nil),                    // 68: chill.v4.TVShowEpisode
+	(*GetTVShowDetailRequest)(nil),           // 69: chill.v4.GetTVShowDetailRequest
+	(*GetTVShowDetailResponse)(nil),          // 70: chill.v4.GetTVShowDetailResponse
+	(*GetTVShowSeasonRequest)(nil),           // 71: chill.v4.GetTVShowSeasonRequest
+	(*GetTVShowSeasonResponse)(nil),          // 72: chill.v4.GetTVShowSeasonResponse
+	(*TVShowDownload)(nil),                   // 73: chill.v4.TVShowDownload
+	(*GetTVShowEpisodeDownloadRequest)(nil),  // 74: chill.v4.GetTVShowEpisodeDownloadRequest
+	(*GetTVShowEpisodeDownloadResponse)(nil), // 75: chill.v4.GetTVShowEpisodeDownloadResponse
+	(*GetTVShowSeasonDownloadsRequest)(nil),  // 76: chill.v4.GetTVShowSeasonDownloadsRequest
+	(*GetTVShowSeasonDownloadsResponse)(nil), // 77: chill.v4.GetTVShowSeasonDownloadsResponse
+	(*TVShowEpisodeDownloadResult)(nil),      // 78: chill.v4.TVShowEpisodeDownloadResult
+	(*GetUserSettingsRequest)(nil),           // 79: chill.v4.GetUserSettingsRequest
+	(*UserSettings)(nil),                     // 80: chill.v4.UserSettings
+	(*SearchSettings)(nil),                   // 81: chill.v4.SearchSettings
+	(*CatalogSettings)(nil),                  // 82: chill.v4.CatalogSettings
+	(*DownloadSettings)(nil),                 // 83: chill.v4.DownloadSettings
+	(*SaveUserSettingsRequest)(nil),          // 84: chill.v4.SaveUserSettingsRequest
+	(*CatalogOrigin)(nil),                    // 85: chill.v4.CatalogOrigin
+	(*AddTransferRequest)(nil),               // 86: chill.v4.AddTransferRequest
+	(*AddTransferResponse)(nil),              // 87: chill.v4.AddTransferResponse
+	(*GetTransferRequest)(nil),               // 88: chill.v4.GetTransferRequest
+	(*GetTransferResponse)(nil),              // 89: chill.v4.GetTransferResponse
+	(*Transfer)(nil),                         // 90: chill.v4.Transfer
+	(*GetDownloadFolderRequest)(nil),         // 91: chill.v4.GetDownloadFolderRequest
+	(*GetDownloadFolderResponse)(nil),        // 92: chill.v4.GetDownloadFolderResponse
+	(*GetFolderRequest)(nil),                 // 93: chill.v4.GetFolderRequest
+	(*UserFile)(nil),                         // 94: chill.v4.UserFile
+	(*GetFolderResponse)(nil),                // 95: chill.v4.GetFolderResponse
+	(*FindOwnedVideosRequest)(nil),           // 96: chill.v4.FindOwnedVideosRequest
+	(*FindOwnedVideosResponse)(nil),          // 97: chill.v4.FindOwnedVideosResponse
+	(*GetUserProfileRequest)(nil),            // 98: chill.v4.GetUserProfileRequest
+	(*UserProfile)(nil),                      // 99: chill.v4.UserProfile
+	(*BingeItemInput)(nil),                   // 100: chill.v4.BingeItemInput
+	(*BingeItem)(nil),                        // 101: chill.v4.BingeItem
+	(*BingeSummary)(nil),                     // 102: chill.v4.BingeSummary
+	(*Binge)(nil),                            // 103: chill.v4.Binge
+	(*ListBingesRequest)(nil),                // 104: chill.v4.ListBingesRequest
+	(*ListBingesResponse)(nil),               // 105: chill.v4.ListBingesResponse
+	(*GetBingeRequest)(nil),                  // 106: chill.v4.GetBingeRequest
+	(*GetBingeResponse)(nil),                 // 107: chill.v4.GetBingeResponse
+	(*CreateBingeRequest)(nil),               // 108: chill.v4.CreateBingeRequest
+	(*CreateBingeResponse)(nil),              // 109: chill.v4.CreateBingeResponse
+	(*UpdateBingeRequest)(nil),               // 110: chill.v4.UpdateBingeRequest
+	(*UpdateBingeResponse)(nil),              // 111: chill.v4.UpdateBingeResponse
+	(*DeleteBingeRequest)(nil),               // 112: chill.v4.DeleteBingeRequest
+	(*DeleteBingeResponse)(nil),              // 113: chill.v4.DeleteBingeResponse
+	(*BingeItemsUnresolved)(nil),             // 114: chill.v4.BingeItemsUnresolved
+	(*SetBingeCuratorNameRequest)(nil),       // 115: chill.v4.SetBingeCuratorNameRequest
+	(*SetBingeCuratorNameResponse)(nil),      // 116: chill.v4.SetBingeCuratorNameResponse
+	(*SearchBingeTitlesRequest)(nil),         // 117: chill.v4.SearchBingeTitlesRequest
+	(*BingeTitleMatch)(nil),                  // 118: chill.v4.BingeTitleMatch
+	(*SearchBingeTitlesResponse)(nil),        // 119: chill.v4.SearchBingeTitlesResponse
+	(*timestamppb.Timestamp)(nil),            // 120: google.protobuf.Timestamp
 }
 var file_chill_v4_api_proto_depIdxs = []int32{
 	0,   // 0: chill.v4.ResolvePlaybackRequest.delivery:type_name -> chill.v4.PlaybackDelivery
-	22,  // 1: chill.v4.ResolvePlaybackResponse.ready:type_name -> chill.v4.PlaybackReady
-	23,  // 2: chill.v4.ResolvePlaybackResponse.pending:type_name -> chill.v4.PlaybackPending
-	26,  // 3: chill.v4.ResolvePlaybackResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
-	27,  // 4: chill.v4.PlaybackReady.media:type_name -> chill.v4.PlaybackUrl
-	28,  // 5: chill.v4.PlaybackReady.format:type_name -> chill.v4.PlaybackFormat
-	29,  // 6: chill.v4.PlaybackReady.subtitles:type_name -> chill.v4.Subtitle
+	26,  // 1: chill.v4.ResolvePlaybackResponse.ready:type_name -> chill.v4.PlaybackReady
+	27,  // 2: chill.v4.ResolvePlaybackResponse.pending:type_name -> chill.v4.PlaybackPending
+	30,  // 3: chill.v4.ResolvePlaybackResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
+	31,  // 4: chill.v4.PlaybackReady.media:type_name -> chill.v4.PlaybackUrl
+	32,  // 5: chill.v4.PlaybackReady.format:type_name -> chill.v4.PlaybackFormat
+	33,  // 6: chill.v4.PlaybackReady.subtitles:type_name -> chill.v4.Subtitle
 	1,   // 7: chill.v4.PlaybackPending.reason:type_name -> chill.v4.PendingReason
-	23,  // 8: chill.v4.StartPlaybackConversionResponse.pending:type_name -> chill.v4.PlaybackPending
-	26,  // 9: chill.v4.StartPlaybackConversionResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
+	27,  // 8: chill.v4.StartPlaybackConversionResponse.pending:type_name -> chill.v4.PlaybackPending
+	30,  // 9: chill.v4.StartPlaybackConversionResponse.unavailable:type_name -> chill.v4.PlaybackUnavailable
 	2,   // 10: chill.v4.PlaybackUnavailable.reason:type_name -> chill.v4.UnavailableReason
-	108, // 11: chill.v4.PlaybackUrl.expires_at:type_name -> google.protobuf.Timestamp
+	120, // 11: chill.v4.PlaybackUrl.expires_at:type_name -> google.protobuf.Timestamp
 	3,   // 12: chill.v4.PlaybackFormat.container:type_name -> chill.v4.Container
 	4,   // 13: chill.v4.PlaybackFormat.video_codec:type_name -> chill.v4.VideoCodec
 	5,   // 14: chill.v4.PlaybackFormat.audio_codec:type_name -> chill.v4.AudioCodec
 	6,   // 15: chill.v4.Subtitle.format:type_name -> chill.v4.SubtitleFormat
-	27,  // 16: chill.v4.Subtitle.source:type_name -> chill.v4.PlaybackUrl
+	31,  // 16: chill.v4.Subtitle.source:type_name -> chill.v4.PlaybackUrl
 	7,   // 17: chill.v4.Indexer.status:type_name -> chill.v4.IndexerStatus
-	33,  // 18: chill.v4.CoreGetIndexersResponse.indexers:type_name -> chill.v4.Indexer
-	37,  // 19: chill.v4.UserGetIndexersResponse.indexers:type_name -> chill.v4.UserIndexer
+	37,  // 18: chill.v4.CoreGetIndexersResponse.indexers:type_name -> chill.v4.Indexer
+	41,  // 19: chill.v4.UserGetIndexersResponse.indexers:type_name -> chill.v4.UserIndexer
 	7,   // 20: chill.v4.UserIndexer.status:type_name -> chill.v4.IndexerStatus
-	39,  // 21: chill.v4.SearchResult.release_info:type_name -> chill.v4.ReleaseInfo
-	40,  // 22: chill.v4.SearchResponse.results:type_name -> chill.v4.SearchResult
-	42,  // 23: chill.v4.SearchResponse.indexer_stats:type_name -> chill.v4.IndexerStat
-	8,   // 24: chill.v4.GetMoviesBySourceRequest.source:type_name -> chill.v4.MoviesSource
-	8,   // 25: chill.v4.Movie.source:type_name -> chill.v4.MoviesSource
-	8,   // 26: chill.v4.GetMoviesBySourceResponse.source:type_name -> chill.v4.MoviesSource
-	45,  // 27: chill.v4.GetMoviesBySourceResponse.movies:type_name -> chill.v4.Movie
-	8,   // 28: chill.v4.GetMoviesResponse.source:type_name -> chill.v4.MoviesSource
-	45,  // 29: chill.v4.GetMoviesResponse.movies:type_name -> chill.v4.Movie
-	9,   // 30: chill.v4.TVShow.source:type_name -> chill.v4.TVShowsSource
-	10,  // 31: chill.v4.TVShow.status:type_name -> chill.v4.TVShowStatus
-	9,   // 32: chill.v4.GetTVShowsBySourceRequest.source:type_name -> chill.v4.TVShowsSource
-	9,   // 33: chill.v4.GetTVShowsBySourceResponse.source:type_name -> chill.v4.TVShowsSource
-	49,  // 34: chill.v4.GetTVShowsBySourceResponse.shows:type_name -> chill.v4.TVShow
-	9,   // 35: chill.v4.GetTVShowsRequest.source:type_name -> chill.v4.TVShowsSource
-	9,   // 36: chill.v4.GetTVShowsResponse.source:type_name -> chill.v4.TVShowsSource
-	49,  // 37: chill.v4.GetTVShowsResponse.shows:type_name -> chill.v4.TVShow
-	10,  // 38: chill.v4.TVShowDetail.status:type_name -> chill.v4.TVShowStatus
-	54,  // 39: chill.v4.GetTVShowDetailResponse.show:type_name -> chill.v4.TVShowDetail
-	55,  // 40: chill.v4.GetTVShowDetailResponse.seasons:type_name -> chill.v4.TVShowSeason
-	55,  // 41: chill.v4.GetTVShowSeasonResponse.season:type_name -> chill.v4.TVShowSeason
-	56,  // 42: chill.v4.GetTVShowSeasonResponse.episodes:type_name -> chill.v4.TVShowEpisode
-	61,  // 43: chill.v4.GetTVShowEpisodeDownloadResponse.download:type_name -> chill.v4.TVShowDownload
-	61,  // 44: chill.v4.GetTVShowSeasonDownloadsResponse.season_pack:type_name -> chill.v4.TVShowDownload
-	66,  // 45: chill.v4.GetTVShowSeasonDownloadsResponse.episodes:type_name -> chill.v4.TVShowEpisodeDownloadResult
-	61,  // 46: chill.v4.TVShowEpisodeDownloadResult.download:type_name -> chill.v4.TVShowDownload
-	69,  // 47: chill.v4.UserSettings.search:type_name -> chill.v4.SearchSettings
-	70,  // 48: chill.v4.UserSettings.catalog:type_name -> chill.v4.CatalogSettings
-	71,  // 49: chill.v4.UserSettings.download:type_name -> chill.v4.DownloadSettings
-	12,  // 50: chill.v4.SearchSettings.codec_filters:type_name -> chill.v4.CodecFilter
-	13,  // 51: chill.v4.SearchSettings.other_filters:type_name -> chill.v4.OtherFilter
-	11,  // 52: chill.v4.SearchSettings.resolution_filters:type_name -> chill.v4.ResolutionFilter
-	14,  // 53: chill.v4.SearchSettings.search_result_display_behavior:type_name -> chill.v4.SearchResultDisplayBehavior
-	15,  // 54: chill.v4.SearchSettings.search_result_title_behavior:type_name -> chill.v4.SearchResultTitleBehavior
-	16,  // 55: chill.v4.SearchSettings.sort_by:type_name -> chill.v4.SortBy
-	17,  // 56: chill.v4.SearchSettings.sort_direction:type_name -> chill.v4.SortDirection
-	8,   // 57: chill.v4.CatalogSettings.movies_source:type_name -> chill.v4.MoviesSource
-	9,   // 58: chill.v4.CatalogSettings.tv_shows_source:type_name -> chill.v4.TVShowsSource
-	18,  // 59: chill.v4.CatalogSettings.movies_sort:type_name -> chill.v4.CatalogSort
-	18,  // 60: chill.v4.CatalogSettings.tv_shows_sort:type_name -> chill.v4.CatalogSort
-	18,  // 61: chill.v4.CatalogSettings.sort:type_name -> chill.v4.CatalogSort
-	68,  // 62: chill.v4.SaveUserSettingsRequest.settings:type_name -> chill.v4.UserSettings
-	8,   // 63: chill.v4.CatalogOrigin.movies_source:type_name -> chill.v4.MoviesSource
-	9,   // 64: chill.v4.CatalogOrigin.tv_shows_source:type_name -> chill.v4.TVShowsSource
-	19,  // 65: chill.v4.CatalogOrigin.binge_media_type:type_name -> chill.v4.BingeMediaType
-	73,  // 66: chill.v4.AddTransferRequest.catalog_origin:type_name -> chill.v4.CatalogOrigin
-	78,  // 67: chill.v4.AddTransferResponse.transfer:type_name -> chill.v4.Transfer
-	78,  // 68: chill.v4.GetTransferResponse.transfer:type_name -> chill.v4.Transfer
-	82,  // 69: chill.v4.GetDownloadFolderResponse.folder:type_name -> chill.v4.UserFile
-	39,  // 70: chill.v4.UserFile.release_info:type_name -> chill.v4.ReleaseInfo
-	82,  // 71: chill.v4.GetFolderResponse.parent:type_name -> chill.v4.UserFile
-	82,  // 72: chill.v4.GetFolderResponse.files:type_name -> chill.v4.UserFile
-	82,  // 73: chill.v4.FindOwnedVideosResponse.videos:type_name -> chill.v4.UserFile
-	19,  // 74: chill.v4.BingeItem.media_type:type_name -> chill.v4.BingeMediaType
-	108, // 75: chill.v4.BingeSummary.created_at:type_name -> google.protobuf.Timestamp
-	108, // 76: chill.v4.BingeSummary.updated_at:type_name -> google.protobuf.Timestamp
-	89,  // 77: chill.v4.Binge.items:type_name -> chill.v4.BingeItem
-	108, // 78: chill.v4.Binge.created_at:type_name -> google.protobuf.Timestamp
-	108, // 79: chill.v4.Binge.updated_at:type_name -> google.protobuf.Timestamp
-	90,  // 80: chill.v4.ListBingesResponse.binges:type_name -> chill.v4.BingeSummary
-	91,  // 81: chill.v4.ListBingesResponse.latest:type_name -> chill.v4.Binge
-	91,  // 82: chill.v4.GetBingeResponse.binge:type_name -> chill.v4.Binge
-	88,  // 83: chill.v4.CreateBingeRequest.items:type_name -> chill.v4.BingeItemInput
-	91,  // 84: chill.v4.CreateBingeResponse.binge:type_name -> chill.v4.Binge
-	88,  // 85: chill.v4.UpdateBingeRequest.items:type_name -> chill.v4.BingeItemInput
-	108, // 86: chill.v4.UpdateBingeRequest.expected_updated_at:type_name -> google.protobuf.Timestamp
-	91,  // 87: chill.v4.UpdateBingeResponse.binge:type_name -> chill.v4.Binge
-	19,  // 88: chill.v4.BingeTitleMatch.media_type:type_name -> chill.v4.BingeMediaType
-	106, // 89: chill.v4.SearchBingeTitlesResponse.matches:type_name -> chill.v4.BingeTitleMatch
-	30,  // 90: chill.v4.CoreService.HealthCheck:input_type -> chill.v4.HealthCheckRequest
-	32,  // 91: chill.v4.CoreService.GetIndexers:input_type -> chill.v4.CoreGetIndexersRequest
-	38,  // 92: chill.v4.CoreService.Search:input_type -> chill.v4.CoreSearchRequest
-	44,  // 93: chill.v4.CoreService.GetMoviesBySource:input_type -> chill.v4.GetMoviesBySourceRequest
-	50,  // 94: chill.v4.CoreService.GetTVShowsBySource:input_type -> chill.v4.GetTVShowsBySourceRequest
-	35,  // 95: chill.v4.UserService.GetIndexers:input_type -> chill.v4.UserGetIndexersRequest
-	43,  // 96: chill.v4.UserService.Search:input_type -> chill.v4.UserSearchRequest
-	47,  // 97: chill.v4.UserService.GetMovies:input_type -> chill.v4.GetMoviesRequest
-	52,  // 98: chill.v4.UserService.GetTVShows:input_type -> chill.v4.GetTVShowsRequest
-	57,  // 99: chill.v4.UserService.GetTVShowDetail:input_type -> chill.v4.GetTVShowDetailRequest
-	59,  // 100: chill.v4.UserService.GetTVShowSeason:input_type -> chill.v4.GetTVShowSeasonRequest
-	62,  // 101: chill.v4.UserService.GetTVShowEpisodeDownload:input_type -> chill.v4.GetTVShowEpisodeDownloadRequest
-	64,  // 102: chill.v4.UserService.GetTVShowSeasonDownloads:input_type -> chill.v4.GetTVShowSeasonDownloadsRequest
-	67,  // 103: chill.v4.UserService.GetUserSettings:input_type -> chill.v4.GetUserSettingsRequest
-	72,  // 104: chill.v4.UserService.SaveUserSettings:input_type -> chill.v4.SaveUserSettingsRequest
-	74,  // 105: chill.v4.UserService.AddTransfer:input_type -> chill.v4.AddTransferRequest
-	76,  // 106: chill.v4.UserService.GetTransfer:input_type -> chill.v4.GetTransferRequest
-	79,  // 107: chill.v4.UserService.GetDownloadFolder:input_type -> chill.v4.GetDownloadFolderRequest
-	81,  // 108: chill.v4.UserService.GetFolder:input_type -> chill.v4.GetFolderRequest
-	84,  // 109: chill.v4.UserService.FindOwnedVideos:input_type -> chill.v4.FindOwnedVideosRequest
-	20,  // 110: chill.v4.UserService.ResolvePlayback:input_type -> chill.v4.ResolvePlaybackRequest
-	24,  // 111: chill.v4.UserService.StartPlaybackConversion:input_type -> chill.v4.StartPlaybackConversionRequest
-	86,  // 112: chill.v4.UserService.GetUserProfile:input_type -> chill.v4.GetUserProfileRequest
-	92,  // 113: chill.v4.UserService.ListBinges:input_type -> chill.v4.ListBingesRequest
-	94,  // 114: chill.v4.UserService.GetBinge:input_type -> chill.v4.GetBingeRequest
-	96,  // 115: chill.v4.UserService.CreateBinge:input_type -> chill.v4.CreateBingeRequest
-	98,  // 116: chill.v4.UserService.UpdateBinge:input_type -> chill.v4.UpdateBingeRequest
-	100, // 117: chill.v4.UserService.DeleteBinge:input_type -> chill.v4.DeleteBingeRequest
-	103, // 118: chill.v4.UserService.SetBingeCuratorName:input_type -> chill.v4.SetBingeCuratorNameRequest
-	105, // 119: chill.v4.UserService.SearchBingeTitles:input_type -> chill.v4.SearchBingeTitlesRequest
-	31,  // 120: chill.v4.CoreService.HealthCheck:output_type -> chill.v4.HealthResponse
-	34,  // 121: chill.v4.CoreService.GetIndexers:output_type -> chill.v4.CoreGetIndexersResponse
-	41,  // 122: chill.v4.CoreService.Search:output_type -> chill.v4.SearchResponse
-	46,  // 123: chill.v4.CoreService.GetMoviesBySource:output_type -> chill.v4.GetMoviesBySourceResponse
-	51,  // 124: chill.v4.CoreService.GetTVShowsBySource:output_type -> chill.v4.GetTVShowsBySourceResponse
-	36,  // 125: chill.v4.UserService.GetIndexers:output_type -> chill.v4.UserGetIndexersResponse
-	41,  // 126: chill.v4.UserService.Search:output_type -> chill.v4.SearchResponse
-	48,  // 127: chill.v4.UserService.GetMovies:output_type -> chill.v4.GetMoviesResponse
-	53,  // 128: chill.v4.UserService.GetTVShows:output_type -> chill.v4.GetTVShowsResponse
-	58,  // 129: chill.v4.UserService.GetTVShowDetail:output_type -> chill.v4.GetTVShowDetailResponse
-	60,  // 130: chill.v4.UserService.GetTVShowSeason:output_type -> chill.v4.GetTVShowSeasonResponse
-	63,  // 131: chill.v4.UserService.GetTVShowEpisodeDownload:output_type -> chill.v4.GetTVShowEpisodeDownloadResponse
-	65,  // 132: chill.v4.UserService.GetTVShowSeasonDownloads:output_type -> chill.v4.GetTVShowSeasonDownloadsResponse
-	68,  // 133: chill.v4.UserService.GetUserSettings:output_type -> chill.v4.UserSettings
-	68,  // 134: chill.v4.UserService.SaveUserSettings:output_type -> chill.v4.UserSettings
-	75,  // 135: chill.v4.UserService.AddTransfer:output_type -> chill.v4.AddTransferResponse
-	77,  // 136: chill.v4.UserService.GetTransfer:output_type -> chill.v4.GetTransferResponse
-	80,  // 137: chill.v4.UserService.GetDownloadFolder:output_type -> chill.v4.GetDownloadFolderResponse
-	83,  // 138: chill.v4.UserService.GetFolder:output_type -> chill.v4.GetFolderResponse
-	85,  // 139: chill.v4.UserService.FindOwnedVideos:output_type -> chill.v4.FindOwnedVideosResponse
-	21,  // 140: chill.v4.UserService.ResolvePlayback:output_type -> chill.v4.ResolvePlaybackResponse
-	25,  // 141: chill.v4.UserService.StartPlaybackConversion:output_type -> chill.v4.StartPlaybackConversionResponse
-	87,  // 142: chill.v4.UserService.GetUserProfile:output_type -> chill.v4.UserProfile
-	93,  // 143: chill.v4.UserService.ListBinges:output_type -> chill.v4.ListBingesResponse
-	95,  // 144: chill.v4.UserService.GetBinge:output_type -> chill.v4.GetBingeResponse
-	97,  // 145: chill.v4.UserService.CreateBinge:output_type -> chill.v4.CreateBingeResponse
-	99,  // 146: chill.v4.UserService.UpdateBinge:output_type -> chill.v4.UpdateBingeResponse
-	101, // 147: chill.v4.UserService.DeleteBinge:output_type -> chill.v4.DeleteBingeResponse
-	104, // 148: chill.v4.UserService.SetBingeCuratorName:output_type -> chill.v4.SetBingeCuratorNameResponse
-	107, // 149: chill.v4.UserService.SearchBingeTitles:output_type -> chill.v4.SearchBingeTitlesResponse
-	120, // [120:150] is the sub-list for method output_type
-	90,  // [90:120] is the sub-list for method input_type
-	90,  // [90:90] is the sub-list for extension type_name
-	90,  // [90:90] is the sub-list for extension extendee
-	0,   // [0:90] is the sub-list for field type_name
+	8,   // 21: chill.v4.CoreSearchRequest.wait:type_name -> chill.v4.SearchWait
+	43,  // 22: chill.v4.SearchResult.release_info:type_name -> chill.v4.ReleaseInfo
+	44,  // 23: chill.v4.SearchResponse.results:type_name -> chill.v4.SearchResult
+	46,  // 24: chill.v4.SearchResponse.indexer_stats:type_name -> chill.v4.IndexerStat
+	9,   // 25: chill.v4.SearchResponse.completion:type_name -> chill.v4.SearchCompletion
+	8,   // 26: chill.v4.UserSearchRequest.wait:type_name -> chill.v4.SearchWait
+	50,  // 27: chill.v4.SearchStreamEvent.started:type_name -> chill.v4.SearchStreamStarted
+	51,  // 28: chill.v4.SearchStreamEvent.tracker:type_name -> chill.v4.SearchStreamTracker
+	52,  // 29: chill.v4.SearchStreamEvent.preview_ready:type_name -> chill.v4.SearchStreamPreviewReady
+	54,  // 30: chill.v4.SearchStreamEvent.done:type_name -> chill.v4.SearchStreamDone
+	55,  // 31: chill.v4.SearchStreamEvent.error:type_name -> chill.v4.SearchStreamError
+	10,  // 32: chill.v4.SearchStreamStarted.query_profile:type_name -> chill.v4.SearchQueryProfile
+	11,  // 33: chill.v4.SearchStreamTracker.status:type_name -> chill.v4.SearchTrackerEventStatus
+	44,  // 34: chill.v4.SearchStreamTracker.results:type_name -> chill.v4.SearchResult
+	46,  // 35: chill.v4.SearchStreamTracker.stat:type_name -> chill.v4.IndexerStat
+	9,   // 36: chill.v4.SearchStreamDone.completion:type_name -> chill.v4.SearchCompletion
+	46,  // 37: chill.v4.SearchStreamDone.indexer_stats:type_name -> chill.v4.IndexerStat
+	53,  // 38: chill.v4.SearchStreamError.failure:type_name -> chill.v4.SearchStreamFailure
+	9,   // 39: chill.v4.SearchStreamError.completion:type_name -> chill.v4.SearchCompletion
+	46,  // 40: chill.v4.SearchStreamError.indexer_stats:type_name -> chill.v4.IndexerStat
+	12,  // 41: chill.v4.GetMoviesBySourceRequest.source:type_name -> chill.v4.MoviesSource
+	12,  // 42: chill.v4.Movie.source:type_name -> chill.v4.MoviesSource
+	12,  // 43: chill.v4.GetMoviesBySourceResponse.source:type_name -> chill.v4.MoviesSource
+	57,  // 44: chill.v4.GetMoviesBySourceResponse.movies:type_name -> chill.v4.Movie
+	12,  // 45: chill.v4.GetMoviesResponse.source:type_name -> chill.v4.MoviesSource
+	57,  // 46: chill.v4.GetMoviesResponse.movies:type_name -> chill.v4.Movie
+	13,  // 47: chill.v4.TVShow.source:type_name -> chill.v4.TVShowsSource
+	14,  // 48: chill.v4.TVShow.status:type_name -> chill.v4.TVShowStatus
+	13,  // 49: chill.v4.GetTVShowsBySourceRequest.source:type_name -> chill.v4.TVShowsSource
+	13,  // 50: chill.v4.GetTVShowsBySourceResponse.source:type_name -> chill.v4.TVShowsSource
+	61,  // 51: chill.v4.GetTVShowsBySourceResponse.shows:type_name -> chill.v4.TVShow
+	13,  // 52: chill.v4.GetTVShowsRequest.source:type_name -> chill.v4.TVShowsSource
+	13,  // 53: chill.v4.GetTVShowsResponse.source:type_name -> chill.v4.TVShowsSource
+	61,  // 54: chill.v4.GetTVShowsResponse.shows:type_name -> chill.v4.TVShow
+	14,  // 55: chill.v4.TVShowDetail.status:type_name -> chill.v4.TVShowStatus
+	66,  // 56: chill.v4.GetTVShowDetailResponse.show:type_name -> chill.v4.TVShowDetail
+	67,  // 57: chill.v4.GetTVShowDetailResponse.seasons:type_name -> chill.v4.TVShowSeason
+	67,  // 58: chill.v4.GetTVShowSeasonResponse.season:type_name -> chill.v4.TVShowSeason
+	68,  // 59: chill.v4.GetTVShowSeasonResponse.episodes:type_name -> chill.v4.TVShowEpisode
+	73,  // 60: chill.v4.GetTVShowEpisodeDownloadResponse.download:type_name -> chill.v4.TVShowDownload
+	73,  // 61: chill.v4.GetTVShowSeasonDownloadsResponse.season_pack:type_name -> chill.v4.TVShowDownload
+	78,  // 62: chill.v4.GetTVShowSeasonDownloadsResponse.episodes:type_name -> chill.v4.TVShowEpisodeDownloadResult
+	73,  // 63: chill.v4.TVShowEpisodeDownloadResult.download:type_name -> chill.v4.TVShowDownload
+	81,  // 64: chill.v4.UserSettings.search:type_name -> chill.v4.SearchSettings
+	82,  // 65: chill.v4.UserSettings.catalog:type_name -> chill.v4.CatalogSettings
+	83,  // 66: chill.v4.UserSettings.download:type_name -> chill.v4.DownloadSettings
+	16,  // 67: chill.v4.SearchSettings.codec_filters:type_name -> chill.v4.CodecFilter
+	17,  // 68: chill.v4.SearchSettings.other_filters:type_name -> chill.v4.OtherFilter
+	15,  // 69: chill.v4.SearchSettings.resolution_filters:type_name -> chill.v4.ResolutionFilter
+	18,  // 70: chill.v4.SearchSettings.search_result_display_behavior:type_name -> chill.v4.SearchResultDisplayBehavior
+	19,  // 71: chill.v4.SearchSettings.search_result_title_behavior:type_name -> chill.v4.SearchResultTitleBehavior
+	20,  // 72: chill.v4.SearchSettings.sort_by:type_name -> chill.v4.SortBy
+	21,  // 73: chill.v4.SearchSettings.sort_direction:type_name -> chill.v4.SortDirection
+	12,  // 74: chill.v4.CatalogSettings.movies_source:type_name -> chill.v4.MoviesSource
+	13,  // 75: chill.v4.CatalogSettings.tv_shows_source:type_name -> chill.v4.TVShowsSource
+	22,  // 76: chill.v4.CatalogSettings.movies_sort:type_name -> chill.v4.CatalogSort
+	22,  // 77: chill.v4.CatalogSettings.tv_shows_sort:type_name -> chill.v4.CatalogSort
+	22,  // 78: chill.v4.CatalogSettings.sort:type_name -> chill.v4.CatalogSort
+	80,  // 79: chill.v4.SaveUserSettingsRequest.settings:type_name -> chill.v4.UserSettings
+	12,  // 80: chill.v4.CatalogOrigin.movies_source:type_name -> chill.v4.MoviesSource
+	13,  // 81: chill.v4.CatalogOrigin.tv_shows_source:type_name -> chill.v4.TVShowsSource
+	23,  // 82: chill.v4.CatalogOrigin.binge_media_type:type_name -> chill.v4.BingeMediaType
+	85,  // 83: chill.v4.AddTransferRequest.catalog_origin:type_name -> chill.v4.CatalogOrigin
+	90,  // 84: chill.v4.AddTransferResponse.transfer:type_name -> chill.v4.Transfer
+	90,  // 85: chill.v4.GetTransferResponse.transfer:type_name -> chill.v4.Transfer
+	94,  // 86: chill.v4.GetDownloadFolderResponse.folder:type_name -> chill.v4.UserFile
+	43,  // 87: chill.v4.UserFile.release_info:type_name -> chill.v4.ReleaseInfo
+	94,  // 88: chill.v4.GetFolderResponse.parent:type_name -> chill.v4.UserFile
+	94,  // 89: chill.v4.GetFolderResponse.files:type_name -> chill.v4.UserFile
+	94,  // 90: chill.v4.FindOwnedVideosResponse.videos:type_name -> chill.v4.UserFile
+	23,  // 91: chill.v4.BingeItem.media_type:type_name -> chill.v4.BingeMediaType
+	120, // 92: chill.v4.BingeSummary.created_at:type_name -> google.protobuf.Timestamp
+	120, // 93: chill.v4.BingeSummary.updated_at:type_name -> google.protobuf.Timestamp
+	101, // 94: chill.v4.Binge.items:type_name -> chill.v4.BingeItem
+	120, // 95: chill.v4.Binge.created_at:type_name -> google.protobuf.Timestamp
+	120, // 96: chill.v4.Binge.updated_at:type_name -> google.protobuf.Timestamp
+	102, // 97: chill.v4.ListBingesResponse.binges:type_name -> chill.v4.BingeSummary
+	103, // 98: chill.v4.ListBingesResponse.latest:type_name -> chill.v4.Binge
+	103, // 99: chill.v4.GetBingeResponse.binge:type_name -> chill.v4.Binge
+	100, // 100: chill.v4.CreateBingeRequest.items:type_name -> chill.v4.BingeItemInput
+	103, // 101: chill.v4.CreateBingeResponse.binge:type_name -> chill.v4.Binge
+	100, // 102: chill.v4.UpdateBingeRequest.items:type_name -> chill.v4.BingeItemInput
+	120, // 103: chill.v4.UpdateBingeRequest.expected_updated_at:type_name -> google.protobuf.Timestamp
+	103, // 104: chill.v4.UpdateBingeResponse.binge:type_name -> chill.v4.Binge
+	23,  // 105: chill.v4.BingeTitleMatch.media_type:type_name -> chill.v4.BingeMediaType
+	118, // 106: chill.v4.SearchBingeTitlesResponse.matches:type_name -> chill.v4.BingeTitleMatch
+	34,  // 107: chill.v4.CoreService.HealthCheck:input_type -> chill.v4.HealthCheckRequest
+	36,  // 108: chill.v4.CoreService.GetIndexers:input_type -> chill.v4.CoreGetIndexersRequest
+	42,  // 109: chill.v4.CoreService.Search:input_type -> chill.v4.CoreSearchRequest
+	56,  // 110: chill.v4.CoreService.GetMoviesBySource:input_type -> chill.v4.GetMoviesBySourceRequest
+	62,  // 111: chill.v4.CoreService.GetTVShowsBySource:input_type -> chill.v4.GetTVShowsBySourceRequest
+	39,  // 112: chill.v4.UserService.GetIndexers:input_type -> chill.v4.UserGetIndexersRequest
+	47,  // 113: chill.v4.UserService.Search:input_type -> chill.v4.UserSearchRequest
+	48,  // 114: chill.v4.UserService.SearchStream:input_type -> chill.v4.UserSearchStreamRequest
+	59,  // 115: chill.v4.UserService.GetMovies:input_type -> chill.v4.GetMoviesRequest
+	64,  // 116: chill.v4.UserService.GetTVShows:input_type -> chill.v4.GetTVShowsRequest
+	69,  // 117: chill.v4.UserService.GetTVShowDetail:input_type -> chill.v4.GetTVShowDetailRequest
+	71,  // 118: chill.v4.UserService.GetTVShowSeason:input_type -> chill.v4.GetTVShowSeasonRequest
+	74,  // 119: chill.v4.UserService.GetTVShowEpisodeDownload:input_type -> chill.v4.GetTVShowEpisodeDownloadRequest
+	76,  // 120: chill.v4.UserService.GetTVShowSeasonDownloads:input_type -> chill.v4.GetTVShowSeasonDownloadsRequest
+	79,  // 121: chill.v4.UserService.GetUserSettings:input_type -> chill.v4.GetUserSettingsRequest
+	84,  // 122: chill.v4.UserService.SaveUserSettings:input_type -> chill.v4.SaveUserSettingsRequest
+	86,  // 123: chill.v4.UserService.AddTransfer:input_type -> chill.v4.AddTransferRequest
+	88,  // 124: chill.v4.UserService.GetTransfer:input_type -> chill.v4.GetTransferRequest
+	91,  // 125: chill.v4.UserService.GetDownloadFolder:input_type -> chill.v4.GetDownloadFolderRequest
+	93,  // 126: chill.v4.UserService.GetFolder:input_type -> chill.v4.GetFolderRequest
+	96,  // 127: chill.v4.UserService.FindOwnedVideos:input_type -> chill.v4.FindOwnedVideosRequest
+	24,  // 128: chill.v4.UserService.ResolvePlayback:input_type -> chill.v4.ResolvePlaybackRequest
+	28,  // 129: chill.v4.UserService.StartPlaybackConversion:input_type -> chill.v4.StartPlaybackConversionRequest
+	98,  // 130: chill.v4.UserService.GetUserProfile:input_type -> chill.v4.GetUserProfileRequest
+	104, // 131: chill.v4.UserService.ListBinges:input_type -> chill.v4.ListBingesRequest
+	106, // 132: chill.v4.UserService.GetBinge:input_type -> chill.v4.GetBingeRequest
+	108, // 133: chill.v4.UserService.CreateBinge:input_type -> chill.v4.CreateBingeRequest
+	110, // 134: chill.v4.UserService.UpdateBinge:input_type -> chill.v4.UpdateBingeRequest
+	112, // 135: chill.v4.UserService.DeleteBinge:input_type -> chill.v4.DeleteBingeRequest
+	115, // 136: chill.v4.UserService.SetBingeCuratorName:input_type -> chill.v4.SetBingeCuratorNameRequest
+	117, // 137: chill.v4.UserService.SearchBingeTitles:input_type -> chill.v4.SearchBingeTitlesRequest
+	35,  // 138: chill.v4.CoreService.HealthCheck:output_type -> chill.v4.HealthResponse
+	38,  // 139: chill.v4.CoreService.GetIndexers:output_type -> chill.v4.CoreGetIndexersResponse
+	45,  // 140: chill.v4.CoreService.Search:output_type -> chill.v4.SearchResponse
+	58,  // 141: chill.v4.CoreService.GetMoviesBySource:output_type -> chill.v4.GetMoviesBySourceResponse
+	63,  // 142: chill.v4.CoreService.GetTVShowsBySource:output_type -> chill.v4.GetTVShowsBySourceResponse
+	40,  // 143: chill.v4.UserService.GetIndexers:output_type -> chill.v4.UserGetIndexersResponse
+	45,  // 144: chill.v4.UserService.Search:output_type -> chill.v4.SearchResponse
+	49,  // 145: chill.v4.UserService.SearchStream:output_type -> chill.v4.SearchStreamEvent
+	60,  // 146: chill.v4.UserService.GetMovies:output_type -> chill.v4.GetMoviesResponse
+	65,  // 147: chill.v4.UserService.GetTVShows:output_type -> chill.v4.GetTVShowsResponse
+	70,  // 148: chill.v4.UserService.GetTVShowDetail:output_type -> chill.v4.GetTVShowDetailResponse
+	72,  // 149: chill.v4.UserService.GetTVShowSeason:output_type -> chill.v4.GetTVShowSeasonResponse
+	75,  // 150: chill.v4.UserService.GetTVShowEpisodeDownload:output_type -> chill.v4.GetTVShowEpisodeDownloadResponse
+	77,  // 151: chill.v4.UserService.GetTVShowSeasonDownloads:output_type -> chill.v4.GetTVShowSeasonDownloadsResponse
+	80,  // 152: chill.v4.UserService.GetUserSettings:output_type -> chill.v4.UserSettings
+	80,  // 153: chill.v4.UserService.SaveUserSettings:output_type -> chill.v4.UserSettings
+	87,  // 154: chill.v4.UserService.AddTransfer:output_type -> chill.v4.AddTransferResponse
+	89,  // 155: chill.v4.UserService.GetTransfer:output_type -> chill.v4.GetTransferResponse
+	92,  // 156: chill.v4.UserService.GetDownloadFolder:output_type -> chill.v4.GetDownloadFolderResponse
+	95,  // 157: chill.v4.UserService.GetFolder:output_type -> chill.v4.GetFolderResponse
+	97,  // 158: chill.v4.UserService.FindOwnedVideos:output_type -> chill.v4.FindOwnedVideosResponse
+	25,  // 159: chill.v4.UserService.ResolvePlayback:output_type -> chill.v4.ResolvePlaybackResponse
+	29,  // 160: chill.v4.UserService.StartPlaybackConversion:output_type -> chill.v4.StartPlaybackConversionResponse
+	99,  // 161: chill.v4.UserService.GetUserProfile:output_type -> chill.v4.UserProfile
+	105, // 162: chill.v4.UserService.ListBinges:output_type -> chill.v4.ListBingesResponse
+	107, // 163: chill.v4.UserService.GetBinge:output_type -> chill.v4.GetBingeResponse
+	109, // 164: chill.v4.UserService.CreateBinge:output_type -> chill.v4.CreateBingeResponse
+	111, // 165: chill.v4.UserService.UpdateBinge:output_type -> chill.v4.UpdateBingeResponse
+	113, // 166: chill.v4.UserService.DeleteBinge:output_type -> chill.v4.DeleteBingeResponse
+	116, // 167: chill.v4.UserService.SetBingeCuratorName:output_type -> chill.v4.SetBingeCuratorNameResponse
+	119, // 168: chill.v4.UserService.SearchBingeTitles:output_type -> chill.v4.SearchBingeTitlesResponse
+	138, // [138:169] is the sub-list for method output_type
+	107, // [107:138] is the sub-list for method input_type
+	107, // [107:107] is the sub-list for extension type_name
+	107, // [107:107] is the sub-list for extension extendee
+	0,   // [0:107] is the sub-list for field type_name
 }
 
 func init() { file_chill_v4_api_proto_init() }
@@ -8141,28 +9203,37 @@ func file_chill_v4_api_proto_init() {
 	file_chill_v4_api_proto_msgTypes[19].OneofWrappers = []any{}
 	file_chill_v4_api_proto_msgTypes[20].OneofWrappers = []any{}
 	file_chill_v4_api_proto_msgTypes[23].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[41].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[43].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[45].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[46].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[24].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[25].OneofWrappers = []any{
+		(*SearchStreamEvent_Started)(nil),
+		(*SearchStreamEvent_Tracker)(nil),
+		(*SearchStreamEvent_PreviewReady)(nil),
+		(*SearchStreamEvent_Done)(nil),
+		(*SearchStreamEvent_Error)(nil),
+	}
+	file_chill_v4_api_proto_msgTypes[27].OneofWrappers = []any{}
 	file_chill_v4_api_proto_msgTypes[49].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[50].OneofWrappers = []any{}
 	file_chill_v4_api_proto_msgTypes[51].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[53].OneofWrappers = []any{
+	file_chill_v4_api_proto_msgTypes[53].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[54].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[57].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[58].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[59].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[61].OneofWrappers = []any{
 		(*CatalogOrigin_MoviesSource)(nil),
 		(*CatalogOrigin_TvShowsSource)(nil),
 		(*CatalogOrigin_BingeMediaType)(nil),
 	}
-	file_chill_v4_api_proto_msgTypes[58].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[62].OneofWrappers = []any{}
-	file_chill_v4_api_proto_msgTypes[64].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[66].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[70].OneofWrappers = []any{}
+	file_chill_v4_api_proto_msgTypes[72].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chill_v4_api_proto_rawDesc), len(file_chill_v4_api_proto_rawDesc)),
-			NumEnums:      20,
-			NumMessages:   88,
+			NumEnums:      24,
+			NumMessages:   96,
 			NumExtensions: 0,
 			NumServices:   2,
 		},
