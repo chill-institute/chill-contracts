@@ -820,29 +820,23 @@ enum SearchWait {
   SEARCH_WAIT_UNSPECIFIED = 0;
   // Return after all selected trackers finish or time out.
   SEARCH_WAIT_ALL = 1;
-  // Return when min(ceil(selected / 2), 3) selected trackers return nonempty
-  // results, or when all selected trackers finish or time out. A response
-  // returned at that quorum sets SearchResponse.completion to
-  // SEARCH_COMPLETION_PARTIAL.
+  // Return when min(ceil(selected / 2), 3) trackers have results or all
+  // trackers finish. Check completion: even FASTEST can return FINAL.
   SEARCH_WAIT_FASTEST = 2;
 }
 
 enum SearchCompletion {
-  // Completion was not reported. Servers that do not set completion send this
-  // value, so clients can distinguish an older response from FINAL or PARTIAL.
+  // The server did not report completion.
   SEARCH_COMPLETION_UNSPECIFIED = 0;
   // Every selected tracker finished or timed out.
   SEARCH_COMPLETION_FINAL = 1;
-  // The server returned before every selected tracker finished, so results may
-  // be missing trackers.
+  // The search ended before all selected trackers finished.
   SEARCH_COMPLETION_PARTIAL = 2;
 }
 
 message CoreSearchRequest {
   string query = 1;
-  // Controls how long the unary response waits for selected trackers.
-  // Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
-  // behavior for old clients.
+  // Defaults to SEARCH_WAIT_ALL.
   SearchWait wait = 2;
 }
 
@@ -912,12 +906,7 @@ message SearchResponse {
   string query = 1;
   repeated SearchResult results = 2;
   repeated IndexerStat indexer_stats = 3;
-  // Whether the response is complete. Omitted or
-  // SEARCH_COMPLETION_UNSPECIFIED means completion was not reported, as with
-  // older servers; clients must not treat it as PARTIAL. SEARCH_COMPLETION_FINAL
-  // means every selected tracker finished or timed out.
-  // SEARCH_COMPLETION_PARTIAL means the server returned before every selected
-  // tracker finished, for example at the SEARCH_WAIT_FASTEST quorum.
+  // Only SEARCH_COMPLETION_PARTIAL indicates an early return.
   SearchCompletion completion = 4;
 }
 
@@ -932,9 +921,7 @@ message IndexerStat {
 message UserSearchRequest {
   string query = 1;
   optional string indexer_id = 2;
-  // Controls how long the unary response waits for selected trackers.
-  // Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
-  // behavior for old clients.
+  // Defaults to SEARCH_WAIT_ALL.
   SearchWait wait = 3;
 }
 
@@ -1041,11 +1028,8 @@ message SearchStreamTracker {
   optional int32 elapsed_ms = 8;
 }
 
-// Sent at most once per stream, when min(ceil(selected / 2), 3) selected
-// trackers have completed with nonempty results, matching the unary
-// SEARCH_WAIT_FASTEST quorum. The stream keeps running after this event until
-// its terminal event; results delivered here remain valid if later trackers
-// fail.
+// Sent at most once, when the SEARCH_WAIT_FASTEST quorum is met.
+// The stream continues to deliver results until its terminal event.
 message SearchStreamPreviewReady {
   // Selected tracker count for this stream.
   uint32 selected_trackers = 1;

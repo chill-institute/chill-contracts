@@ -469,9 +469,7 @@ export declare type CoreSearchRequest = Message<"chill.v4.CoreSearchRequest"> & 
   query: string;
 
   /**
-   * Controls how long the unary response waits for selected trackers.
-   * Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
-   * behavior for old clients.
+   * Defaults to SEARCH_WAIT_ALL.
    *
    * @generated from field: chill.v4.SearchWait wait = 2;
    */
@@ -748,12 +746,7 @@ export declare type SearchResponse = Message<"chill.v4.SearchResponse"> & {
   indexerStats: IndexerStat[];
 
   /**
-   * Whether the response is complete. Omitted or
-   * SEARCH_COMPLETION_UNSPECIFIED means completion was not reported, as with
-   * older servers; clients must not treat it as PARTIAL. SEARCH_COMPLETION_FINAL
-   * means every selected tracker finished or timed out.
-   * SEARCH_COMPLETION_PARTIAL means the server returned before every selected
-   * tracker finished, for example at the SEARCH_WAIT_FASTEST quorum.
+   * Only SEARCH_COMPLETION_PARTIAL indicates an early return.
    *
    * @generated from field: chill.v4.SearchCompletion completion = 4;
    */
@@ -817,9 +810,7 @@ export declare type UserSearchRequest = Message<"chill.v4.UserSearchRequest"> & 
   indexerId?: string | undefined;
 
   /**
-   * Controls how long the unary response waits for selected trackers.
-   * Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
-   * behavior for old clients.
+   * Defaults to SEARCH_WAIT_ALL.
    *
    * @generated from field: chill.v4.SearchWait wait = 3;
    */
@@ -1031,11 +1022,8 @@ export declare type SearchStreamTracker = Message<"chill.v4.SearchStreamTracker"
 export declare const SearchStreamTrackerSchema: GenMessage<SearchStreamTracker>;
 
 /**
- * Sent at most once per stream, when min(ceil(selected / 2), 3) selected
- * trackers have completed with nonempty results, matching the unary
- * SEARCH_WAIT_FASTEST quorum. The stream keeps running after this event until
- * its terminal event; results delivered here remain valid if later trackers
- * fail.
+ * Sent at most once, when the SEARCH_WAIT_FASTEST quorum is met.
+ * The stream continues to deliver results until its terminal event.
  *
  * @generated from message chill.v4.SearchStreamPreviewReady
  */
@@ -3413,10 +3401,8 @@ export enum SearchWait {
   ALL = 1,
 
   /**
-   * Return when min(ceil(selected / 2), 3) selected trackers return nonempty
-   * results, or when all selected trackers finish or time out. A response
-   * returned at that quorum sets SearchResponse.completion to
-   * SEARCH_COMPLETION_PARTIAL.
+   * Return when min(ceil(selected / 2), 3) trackers have results or all
+   * trackers finish. Check completion: even FASTEST can return FINAL.
    *
    * @generated from enum value: SEARCH_WAIT_FASTEST = 2;
    */
@@ -3433,8 +3419,7 @@ export declare const SearchWaitSchema: GenEnum<SearchWait>;
  */
 export enum SearchCompletion {
   /**
-   * Completion was not reported. Servers that do not set completion send this
-   * value, so clients can distinguish an older response from FINAL or PARTIAL.
+   * The server did not report completion.
    *
    * @generated from enum value: SEARCH_COMPLETION_UNSPECIFIED = 0;
    */
@@ -3448,8 +3433,7 @@ export enum SearchCompletion {
   FINAL = 1,
 
   /**
-   * The server returned before every selected tracker finished, so results may
-   * be missing trackers.
+   * The search ended before all selected trackers finished.
    *
    * @generated from enum value: SEARCH_COMPLETION_PARTIAL = 2;
    */

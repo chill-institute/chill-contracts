@@ -422,10 +422,8 @@ const (
 	SearchWait_SEARCH_WAIT_UNSPECIFIED SearchWait = 0
 	// Return after all selected trackers finish or time out.
 	SearchWait_SEARCH_WAIT_ALL SearchWait = 1
-	// Return when min(ceil(selected / 2), 3) selected trackers return nonempty
-	// results, or when all selected trackers finish or time out. A response
-	// returned at that quorum sets SearchResponse.completion to
-	// SEARCH_COMPLETION_PARTIAL.
+	// Return when min(ceil(selected / 2), 3) trackers have results or all
+	// trackers finish. Check completion: even FASTEST can return FINAL.
 	SearchWait_SEARCH_WAIT_FASTEST SearchWait = 2
 )
 
@@ -473,13 +471,11 @@ func (SearchWait) EnumDescriptor() ([]byte, []int) {
 type SearchCompletion int32
 
 const (
-	// Completion was not reported. Servers that do not set completion send this
-	// value, so clients can distinguish an older response from FINAL or PARTIAL.
+	// The server did not report completion.
 	SearchCompletion_SEARCH_COMPLETION_UNSPECIFIED SearchCompletion = 0
 	// Every selected tracker finished or timed out.
 	SearchCompletion_SEARCH_COMPLETION_FINAL SearchCompletion = 1
-	// The server returned before every selected tracker finished, so results may
-	// be missing trackers.
+	// The search ended before all selected trackers finished.
 	SearchCompletion_SEARCH_COMPLETION_PARTIAL SearchCompletion = 2
 )
 
@@ -2384,9 +2380,7 @@ func (x *UserIndexer) GetLogoUrl() string {
 type CoreSearchRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Query string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
-	// Controls how long the unary response waits for selected trackers.
-	// Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
-	// behavior for old clients.
+	// Defaults to SEARCH_WAIT_ALL.
 	Wait          SearchWait `protobuf:"varint,2,opt,name=wait,proto3,enum=chill.v4.SearchWait" json:"wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2853,12 +2847,7 @@ type SearchResponse struct {
 	Query        string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
 	Results      []*SearchResult        `protobuf:"bytes,2,rep,name=results,proto3" json:"results,omitempty"`
 	IndexerStats []*IndexerStat         `protobuf:"bytes,3,rep,name=indexer_stats,json=indexerStats,proto3" json:"indexer_stats,omitempty"`
-	// Whether the response is complete. Omitted or
-	// SEARCH_COMPLETION_UNSPECIFIED means completion was not reported, as with
-	// older servers; clients must not treat it as PARTIAL. SEARCH_COMPLETION_FINAL
-	// means every selected tracker finished or timed out.
-	// SEARCH_COMPLETION_PARTIAL means the server returned before every selected
-	// tracker finished, for example at the SEARCH_WAIT_FASTEST quorum.
+	// Only SEARCH_COMPLETION_PARTIAL indicates an early return.
 	Completion    SearchCompletion `protobuf:"varint,4,opt,name=completion,proto3,enum=chill.v4.SearchCompletion" json:"completion,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3002,9 +2991,7 @@ type UserSearchRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	Query     string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
 	IndexerId *string                `protobuf:"bytes,2,opt,name=indexer_id,json=indexerId,proto3,oneof" json:"indexer_id,omitempty"`
-	// Controls how long the unary response waits for selected trackers.
-	// Omitted or SEARCH_WAIT_UNSPECIFIED means SEARCH_WAIT_ALL, preserving
-	// behavior for old clients.
+	// Defaults to SEARCH_WAIT_ALL.
 	Wait          SearchWait `protobuf:"varint,3,opt,name=wait,proto3,enum=chill.v4.SearchWait" json:"wait,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3443,11 +3430,8 @@ func (x *SearchStreamTracker) GetElapsedMs() int32 {
 	return 0
 }
 
-// Sent at most once per stream, when min(ceil(selected / 2), 3) selected
-// trackers have completed with nonempty results, matching the unary
-// SEARCH_WAIT_FASTEST quorum. The stream keeps running after this event until
-// its terminal event; results delivered here remain valid if later trackers
-// fail.
+// Sent at most once, when the SEARCH_WAIT_FASTEST quorum is met.
+// The stream continues to deliver results until its terminal event.
 type SearchStreamPreviewReady struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Selected tracker count for this stream.
