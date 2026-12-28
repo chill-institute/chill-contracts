@@ -36,7 +36,7 @@ jobs:
         run: mise run compatibility:check
 
       - name: Check release config
-        uses: chill-institute/.github/.github/actions/release@51681b0f4ebfcab692e7313b84ba002306b2860c # v1.2.4
+        uses: chill-institute/.github/.github/actions/release@302d102d97eb20d8464e8b4f7e741fc14788b892 # v1.2.5
         with:
           mode: check
           permission-issues: write
